@@ -1,0 +1,191 @@
+"""Owned exact-frame RGB/depth capture connected to the shared control cycle.
+
+This is a composable loop, not a scenario acceptance runner. Production startup
+uses create_baseline_rgbd_loop, which retains the existing admission checks.
+"""
+
+import json
+import math
+import time
+from dataclasses import asdict
+from pathlib import Path
+
+import numpy as np
+
+from autonomy.baseline_operation import baseline_operational_stack
+from autonomy.control_cycle import ControlCycle
+from autonomy.interfaces import EgoPose
+from geometry.camera import CameraIntrinsics
+
+from .control_cycle import AcknowledgedPacketActuator
+
+
+class CycleJournal:
+    """Exclusive-create JSONL record; flush each event and never overwrite a run.
+
+    Flush does not guarantee durability through power loss. Capture arrays and
+    video are separate evidence owned by the scenario runner.
+    """
+
+    def __init__(self, path, *, provenance):
+        self._file = Path(path).open("x", encoding="utf-8", newline="\n")
+        try:
+            self.write({"event": "run_started", "provenance": provenance})
+        except Exception:
+            self._file.close()
+            raise
+
+    def write(self, event):
+        line = json.dumps(event, allow_nan=False, sort_keys=True)
+        self._file.write(line + "\n")
+        self._file.flush()
+
+    def close(self):
+        self._file.close()
+
+
+class RGBDControlLoop:
+    """One tick, exact capture join, stack and acknowledged packet dispatch.
+
+    Inputs are already opened and reset by their lifecycle owners. A failure
+    closes the control cycle and makes this loop terminal. Construct a new loop
+    and explicitly reset the stack for another episode. The owner must close
+    sensors/world independently. This synchronous loop is not a watchdog.
+    """
+
+    def __init__(self, owner, capture, cycle, *, calibration, ego_pose,
+                 established_depth_convention, capture_timeout_s, journal,
+                 clock=time.monotonic):
+        if (isinstance(capture_timeout_s, bool)
+                or not isinstance(capture_timeout_s, (int, float))
+                or not math.isfinite(capture_timeout_s) or capture_timeout_s <= 0):
+            raise ValueError("Positive finite capture timeout required")
+        if established_depth_convention not in ("axial", "radial"):
+            raise ValueError("Depth convention must be independently established")
+        self.owner, self.capture, self.cycle = owner, capture, cycle
+        self.calibration, self.ego_pose = calibration, ego_pose
+        self.depth_convention = established_depth_convention
+        self.capture_timeout_s, self.journal, self.clock = capture_timeout_s, journal, clock
+        self._closed = False
+        self._capture_frame = None
+
+    def _capture(self):
+        if self.capture.callback_errors:
+            raise RuntimeError("Sensor callback failure: " + "; ".join(self.capture.callback_errors))
+        started = self.clock()  # Before the tick, never receipt/inference completion.
+        frame_id = self.owner.tick()
+        self._capture_frame = frame_id
+        aligned = self.capture.capture(
+            frame_id, self.ego_pose(), timeout_s=self.capture_timeout_s
+        )
+        if self.capture.callback_errors:
+            raise RuntimeError("Sensor callback failed during capture")
+        if aligned.frame_id != frame_id:
+            raise ValueError("Joined capture differs from owned tick")
+        bundle = aligned.to_bundle(
+            self.calibration, established_depth_convention=self.depth_convention,
+            capture_started_monotonic_s=started,
+        )
+        self.journal.write({
+            "event": "capture_joined", "episode_id": bundle.episode_id,
+            "frame_id": bundle.frame_id, "sim_time_s": bundle.sim_time_s,
+            "capture_started_monotonic_s": started,
+            "received_monotonic_s": bundle.received_monotonic_s,
+        })
+        return bundle
+
+    def step(self):
+        if self._closed:
+            raise RuntimeError("RGB/depth control loop is closed")
+        self._capture_frame = None
+        try:
+            self.journal.write({"event": "cycle_started", "monotonic_s": self.clock()})
+            result = self.cycle.capture_and_step(self._capture)
+            self.journal.write({"event": "command_acknowledged", **asdict(result)})
+            return result
+        except Exception as error:
+            # This also stops after a post-dispatch logging failure. Do not allow
+            # the next tick to use an unrecorded command or a failed sensor.
+            self._closed = True
+            try:
+                self.cycle.close()
+            except Exception as stop_error:
+                raise stop_error from error
+            try:
+                self.journal.write({
+                    "event": "cycle_failed", "frame_id": self._capture_frame,
+                    "error_type": type(error).__name__, "reason": str(error),
+                    "stop_requested": True, "physical_stop_verified": False,
+                })
+            except Exception as log_error:
+                if hasattr(error, "add_note"):
+                    error.add_note(f"Fault journal also failed: {log_error}")
+            raise
+
+    def close(self):
+        try:
+            if not self._closed:
+                self._closed = True
+                self.cycle.close()
+        finally:
+            self.journal.close()
+
+
+def create_baseline_rgbd_loop(
+    owner, capture, adapter, backend, policy, *, baseline_path, source_id,
+    model_version, established_depth_convention, capture_timeout_s,
+    episode_id, graph, journal,
+):
+    """Build from the existing gated baseline; no operational-status override.
+
+    The active owner, vehicle, capture rig, backend and policy are supplied by
+    the scenario owner. This function does not spawn actors or select routes.
+    """
+    try:
+        owner._require_owner()
+        if capture.owner is not owner or capture.vehicle is not adapter.vehicle:
+            raise ValueError("Capture and actuator must share the owned world and ego")
+        if capture.joiner.episode_id != episode_id:
+            raise ValueError("Capture episode differs from control episode")
+
+        def current_sim_time():
+            return owner.world.get_snapshot().timestamp.elapsed_seconds
+
+        # This call rejects a candidate/unfrozen baseline before any loop tick.
+        stack = baseline_operational_stack(
+            backend, policy, baseline_path=baseline_path, source_id=source_id,
+            model_version=model_version, simulation_clock=current_sim_time,
+        )
+        try:
+            baseline = json.loads(Path(baseline_path).read_text())
+            freeze = baseline["baseline_threshold_freeze"]
+            if asdict(capture.rig) != freeze["camera_rig"]:
+                raise ValueError("Installed capture rig differs from admitted rig")
+            if owner.timing.fixed_delta_seconds != freeze["fixed_delta_seconds"]:
+                raise ValueError("World timestep differs from admitted timestep")
+            rig = capture.rig
+            intrinsics = CameraIntrinsics.from_horizontal_fov(
+                rig.width, rig.height, math.radians(rig.fov_deg)
+            )
+            matrix = np.array([
+                [0, 0, 1, rig.x_actor_m + adapter.geometry.rear_axle_offset_m],
+                [-1, 0, 0, 0], [0, -1, 0, rig.z_actor_m], [0, 0, 0, 1],
+            ], dtype=float)
+            cycle = ControlCycle(
+                stack, AcknowledgedPacketActuator(adapter, owner.client),
+                simulation_clock=current_sim_time,
+            )
+            loop = RGBDControlLoop(
+                owner, capture, cycle, calibration=intrinsics.calibration(matrix),
+                ego_pose=lambda: EgoPose(adapter.state(), adapter.vehicle.get_transform().location.z),
+                established_depth_convention=established_depth_convention,
+                capture_timeout_s=capture_timeout_s, journal=journal,
+            )
+            cycle.reset(episode_id=episode_id, graph=graph)
+            return loop
+        except Exception:
+            stack.close()
+            raise
+    except Exception:
+        adapter.stop()
+        raise

@@ -72,9 +72,9 @@ meaning. It is not measured capture-to-physical-braking latency.
 - The injected operational stack remains responsible for observation-age
   budgets, tracking warmup, depth validity, corridor selection and governance.
   The generic boundary alone cannot certify an arbitrary injected policy.
-- A production RGB/depth capture loop, validated corridor/clearance provider,
-  controller bridge, structured run/fault logging and scenario entry point
-  remain to be implemented/composed. This patch does not modify s0_runner.py.
+- Scenario-level composition, a validated corridor/clearance provider,
+  controller bridge and acceptance entry point remain outstanding. The follow-up
+  capture-loop connection below does not modify s0_runner.py.
 - Integrate with the scenario/events work (#98, subject to current team status),
   then validate stationary-car stopping, recovery and fault cases on a working
   CARLA machine under the admitted G1 configuration. Local graphics startup
@@ -103,3 +103,89 @@ stack and speed-governor tests produced **80 passed, 1 deselected**. The deselec
 test was `test_frozen_baseline_entry_point_uses_the_same_startup_gate`, because
 this preparation environment lacks Ultralytics. No local pass for that test is
 claimed. Ruff passed for the five new Python files. G1 remains unmodified.
+
+
+## Follow-up: owned RGB/depth loop and JSONL journal
+
+`carla_adapter.rgbd_control_loop.create_baseline_rgbd_loop` now composes the
+existing `RGBDCapture`, the shared `ControlCycle`, and acknowledged packet
+actuator. It calls `baseline_operational_stack` and checks capture/world/ego
+ownership, episode, complete camera-rig fields and fixed timestep before reset.
+A candidate/unfrozen baseline is rejected before any loop tick; no gate status
+is overridden. Calibration uses the existing optical-to-rear-axle transform.
+
+Each `loop.step()` records the capture-start clock before one owned tick,
+joins the exact RGB/depth/ego frame, checks callback errors and dispatches via
+the shared cycle. Tick and join calls use the existing owner's and capture's
+bounded timeouts. Those individual timeouts do not constitute a hard total
+cycle deadline or an independent actuator watchdog.
+
+`CycleJournal(path, provenance=...)` exclusively creates a JSONL file and
+flushes each event. Events include run start, cycle start, joined capture,
+acknowledged command result (including both expiry values and clocks), and
+cycle failure when the journal remains writable. It stores no raw images.
+A logging failure closes the cycle and requests a stop; no later tick is
+allowed on that loop, including after a post-dispatch logging failure.
+A stop failure propagates, so a final failure event may be absent. An incomplete
+journal is never evidence of a successful stop or completed run.
+
+The scenario owner supplies provenance: source commit and dirty state, effective
+configuration identity, model/map/route/vehicle identities, server/client build,
+installed depth-convention evidence and environment. JSONL creation and flush
+are not an immutable archive, a power-loss durability guarantee, or admission
+verification for those caller-supplied facts. Verify the installed depth
+convention independently; the argument does not establish it experimentally.
+
+The intended composition is:
+
+```python
+from carla_adapter.rgbd_control_loop import CycleJournal, create_baseline_rgbd_loop
+
+# owner and RGBDCapture are already open, and all other inputs belong to the
+# scenario owner. The factory constructs and resets the admitted stack.
+journal = CycleJournal(new_run_path, provenance=run_provenance)
+loop = None
+try:
+    loop = create_baseline_rgbd_loop(
+        owner, capture, adapter, backend, policy,
+        baseline_path=baseline_path,
+        source_id=source_id,
+        model_version=model_sha256,
+        established_depth_convention=verified_convention,
+        capture_timeout_s=capture_timeout_s,
+        episode_id=episode_id,
+        graph=lane_graph,
+        journal=journal,
+    )
+    # The scenario owner defines termination and persists raw/video evidence.
+    result = loop.step()
+finally:
+    if loop is not None:
+        loop.close()
+    else:
+        journal.close()
+    # Sensor/world context managers must still independently attempt cleanup.
+```
+
+This follow-up is still composable infrastructure rather than a complete
+scenario command. It does not implement an independent watchdog, corridor
+clearance semantics, route-controller integration, raw capture archival or
+stationary-car acceptance. Live actuation remains unvalidated. Keep #41 open
+and the PR draft while these obligations remain.
+
+Validation during follow-up preparation: **111 passed, 1 deselected** across
+new loop tests, existing RGB/depth tests and the earlier six-file focused test
+set. The same Ultralytics-dependent frozen-baseline entry-point test was
+excluded locally; no local pass for it is claimed. The new loop file contains
+**21 tests**, all offline with fake world/actuator/backend components. Ruff
+passed for the two new Python files. No live CARLA test was run.
+
+Windows focused validation:
+
+```powershell
+$env:PYTHONPATH = "$PWD\src"
+.\.venv\Scripts\python.exe -m pytest -q tests/unit/test_rgbd_control_loop.py tests/unit/test_rgbd_capture.py tests/unit/test_control_cycle.py tests/unit/test_control_cycle_operational.py tests/unit/test_acknowledged_control_cycle.py tests/unit/test_operational_freshness.py tests/unit/test_stack_skeleton.py tests/unit/test_speed_governor.py
+```
+
+With the user's installed dependencies, the expected combined count is
+**112 passed**; this is an expectation to verify, not a recorded Windows result.
