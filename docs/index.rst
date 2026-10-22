@@ -45,6 +45,7 @@ demonstration for the autonomous perception and navigation library.
    detector_contracts
    lane_recovery
    stack_skeleton
+   issue41_control_cycle
    kinematic_world
    simulator_boundary
    vehicle_adapter
