@@ -189,3 +189,72 @@ $env:PYTHONPATH = "$PWD\src"
 
 With the user's installed dependencies, the expected combined count is
 **112 passed**; this is an expectation to verify, not a recorded Windows result.
+
+
+## Follow-up: host deadline watchdog (23 October 2026)
+
+The baseline factory now attaches `autonomy.watchdog.WatchdogPacketActuator`
+after the initial braked stack reset. Its per-cycle budget comes from the
+existing admitted `operational_gate.max_step_wall_s`; no baseline status or
+threshold is widened. Each cycle arms the budget before logging/capture.
+Between cycles the previous acknowledged packet's host expiry stays armed.
+Beginning another cycle cannot extend that expiry without a timely dispatch.
+
+A monitor thread watches the host deadline independently of the control-loop
+thread. On expiry it latches a fault and repeatedly requests braking. Subsequent
+cycle starts and dispatches are rejected. A late in-flight dispatch return is
+checked again, rejected and followed by another brake request. Reset requires
+an explicitly reconstructed monitor/loop and stack episode; there is no automatic
+resume after a watchdog timeout. Cold inference that exceeds the admitted budget
+also trips the watchdog; any pre-loop warmup must remain braked and must not
+relabel a cold result as fresh.
+
+The `RGBDControlLoop` baseline factory enables this wrapper automatically.
+Direct test-only construction can omit it. A pre-tick check prevents a later
+tick when timeout is already known. A tick/RPC already in flight cannot be
+recalled. The wrapper never ticks the simulator itself or holds its state lock
+across actuator network calls.
+
+### Scope of the protection
+
+This is a **same-process Python thread**, not an external watchdog process or a
+server-enforced command lease. It cannot guarantee action while the interpreter
+or operating system is frozen, or if native inference holds the GIL indefinitely.
+The stop path may block or fail when CARLA is unreachable. Remote ordering can
+allow an in-flight positive command to reach the server after an earlier brake
+request; repeated brakes and post-return rejection are best-effort compensation,
+not proof that no transient actuation can occur. Live concurrency/order/latency
+validation remains mandatory before operational acceptance.
+
+`status()` records the latched reason, armed deadline, brake request count and
+stop-call failures. The loop includes status snapshots in command/fault journal
+events when logging is available. A thread that has timed out cannot persist a
+record through a permanently stalled control thread/journal; these snapshots are
+not an independent persistent watchdog event stream. Physical stop is never
+marked verified by this monitor.
+
+`close()` signals a final stop request and bounds its monitor join. It reports a
+blocked monitor or stop-call failure. The underlying stop call made by the control
+cycle can itself block, so complete loop teardown is not guaranteed bounded.
+The scenario owner must always attempt sensor/world cleanup independently.
+
+Earlier sections describe the two preparatory patches. The watchdog obligation
+is now partly implemented by this thread monitor; external/process-wide failure
+coverage, live latency validation, corridor/controller/scenario composition and
+stationary-car acceptance evidence remain outstanding. Keep PR #99 Draft and
+issue #41 open. No live CARLA run or stopping-distance evidence is claimed.
+
+### Verification of this follow-up
+
+- New standalone watchdog tests: **18 passed**.
+- Existing capture-loop test file now has **24 tests**, including stalled capture,
+  inference and logging composed with the monitor and actual shared control cycle.
+- Combined nine-file focused suite during preparation: **132 passed, 1 deselected**.
+  The same Ultralytics-dependent frozen-baseline entry-point test was excluded.
+- Ruff: passed for the four new/updated Python files.
+- Full repository suite and Sphinx build: not run during watchdog preparation.
+
+In the user's environment, run the prior combined command with
+`tests/unit/test_watchdog.py` added. Expected: **133 passed**, to be verified on
+Windows. Test brake calls use fake actuators; wall-clock timing assertions are
+bounded coordination checks, not measured live braking deadlines.

@@ -249,6 +249,7 @@ def factory_rig(tmp_path, monkeypatch):
     baseline_path = tmp_path / "baseline.json"
     baseline_path.write_text(json.dumps({"baseline_threshold_freeze": {
         "camera_rig": asdict(rig), "fixed_delta_seconds": 0.05,
+        "operational_gate": {"max_step_wall_s": 0.1},
     }}))
     builder = Mock(return_value=stack)
     monkeypatch.setattr("carla_adapter.rgbd_control_loop.baseline_operational_stack", builder)
@@ -308,3 +309,62 @@ def test_factory_rejects_mismatched_capture_ownership_and_profile(factory_rig, f
         build()
     adapter.stop.assert_called_once()
     owner.tick.assert_not_called()
+
+
+@pytest.mark.parametrize("stage", ["capture", "inference", "journal"])
+def test_watchdog_brakes_during_stalled_loop_and_rejects_late_result(tmp_path, stage):
+    import threading
+
+    from autonomy.watchdog import WatchdogPacketActuator
+
+    loop, owner, stack, actuator, journal = rig(tmp_path)
+    entered, release, stopped = threading.Event(), threading.Event(), threading.Event()
+    original_stop = actuator.stop
+
+    def stop():
+        original_stop()
+        stopped.set()
+
+    actuator.stop = stop
+    watchdog = WatchdogPacketActuator(actuator, timeout_s=0.05)
+    loop.cycle.actuator = watchdog
+    loop.watchdog = watchdog
+    target, attribute = {
+        "capture": (owner.capture, "capture"),
+        "inference": (stack, "step"),
+        "journal": (journal, "write"),
+    }[stage]
+    original = getattr(target, attribute)
+
+    def blocked(*args, **kwargs):
+        entered.set()
+        if not release.wait(2):
+            raise RuntimeError("Test did not release stalled stage")
+        return original(*args, **kwargs)
+
+    setattr(target, attribute, blocked)
+    errors = []
+
+    def run():
+        try:
+            loop.step()
+        except Exception as error:
+            errors.append(error)
+
+    worker = threading.Thread(target=run)
+    worker.start()
+    try:
+        assert entered.wait(1)
+        assert stopped.wait(1), "No brake request while stage was stalled"
+        release.set()
+        worker.join(1)
+        assert not worker.is_alive()
+        assert errors and isinstance(errors[0], TimeoutError)
+        assert not actuator.packets
+        assert owner.ticks == (0 if stage == "journal" else 1)
+        with pytest.raises(RuntimeError, match="closed"):
+            loop.step()
+    finally:
+        release.set()
+        worker.join(1)
+        loop.close()

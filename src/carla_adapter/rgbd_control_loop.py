@@ -15,6 +15,7 @@ import numpy as np
 from autonomy.baseline_operation import baseline_operational_stack
 from autonomy.control_cycle import ControlCycle
 from autonomy.interfaces import EgoPose
+from autonomy.watchdog import WatchdogPacketActuator
 from geometry.camera import CameraIntrinsics
 
 from .control_cycle import AcknowledgedPacketActuator
@@ -50,12 +51,13 @@ class RGBDControlLoop:
     Inputs are already opened and reset by their lifecycle owners. A failure
     closes the control cycle and makes this loop terminal. Construct a new loop
     and explicitly reset the stack for another episode. The owner must close
-    sensors/world independently. This synchronous loop is not a watchdog.
+    sensors/world independently. The baseline factory attaches a watchdog;
+    directly constructed test loops may omit it.
     """
 
     def __init__(self, owner, capture, cycle, *, calibration, ego_pose,
                  established_depth_convention, capture_timeout_s, journal,
-                 clock=time.monotonic):
+                 clock=time.monotonic, watchdog=None):
         if (isinstance(capture_timeout_s, bool)
                 or not isinstance(capture_timeout_s, (int, float))
                 or not math.isfinite(capture_timeout_s) or capture_timeout_s <= 0):
@@ -66,6 +68,7 @@ class RGBDControlLoop:
         self.calibration, self.ego_pose = calibration, ego_pose
         self.depth_convention = established_depth_convention
         self.capture_timeout_s, self.journal, self.clock = capture_timeout_s, journal, clock
+        self.watchdog = watchdog
         self._closed = False
         self._capture_frame = None
 
@@ -73,6 +76,8 @@ class RGBDControlLoop:
         if self.capture.callback_errors:
             raise RuntimeError("Sensor callback failure: " + "; ".join(self.capture.callback_errors))
         started = self.clock()  # Before the tick, never receipt/inference completion.
+        if self.watchdog is not None:
+            self.watchdog.check()
         frame_id = self.owner.tick()
         self._capture_frame = frame_id
         aligned = self.capture.capture(
@@ -99,9 +104,14 @@ class RGBDControlLoop:
             raise RuntimeError("RGB/depth control loop is closed")
         self._capture_frame = None
         try:
+            if self.watchdog is not None:
+                self.watchdog.begin_cycle()
             self.journal.write({"event": "cycle_started", "monotonic_s": self.clock()})
             result = self.cycle.capture_and_step(self._capture)
-            self.journal.write({"event": "command_acknowledged", **asdict(result)})
+            self.journal.write({
+                "event": "command_acknowledged", **asdict(result),
+                "watchdog": self.watchdog.status() if self.watchdog is not None else None,
+            })
             return result
         except Exception as error:
             # This also stops after a post-dispatch logging failure. Do not allow
@@ -116,6 +126,7 @@ class RGBDControlLoop:
                     "event": "cycle_failed", "frame_id": self._capture_frame,
                     "error_type": type(error).__name__, "reason": str(error),
                     "stop_requested": True, "physical_stop_verified": False,
+                    "watchdog": self.watchdog.status() if self.watchdog is not None else None,
                 })
             except Exception as log_error:
                 if hasattr(error, "add_note"):
@@ -124,9 +135,13 @@ class RGBDControlLoop:
 
     def close(self):
         try:
-            if not self._closed:
-                self._closed = True
-                self.cycle.close()
+            try:
+                if not self._closed:
+                    self._closed = True
+                    self.cycle.close()
+            finally:
+                if self.watchdog is not None:
+                    self.watchdog.close()
         finally:
             self.journal.close()
 
@@ -182,6 +197,14 @@ def create_baseline_rgbd_loop(
                 capture_timeout_s=capture_timeout_s, journal=journal,
             )
             cycle.reset(episode_id=episode_id, graph=graph)
+            # Reset requests an initial stop before the watchdog wrapper exists.
+            # The budget remains the admitted maximum processing wall duration;
+            # no mission status, TTL or threshold is widened by this wrapper.
+            watchdog = WatchdogPacketActuator(
+                cycle.actuator, timeout_s=freeze["operational_gate"]["max_step_wall_s"]
+            )
+            cycle.actuator = watchdog
+            loop.watchdog = watchdog
             return loop
         except Exception:
             stack.close()
