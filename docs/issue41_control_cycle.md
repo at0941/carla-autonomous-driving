@@ -301,3 +301,57 @@ This remains partial integration. It supplies neither perceived corridor coverag
 nor curvature preview to governance, raw capture archival, scenario execution or
 live acceptance. No G1 setting is changed and the S0 runner is untouched. Keep
 issue #41 open and PR #99 Draft until the remaining requirements are verified.
+
+## Follow-up: bounded surface provider and offline command (25 October 2026)
+
+`autonomy.surface_provider.TrackedSurfaceProvider` extracts the current aligned
+depth-to-front-offset calculation used in the measured approach scripts into a
+reusable policy provider. It requires every detection to have a matching current,
+confirmed, depth-valid track with the same episode/frame/source/model. It uses
+the current frame's depth estimate rather than historical median distance and
+subtracts the supplied rear-axle-to-front offset once. Every object is considered
+potentially blocking; no lateral exclusion is made from a surface point.
+
+**This is not the missing full-corridor coverage estimator.** Its point-based
+longitudinal gap has only the bounded straight-approach interpretation; it cannot
+establish full extent, arbitrary-bend clearance or empty-road visibility. It
+always returns `clearance_valid=False`. An empty batch, missing ID, expired track,
+invalid depth or incomplete association produces an invalid observation and HOLD.
+The exact live scope still requires G1 admission through the existing factory.
+Do not substitute this provider for validated clearance/resume evidence.
+
+Run the reproducible offline integration/fault checks from a clean checkout with
+the project and test dependencies installed:
+
+```powershell
+$env:PYTHONPATH = "$PWD\src"
+.\.venv\Scripts\python.exe scripts/check_issue41_integration.py --output "$HOME\Downloads\issue41-offline-01.json"
+```
+
+Use a new output filename each run; existing files are not overwritten. Exit 0
+requires `OFFLINE_CONTRACT_PASS` across seven cases: near-surface normal braking,
+empty detections, missing IDs, invalid depth, missing depth, stale capture and
+detector failure. Every case first observes startup full brake followed by a
+positive command, then checks that later packets cannot authorize throttle.
+Normal governed stopping requires a positive brake; invalid observations require
+full brake or a boundary stop request. No physical stopping claim follows from
+those command checks.
+
+The runner composes the actual `operational_stack`, `TrackDepthFilter`, surface
+provider, `TrackedGovernancePolicy`, `SpeedGovernor`, `RouteController` and
+`ControlCycle`. Only arrays/detections, a fixed ego pose, clock and actuator are
+fixtures. The JSON report contains packet diagnostics, clock validity intervals,
+stop requests, explicit fixture parameters and line-ending-normalized source
+hashes. It records `g1_admission=False`, `live_acceptance=False` and
+`physical_stop_verified=False`. This offline path does not load or alter the
+candidate baseline and provides no option to bypass live baseline admission.
+
+Preparation validation: 187 passed, one Ultralytics-dependent baseline entry-point
+test deselected; Ruff and the AST simulator-boundary check passed. The command
+produced `OFFLINE_CONTRACT_PASS` for all seven cases. The 13 new unit tests cover
+provider evidence association and the composed offline command. The earlier
+Windows controller-focused command passed 45 tests separately.
+
+The issue #41 live acceptance/fault command, harness/CARLA path equivalence,
+validated full-corridor coverage, raw sensor archival and first measured car stop
+remain outstanding. Neither this report nor CI closes those acceptance boxes.
