@@ -46,6 +46,7 @@ demonstration for the autonomous perception and navigation library.
    lane_recovery
    stack_skeleton
    issue41_control_cycle
+   issue41_first_stop_runner
    kinematic_world
    simulator_boundary
    vehicle_adapter
