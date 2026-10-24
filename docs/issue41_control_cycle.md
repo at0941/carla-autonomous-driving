@@ -1,5 +1,9 @@
 # Issue #41: shared control-cycle groundwork
 
+The bounded live composition and commands are documented in
+[the first-stop runner guide](issue41_first_stop_runner.md). It remains unverified
+in live CARLA and retains admission checks; it does not complete issue #41.
+
 Prepared 22 October 2026 against the uploaded main snapshot (8dee7b1).
 This patch is partial integration infrastructure. It does not complete #41,
 admit a G1 configuration, or demonstrate a CARLA obstacle stop.
