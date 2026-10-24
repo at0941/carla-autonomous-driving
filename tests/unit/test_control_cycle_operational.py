@@ -7,9 +7,10 @@ from autonomy.control_cycle import ControlCycle
 from autonomy.interfaces import EgoPose, FrameBundle, LaneGraph
 from autonomy.obstacle_policy import CorridorObservation, TrackedGovernancePolicy
 from autonomy.operational import operational_stack
+from autonomy.route_controller import RouteController
 from autonomy.stack import StackConfig
 from geometry.camera import CameraIntrinsics
-from navigation_control.types import ControlCommand, VehicleState
+from navigation_control.types import ControlCommand, ControllerConfig, VehicleState, Waypoint
 from obstacle_perception.tracking import TrackDepthFilter
 from obstacle_perception.types import PixelBox
 from perception.types import Detection
@@ -54,7 +55,7 @@ class Actuator:
         self.packets.append(packet)
 
 
-def rig():
+def rig(controller=None):
     host, sim, actuator = Clock(), [0.0], Actuator()
     backend = Backend(host)
 
@@ -68,7 +69,7 @@ def rig():
         TrackDepthFilter(source_id="rgb", model_version="model"),
         SpeedGovernor(GovernorConfig(4.0, 1.497566177392398, 1.5, 0.95, 6.0, 1.0, 2.0)),
         provider,
-        lambda frame, target, dt: ControlCommand(0, 0.5 if target > 0 else 0, 0),
+        controller or (lambda frame, target, dt: ControlCommand(0, 0.5 if target > 0 else 0, 0)),
         dt_s=0.05,
     )
     stack = operational_stack(
@@ -123,3 +124,23 @@ def test_actual_stack_slow_inference_stops_before_dispatch():
     assert len(actuator.packets) == 1
     assert actuator.packets[0].command.throttle == 0
     assert cycle.fault and actuator.stops == 2
+
+
+def test_real_route_controller_warmup_motion_and_fault_hold_share_one_mission():
+    controller = RouteController(
+        ControllerConfig(2.8, 0.5), (Waypoint(0, 0), Waypoint(50, 0)), "a" * 64, dt_s=0.05
+    )
+    cycle, _, actuator, step = rig(controller)
+    try:
+        mission = controller.mission
+        assert step(0).packet.command.brake == 1
+        assert mission.status == "holding"
+        assert step(1).packet.command.throttle > 0
+        assert mission.status == "running"
+        with pytest.raises(ValueError, match="expired"):
+            step(2, age=0.6)
+        assert mission.status == "holding"
+        assert controller.mission is mission and mission.route_install_count == 1
+        assert len(actuator.packets) == 2 and actuator.stops >= 2
+    finally:
+        cycle.close()

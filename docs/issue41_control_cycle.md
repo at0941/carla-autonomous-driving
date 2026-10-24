@@ -258,3 +258,46 @@ In the user's environment, run the prior combined command with
 `tests/unit/test_watchdog.py` added. Expected: **133 passed**, to be verified on
 Windows. Test brake calls use fake actuators; wall-clock timing assertions are
 bounded coordination checks, not measured live braking deadlines.
+
+## Follow-up: fixed-route controller bridge (24 October 2026)
+
+`autonomy.route_controller.RouteController` adapts `MissionEpisode` to the
+`TrackedGovernancePolicy` controller callable and its `reset`/`hold` hooks.
+Construct it from the validated mission's `ControllerConfig`, copied waypoints,
+route SHA-256 and exact fixed timestep, then pass it as the policy's controller.
+The policy's explicit episode reset starts the mission. HOLD/resume preserves
+the same mission and its single route installation. Zero governed speed means
+temporary HOLD and suppresses new goal completion; releasing HOLD permits the
+existing endpoint controller to finish and retain its completion latch.
+
+```python
+from autonomy.route_controller import RouteController
+from navigation_control.types import ControllerConfig
+
+controller = RouteController(
+    ControllerConfig(**mission.config["controller"]),
+    mission.waypoints,
+    mission.route_sha256,
+    dt_s=mission.config["runtime"]["fixed_delta_seconds"],
+)
+# Supply controller to TrackedGovernancePolicy. Its reset calls controller.reset().
+# Keep the existing admitted baseline factory and shared dispatch boundary.
+```
+
+The bridge rejects changed episodes, repeated/backward observations and changed
+timesteps before advancing mission state. A late fault may still request HOLD
+on the exact input object just evaluated; repeated HOLD for that input is
+idempotent. `last_result` exposes controller diagnostics for the future runner.
+The HOLD hook returns full brake, and the existing stack/cycle remains responsible
+for enforcing and dispatching its fault brake command.
+
+Tests cover route preservation, endpoint HOLD/release, explicit reset, invalid
+inputs and late-fault HOLD. A composed test uses the actual tracking/governance
+stack, bridge and ControlCycle with a fake backend/actuator: warmup brakes,
+governed motion reaches dispatch, and stale capture triggers HOLD and a stop
+request without reinstalling the route. No simulator truth enters the bridge.
+
+This remains partial integration. It supplies neither perceived corridor coverage
+nor curvature preview to governance, raw capture archival, scenario execution or
+live acceptance. No G1 setting is changed and the S0 runner is untouched. Keep
+issue #41 open and PR #99 Draft until the remaining requirements are verified.
