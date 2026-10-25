@@ -1,5 +1,42 @@
 # Issue #41: shared control-cycle groundwork
 
+## Current source-fix status — 25 October 2026
+
+The two startup gaps are corrected in the uncommitted source: supported minimum
+start placement (at most 25 m) replaces the fixed 40 m target, and an explicit
+braked model/tracker warm-up discards all outputs before fresh operational
+confirmation. See [startup behavior and limits](issue41_first_stop_runner.md).
+These are source changes for admission review, not a G1 approval or physical-stop
+claim. The earlier validation below describes the original pre-fix source and
+retained failed attempts; its fingerprint and test counts are historical.
+
+## Current live-validation status — 25 October 2026
+
+[Verified validation and admission results](evidence/issue41-20261025/README.md)
+retain the existing runner commands and their actual outputs. PR #99 contains all
+nine of Saviour Kwofie's commits and all canonical main through `d1edba6`; no
+merge/rebase or replacement implementation was needed. The existing shared cycle,
+RGB-D adapter, controller/provider, watchdog, JSONL journal and offline fault
+contracts are reused unchanged.
+
+**Still BLOCKED for physical-stop acceptance.** Issue #38 is closed and PR #90
+merged, but canonical `docs/gates/G1.md` explicitly records BLOCKED;
+`configs/mission_baseline.json` is `TECHNICALLY_VALIDATED_CANDIDATE`, with no
+approved runner source/scope binding. Issue closure is not G1 PASS. The guarded
+stop/timeout/missing-depth/invalid-depth commands all exited 2 before any CARLA
+connection or actuator dispatch. This is correct rejection, not physical braking
+acceptance. PR #98 / #39 remains open with CHANGES_REQUESTED; #40 is also open.
+Do not substitute this bounded runner for disputed S1–S5 scenario acceptance.
+
+The seven-case offline contract passed, all 111 focused integration tests passed,
+and full pytest passed 943 tests (1 skipped, 3 subtests). Read-only CARLA RPC probes
+at `172.28.176.1:2000` and WSL `127.0.0.1:2000` both timed out after 3 seconds.
+No new physical run, stationary stop, stop margin, screenshot or live fault response
+is claimed. No gates, source bindings, timing/validity/all-track guards or
+thresholds were overridden. The earlier sections below remain historical
+preparation records, not the current dependency/admission assessment.
+
+
 The bounded live composition and commands are documented in
 [the first-stop runner guide](issue41_first_stop_runner.md). It remains unverified
 in live CARLA and retains admission checks; it does not complete issue #41.
@@ -359,3 +396,9 @@ Windows controller-focused command passed 45 tests separately.
 The issue #41 live acceptance/fault command, harness/CARLA path equivalence,
 validated full-corridor coverage, raw sensor archival and first measured car stop
 remain outstanding. Neither this report nor CI closes those acceptance boxes.
+
+```{toctree}
+:maxdepth: 1
+
+evidence/issue41-20261025/README
+```

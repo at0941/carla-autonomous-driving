@@ -57,7 +57,7 @@ class RGBDControlLoop:
 
     def __init__(self, owner, capture, cycle, *, calibration, ego_pose,
                  established_depth_convention, capture_timeout_s, journal,
-                 clock=time.monotonic, watchdog=None):
+                 clock=time.monotonic, watchdog=None, warmup_backend=None):
         if (isinstance(capture_timeout_s, bool)
                 or not isinstance(capture_timeout_s, (int, float))
                 or not math.isfinite(capture_timeout_s) or capture_timeout_s <= 0):
@@ -71,12 +71,74 @@ class RGBDControlLoop:
         self.watchdog = watchdog
         self._closed = False
         self._capture_frame = None
+        self._warmup_backend = warmup_backend
+        self._warmed_generation = None
+        self._warmup_source = None
+        self._operational_started = False
 
-    def _capture(self):
+    @property
+    def warmup_ready(self):
+        if self._warmup_backend is None:
+            return True
+        if self._warmed_generation != self._warmup_backend.generation:
+            self._warmed_generation = None
+            self._warmup_source = None
+        return not self._closed and self._warmed_generation is not None
+
+    def warm_up_backend(self, *, calls, hold_brake, archive_source=None):
+        """Warm the reset backend while braked; never evaluate policy or emit packets.
+
+        The synchronous owner does not tick during inference. The operational
+        watchdog is not armed until step(); no positive command has been sent.
+        Capture/backend/logging errors close the loop and request braking.
+        """
+        try:
+            if (self._closed or self._warmup_backend is None or self._operational_started
+                    or type(calls) is not int or calls < 1):
+                raise RuntimeError("Warm-up requires a fresh pre-operational loop")
+            if self.watchdog is not None:
+                status = self.watchdog.status()
+                if status["fault"] is not None or status["deadline_monotonic_s"] is not None:
+                    raise RuntimeError("Warm-up requires an unarmed, fault-free watchdog")
+            backend = self._warmup_backend
+            generation = backend.generation
+            self._warmed_generation = None
+            self.journal.write({"event": "warmup_started", "generation": generation})
+            for _ in range(calls):
+                self._capture_frame = None
+                try:
+                    before = hold_brake()
+                    frame = self._capture(warmup=True)
+                    started = self.clock()
+                    backend.track(frame.rgb)  # Discard; never enters FrameDetector/filter/policy.
+                    elapsed = self.clock() - started
+                    after = hold_brake()
+                    if backend.generation != generation:
+                        raise RuntimeError("Detector reset during warm-up")
+                    self._warmup_source = (frame.frame_id, frame.sim_time_s)
+                    self.journal.write({
+                        "event": "warmup_result_discarded", "frame_id": frame.frame_id,
+                        "sim_time_s": frame.sim_time_s, "tracking_wall_s": elapsed,
+                        "generation": generation, "brake_before": before, "brake_after": after,
+                        "motion_authorized": False,
+                    })
+                finally:
+                    if archive_source is not None and self._capture_frame is not None:
+                        archive_source()
+            self.journal.write({"event": "warmup_complete", "generation": generation,
+                                "motion_authorized": False})
+            self._warmed_generation = generation
+        except Exception:
+            self._warmed_generation = None
+            self._closed = True
+            self.cycle.close()
+            raise
+
+    def _capture(self, *, warmup=False):
         if self.capture.callback_errors:
             raise RuntimeError("Sensor callback failure: " + "; ".join(self.capture.callback_errors))
         started = self.clock()  # Before the tick, never receipt/inference completion.
-        if self.watchdog is not None:
+        if self.watchdog is not None and not warmup:
             self.watchdog.check()
         frame_id = self.owner.tick()
         self._capture_frame = frame_id
@@ -91,7 +153,13 @@ class RGBDControlLoop:
             self.calibration, established_depth_convention=self.depth_convention,
             capture_started_monotonic_s=started,
         )
+        if not warmup and self._warmup_source is not None and (
+            bundle.frame_id <= self._warmup_source[0]
+            or bundle.sim_time_s <= self._warmup_source[1]
+        ):
+            raise ValueError("Operational capture must follow discarded warm-up sources")
         self.journal.write({
+            "phase": "warmup" if warmup else "operational",
             "event": "capture_joined", "episode_id": bundle.episode_id,
             "frame_id": bundle.frame_id, "sim_time_s": bundle.sim_time_s,
             "capture_started_monotonic_s": started,
@@ -104,6 +172,9 @@ class RGBDControlLoop:
             raise RuntimeError("RGB/depth control loop is closed")
         self._capture_frame = None
         try:
+            if not self.warmup_ready:
+                raise RuntimeError("Warm-up required after the last detector reset")
+            self._operational_started = True
             if self.watchdog is not None:
                 self.watchdog.begin_cycle()
             self.journal.write({"event": "cycle_started", "monotonic_s": self.clock()})
@@ -149,7 +220,7 @@ class RGBDControlLoop:
 def create_baseline_rgbd_loop(
     owner, capture, adapter, backend, policy, *, baseline_path, source_id,
     model_version, established_depth_convention, capture_timeout_s,
-    episode_id, graph, journal,
+    episode_id, graph, journal, pre_operational_warmup=False,
 ):
     """Build from the existing gated baseline; no operational-status override.
 
@@ -195,6 +266,7 @@ def create_baseline_rgbd_loop(
                 ego_pose=lambda: EgoPose(adapter.state(), adapter.vehicle.get_transform().location.z),
                 established_depth_convention=established_depth_convention,
                 capture_timeout_s=capture_timeout_s, journal=journal,
+                warmup_backend=backend if pre_operational_warmup else None,
             )
             cycle.reset(episode_id=episode_id, graph=graph)
             # Reset requests an initial stop before the watchdog wrapper exists.

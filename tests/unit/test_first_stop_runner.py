@@ -221,3 +221,74 @@ def test_navigation_scope_rejects_lateral_or_heading_departure(state):
 
 def test_navigation_scope_accepts_straight_motion():
     runner.check_approach_state(VehicleState(15, 0.1, 0.01, 4), VehicleState(0, 0, 0, 0))
+
+
+@pytest.mark.parametrize("yaw", [0, 90, 180])
+def test_start_placement_is_minimum_supported_route_offset(yaw):
+    import math
+
+    from planning.speed_governor import GovernorConfig
+
+    angle = math.radians(yaw)
+    dx, dy = math.cos(angle), math.sin(angle)
+    def vector(x, y, z=0):
+        return SimpleNamespace(x=x, y=y, z=z)
+
+    transform = SimpleNamespace(location=vector(0, 0), rotation=SimpleNamespace(yaw=yaw),
+                                get_forward_vector=lambda: vector(dx, dy))
+
+    def vertices(pose):
+        return [vector(pose.location.x + side * 2.5 * dx,
+                       pose.location.y + side * 2.5 * dy) for side in (-1, 1)]
+
+    ego = SimpleNamespace(get_transform=lambda: transform,
+                          bounding_box=SimpleNamespace(get_world_vertices=vertices))
+    target = SimpleNamespace(bounding_box=SimpleNamespace(get_world_vertices=vertices))
+    points = [SimpleNamespace(transform=SimpleNamespace(
+        location=vector(d * dx, d * dy), rotation=SimpleNamespace(yaw=yaw))) for d in range(1, 51)]
+    api = SimpleNamespace(Location=vector,
+                          Transform=lambda location, rotation: SimpleNamespace(location=location, rotation=rotation))
+    config = GovernorConfig(4, 1.497566177392398, 1.5, .9500000052154064, 6, 1, 2)
+    _, placement = runner.choose_supported_target_pose(
+        api, points, ego, target, SimpleNamespace(x_actor_m=1.5), config, 25)
+    assert placement["actor_distance_m"] == 21
+    assert placement["setup_gap_m"] == pytest.approx(16)
+    assert placement["required_gap_m"] == pytest.approx(15.142001009378749)
+    assert 0 < placement["near_axial_m"] <= placement["far_axial_m"] <= 25
+    assert 20 - 5 < placement["required_gap_m"]  # Prior metre fails full-speed gap.
+    with pytest.raises(ValueError, match="No initial target placement"):
+        runner.choose_supported_target_pose(
+            api, points, ego, target, SimpleNamespace(x_actor_m=1.5), config, 18)
+
+
+@pytest.mark.parametrize("speed,throttle,brake,ok", [
+    (0, 0, 1, True), (.2, 0, 1, False), (0, .1, 1, False), (0, 0, .5, False),
+])
+def test_startup_brake_is_acknowledged_and_checked(speed, throttle, brake, ok):
+    from unittest.mock import Mock
+
+    control = SimpleNamespace(throttle=throttle, brake=brake)
+    adapter = SimpleNamespace(apply=Mock(), state=lambda: SimpleNamespace(speed_mps=speed),
+                              vehicle=SimpleNamespace(get_control=lambda: control))
+    client = object()
+    if ok:
+        result = runner.hold_startup_brake(adapter, client, .1)
+        assert result == dict(throttle=0, brake=1, speed_mps=0)
+    else:
+        with pytest.raises(RuntimeError, match="stopped, fully braked"):
+            runner.hold_startup_brake(adapter, client, .1)
+    assert adapter.apply.call_args.kwargs["client"] is client
+    assert adapter.apply.call_args.args[0].throttle == 0
+    assert adapter.apply.call_args.args[0].brake == 1
+
+
+def test_warmup_captures_do_not_consume_or_inject_operational_fault_cycles(tmp_path):
+    capture = runner.RecordedCapture(Source(), "capture_timeout")
+    capture.phase = "warmup"
+    capture.cycle = runner.SCOPE["fault_cycle"] - 1
+    capture.capture(10, pose(), .1)
+    assert not capture.injected and capture.cycle == runner.SCOPE["fault_cycle"] - 1
+    capture.phase = "operational"
+    with pytest.raises(TimeoutError, match="INJECTED"):
+        capture.capture(11, pose(), .1)
+    assert capture.injected and capture.cycle == runner.SCOPE["fault_cycle"]

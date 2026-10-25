@@ -28,15 +28,18 @@ from carla_adapter.rgbd_control_loop import CycleJournal, create_baseline_rgbd_l
 from carla_adapter.sensors import CameraRig, RGBDCapture
 from carla_adapter.vehicle import FixedVehicleAdapter
 from carla_adapter.world import SynchronousWorldSession, WorldTiming, _settings_record
-from navigation_control.types import ControllerConfig, VehicleState, Waypoint
+from navigation_control.types import ControlCommand, ControllerConfig, VehicleState, Waypoint
 from obstacle_perception.box_depth import DepthPolicy
 from obstacle_perception.tracking import TrackDepthFilter, TrackPolicy
-from planning.speed_governor import SpeedGovernor
+from planning.speed_governor import SpeedGovernor, stopping_distance
 
 SCOPE = {
     "kind": "bounded_stationary_vehicle_first_stop_no_removal_or_resume",
     "server": "0.9.16", "map": "Town10HD_Opt", "spawn_index": 22,
-    "straight_length_m": 50.0, "target_actor_distance_m": 40.0,
+    "straight_length_m": 50.0, "max_target_actor_distance_m": 25.0,
+    "target_start_policy": "smallest_1m_offset_with_full_candidate_gap_and_supported_bbox_depth",
+    "pre_operational_tracking_calls": 2,
+    "warmup_outputs": "discarded; fresh post-warmup confirmation required",
     "max_heading_error_deg": 2.0, "max_lateral_deviation_m": 0.5,
     "max_sim_seconds": 30.0, "settle_ticks": 20,
     "fault_cycle": 40, "post_fault_brake_ticks": 20,
@@ -116,11 +119,14 @@ class RecordedCapture:
         self.cycle = 0
         self.source = self.input = None
         self.injected = False
+        self.phase = "operational"
 
     def capture(self, frame_id, ego, timeout_s):
         self.source = self.input = None
-        self.cycle += 1
-        self.injected = self.fault != "none" and self.cycle >= SCOPE["fault_cycle"]
+        if self.phase == "operational":
+            self.cycle += 1
+        self.injected = (self.phase == "operational" and self.fault != "none"
+                         and self.cycle >= SCOPE["fault_cycle"])
         self.source = self.raw.capture(frame_id, ego, timeout_s)
         if self.injected and self.fault == "capture_timeout":
             raise TimeoutError("INJECTED timeout after real source read; input withheld")
@@ -152,7 +158,7 @@ class RecordedCapture:
                 np.save(stream, array, allow_pickle=False)
             files[name] = {"file": path.name, "sha256": digest(path)}
         journal.write({
-            "event": "source_archived", "frame_id": self.source.frame_id,
+            "event": "source_archived", "phase": self.phase, "frame_id": self.source.frame_id,
             "sim_time_s": self.source.sim_time_s, "ego": asdict(self.source.ego),
             "received_monotonic_s": self.source.received_monotonic_s,
             "files": files, "injection": self.fault if self.injected else None,
@@ -199,6 +205,47 @@ def evaluation_gap(ego, target):
         return min(values), max(values)
 
     return interval(target)[0] - interval(ego)[1]
+
+
+def choose_supported_target_pose(api, points, ego, target, rig, governor, max_depth_m):
+    """Setup/evaluation geometry only; never supplied to policy or control.
+
+    Choose the first metre-spaced route point leaving the full 4 m/s envelope
+    and placing the entire target box inside the reviewed axial-depth support.
+    """
+    transform = ego.get_transform()
+    direction = transform.get_forward_vector()
+
+    def project(vertex):
+        return vertex.x * direction.x + vertex.y * direction.y + vertex.z * direction.z
+
+    ego_front = max(project(v) for v in ego.bounding_box.get_world_vertices(transform))
+    camera_origin = project(transform.location) + rig.x_actor_m
+    required_gap = governor.stop_margin_m + stopping_distance(
+        governor.cruise_mps, governor.deceleration_mps2, governor.response_budget_s
+    )
+    for distance, point in enumerate(points[:int(SCOPE["max_target_actor_distance_m"])], 1):
+        t = point.transform
+        pose = api.Transform(api.Location(t.location.x, t.location.y, t.location.z + 0.05),
+                             t.rotation)
+        depths = [project(v) - camera_origin
+                  for v in target.bounding_box.get_world_vertices(pose)]
+        gap = min(depths) + camera_origin - ego_front
+        if gap >= required_gap and 0 < min(depths) <= max(depths) <= max_depth_m:
+            return pose, dict(actor_distance_m=distance, setup_gap_m=gap,
+                              required_gap_m=required_gap, near_axial_m=min(depths),
+                              far_axial_m=max(depths), evaluation_only=True)
+    raise ValueError("No initial target placement satisfies unchanged gap/depth bounds")
+
+
+def hold_startup_brake(adapter, client, stopped_speed_mps):
+    """Acknowledge full brake and verify actual control/stationarity before warm-up."""
+    adapter.apply(ControlCommand(0, 0, 1), client=client)
+    control = adapter.vehicle.get_control()
+    speed = adapter.state().speed_mps
+    if control.throttle != 0 or control.brake != 1 or abs(speed) > stopped_speed_mps:
+        raise RuntimeError("Pre-operational warm-up requires a stopped, fully braked ego")
+    return dict(throttle=control.throttle, brake=control.brake, speed_mps=speed)
 
 
 def check_approach_state(state, origin):
@@ -275,7 +322,7 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
         for _ in range(SCOPE["settle_ticks"]):
             owner.tick()
         adapter = FixedVehicleAdapter(ego, baseline["controller"]["max_steering_angle_rad"])
-        position = points[int(SCOPE["target_actor_distance_m"]) - 1].transform
+        position = points[int(SCOPE["max_target_actor_distance_m"]) - 1].transform
         target_pose = carla.Transform(
             carla.Location(position.location.x, position.location.y, position.location.z + 0.05),
             position.rotation,
@@ -284,6 +331,12 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
         if target is None:
             raise RuntimeError("Obstacle spawn failed")
         target.set_simulate_physics(False)
+        governor_config = frozen_governor_config(baseline_path)
+        start_pose, placement = choose_supported_target_pose(
+            carla, points, ego, target, rig, governor_config, profile["depth_policy"]["max_depth_m"]
+        )
+        target.set_transform(start_pose)
+        report["startup_placement"] = placement  # Evaluation/setup only.
         origin = adapter.state()
         check_approach_state(origin, VehicleState(
             origin.x_m, origin.y_m, -math.radians(points[0].transform.rotation.yaw), 0))
@@ -300,7 +353,7 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
         policy = TrackedGovernancePolicy(
             TrackDepthFilter(source_id="front-rgbd", model_version=model["sha256"],
                              policy=TrackPolicy(**profile["track_policy"]), depth_policy=depth_policy),
-            SpeedGovernor(frozen_governor_config(baseline_path)),
+            SpeedGovernor(governor_config),
             provider, controller, dt_s=profile["fixed_delta_seconds"],
         )
         report.update(route=route, route_sha256=route_hash, front_from_rear_m=front,
@@ -318,6 +371,7 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
                     source_id="front-rgbd", model_version=model["sha256"],
                     established_depth_convention="axial", capture_timeout_s=0.5,
                     episode_id=episode, graph=LaneGraph((), ()), journal=journal,
+                    pre_operational_warmup=True,
                 )
                 original_pose = loop.ego_pose
 
@@ -328,6 +382,19 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
 
                 loop.ego_pose = checked_pose
                 report["calibration"] = asdict(loop.calibration)
+                stopped_speed = json.loads((root / "configs/acceptance.json").read_text())[
+                    "stopped_speed_mps"
+                ]
+                recorded.phase = "warmup"
+                try:
+                    loop.warm_up_backend(
+                        calls=SCOPE["pre_operational_tracking_calls"],
+                        hold_brake=lambda: hold_startup_brake(adapter, client, stopped_speed),
+                        archive_source=lambda: recorded.archive(output / "frames", journal),
+                    )
+                finally:
+                    recorded.phase = "operational"
+                report["warmup_completed"] = loop.warmup_ready
                 report["cycles"] = 0
                 report["positive_command_cycles"] = 0
                 report["moving_observation_cycles"] = 0
