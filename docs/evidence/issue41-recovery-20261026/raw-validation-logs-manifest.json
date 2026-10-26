@@ -1,0 +1,39 @@
+{
+  "archive": "raw-validation-logs.zip",
+  "bytes": 12634,
+  "sha256": "5e0829681322da41aeeba562736d49ae695f860f70287e0b39730e21f541fd4f",
+  "content_kind": "Unedited raw generated validation output",
+  "preservation": "The six standalone logs were archived byte-for-byte without whitespace normalization or other content edits; they are stored as archive members, not standalone working-tree files.",
+  "members": [
+    {
+      "name": "approach-sphinx.log",
+      "bytes": 8407,
+      "sha256": "e57aaed55ca3b0324561af0dc881fbcb3d67523d379c1502104e546095ae2a5a"
+    },
+    {
+      "name": "approach-survey-03.log",
+      "bytes": 5911,
+      "sha256": "b08bd77d99606ad7798702c741f0aad5cf3e6dee26f93680c8d9fc2481d5f497"
+    },
+    {
+      "name": "live-followup-sphinx.log",
+      "bytes": 8976,
+      "sha256": "5323c517e79c16526c23916de6d0cbb95ad471cfd3cae45f54693bb0d1f45ea7"
+    },
+    {
+      "name": "pytest.log",
+      "bytes": 14564,
+      "sha256": "4dc3b445d357676e1eab44346d43ec4c1dd1323b57846f0b45351c405ab45886"
+    },
+    {
+      "name": "sphinx-final.log",
+      "bytes": 8410,
+      "sha256": "7ea492eb7563e99a714b9427b64d02b2151ab5d84ebf7f868129407ad6b784b7"
+    },
+    {
+      "name": "sphinx.log",
+      "bytes": 13076,
+      "sha256": "d4503d1266719ee770703d68ce2ca1d1e2da7cbd0b6536a65e74744ac990d812"
+    }
+  ]
+}

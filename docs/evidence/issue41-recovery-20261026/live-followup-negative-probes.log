@@ -1,0 +1,82 @@
+{
+  "status": "ISOLATED_PROPOSAL_VERIFIED_NOT_APPROVED",
+  "runner_scope_sha256": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+  "source_count": 125,
+  "probes": [
+    {
+      "probe": "positive_exact_proposal",
+      "result": "ACCEPTED_EXACT_PROPOSAL_IN_ISOLATION"
+    },
+    {
+      "probe": "candidate",
+      "result": "REJECTED",
+      "reason": "Baseline is not frozen for operational governance"
+    },
+    {
+      "probe": "wrong_fingerprint",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    },
+    {
+      "probe": "wrong_revision",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    },
+    {
+      "probe": "cruise_4.5",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    },
+    {
+      "probe": "deceleration_1.6",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    },
+    {
+      "probe": "response_1.0",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    },
+    {
+      "probe": "margin_5.9",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    },
+    {
+      "probe": "pedestrian_scope",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    },
+    {
+      "probe": "general_profile",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    },
+    {
+      "probe": "wrong_config_identity",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    },
+    {
+      "probe": "changed_source",
+      "result": "REJECTED",
+      "reason": "Admitted source inventory mismatch"
+    },
+    {
+      "probe": "missing_source",
+      "result": "REJECTED",
+      "reason": "Admitted source inventory mismatch"
+    },
+    {
+      "probe": "added_source",
+      "result": "REJECTED",
+      "reason": "Admitted source inventory mismatch"
+    },
+    {
+      "probe": "changed_config_field",
+      "result": "REJECTED",
+      "reason": "Admitted configuration identity mismatch"
+    }
+  ],
+  "production_modified": false
+}

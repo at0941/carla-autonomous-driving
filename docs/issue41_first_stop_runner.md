@@ -2,13 +2,15 @@
 
 This composes `RouteController`, `TrackedSurfaceProvider`, the gated baseline
 stack, exact-frame RGB/depth loop, acknowledged actuator and thread watchdog.
-It does not replace S0. No live execution of this runner has been verified.
-Issue #41 remains open.
+It does not replace S0. Fresh recovery runs demonstrate motion and moving-fault
+braking; normal target-induced stop acceptance remains blocked. Issue #41 remains open.
 
 The [25 October validation](evidence/issue41-20261025/README.md) records a passed
 offline contract and admission-blocked live commands, not a physical-stop PASS.
-Canonical G1 remains BLOCKED despite issue #38 being closed; do not override the
-runner gate or populate its scope binding to force execution.
+Canonical G1 admission has since been published. The reconstructed runner remains
+blocked on its exact new source binding; do not override admission. The
+[26 October recovery](evidence/issue41-recovery-20261026/README.md) records the
+durable checkout, source proposal and outstanding fresh live acceptance.
 
 ## Offline admission check
 
@@ -20,10 +22,11 @@ $env:PYTHONPATH = "$PWD\src"
 .\.venv\Scripts\python.exe -m carla_adapter.first_stop_runner --output ..\issue41-preflight-01
 ```
 
-Every output directory must be new. The current candidate returns `BLOCKED`
-and exit code **2**, writes `report.json`, and never imports CARLA, loads a model,
-connects, spawns or drives. This is expected, not acceptance or a failed unit test.
-There is no force/override option.
+Every output directory must be new. The locally authorized reconstructed binding
+now permits the offline admission check (exit **0**); it does not itself connect
+or drive. Candidate, stale source or altered configuration still return `BLOCKED`
+and exit **2** before live imports. There is no force/override option. This local
+follow-up remains uncommitted and does not claim normal-stop acceptance.
 
 Live startup requires the existing `FROZEN_GATED_OPERATIONAL` profile and exact
 model/tracker/rig/depth/confirmation/timing checks. G1 must additionally bind
@@ -40,7 +43,8 @@ is excluded to avoid a circular hash; its byte hash/snapshot are recorded separa
 ## Bounded scope
 
 The source-declared `SCOPE` fixes client/server 0.9.16, the measured Town10HD_Opt
-OpenDRIVE identity, spawn 22 and a straight 50 m approach. The stationary Tesla
+OpenDRIVE identity and a 25 m straight setup at s=79 m of the unchanged frozen
+route. The entire frozen route remains installed in the controller. The stationary Tesla
 uses the **first metre-spaced route point, at most 25 m ahead**, whose actual
 bounding box leaves the full 4.0 m/s candidate stopping gap and lies wholly inside
 the unchanged positive axial-depth support. Setup computes the required gap from
@@ -56,8 +60,9 @@ fault braking during capture. Routes use the existing rear-axle/right-handed
 coordinate convention.
 
 This is a separate bounded first-stop trial, **not** PR #98's S1–S5 suite. It
-does not use its disputed removal timer or verify its fixes. PR #98 still needs
-review before that suite is used. Full corridor coverage, pedestrians, bends,
+does not use scenario removal logic. Canonical main now contains the accepted
+#39 scenario/evaluation work; this runner does not claim its verification as
+#41 physical acceptance. Full corridor coverage, pedestrians, bends,
 removal/resumption and five-run acceptance are not established here.
 
 Only frame observations, admitted configuration and ego navigation geometry
@@ -242,3 +247,22 @@ admission. No physical-stop experiment is required to review the source fixes;
 real scene/depth support, warm-up/brake delivery, fault response and physical
 stopping still need the subsequent admitted live run. Any unsupported unrelated
 track still forces HOLD; no successful live motion is promised by offline tests.
+
+```{toctree}
+:hidden:
+
+evidence/issue41-recovery-20261026/README
+evidence/issue41-recovery-20261026/ai-journal
+```
+
+```{toctree}
+:hidden:
+
+evidence/issue41-recovery-20261026/approach-qualification
+```
+
+```{toctree}
+:hidden:
+
+evidence/issue41-recovery-20261026/approach-live-update
+```

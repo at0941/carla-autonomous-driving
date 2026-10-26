@@ -1,0 +1,4384 @@
+{
+  "qualification_only": true,
+  "runner_fingerprint": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+  "runtime_source_changed": false,
+  "surveys": {
+    "approach-survey-02": [
+      {
+        "route_s_m": 79.0,
+        "status": "QUALIFIED_SAMPLED_APPROACH_NOT_ACCEPTANCE",
+        "reason": null,
+        "road_id": 21,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208225718218515,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133333861368385,
+          "far_axial_m": 20.925116396177458,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 77.57727813720703,
+          "y": 24.899572372436523,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 79.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7386,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.2,
+            "route_s_m": 79.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7389,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.4,
+            "route_s_m": 79.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7392,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.6000000000000001,
+            "route_s_m": 79.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7395,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.8,
+            "route_s_m": 79.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7398,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.0,
+            "route_s_m": 80.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7401,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.2000000000000002,
+            "route_s_m": 80.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7404,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.4000000000000001,
+            "route_s_m": 80.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7407,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.6,
+            "route_s_m": 80.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7410,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.8,
+            "route_s_m": 80.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7413,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.0,
+            "route_s_m": 81.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7416,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.2,
+            "route_s_m": 81.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7419,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.4000000000000004,
+            "route_s_m": 81.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7422,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.6,
+            "route_s_m": 81.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7425,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.8000000000000003,
+            "route_s_m": 81.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7428,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.0,
+            "route_s_m": 82.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7431,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.2,
+            "route_s_m": 82.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7434,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.4000000000000004,
+            "route_s_m": 82.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7437,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.6,
+            "route_s_m": 82.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7440,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.8000000000000003,
+            "route_s_m": 82.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7443,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.0,
+            "route_s_m": 83.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7446,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.2,
+            "route_s_m": 83.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7449,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.4,
+            "route_s_m": 83.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7452,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.6000000000000005,
+            "route_s_m": 83.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7455,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.800000000000001,
+            "route_s_m": 83.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7458,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.0,
+            "route_s_m": 84.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7461,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.2,
+            "route_s_m": 84.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7464,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.4,
+            "route_s_m": 84.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7467,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.6000000000000005,
+            "route_s_m": 84.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7470,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.800000000000001,
+            "route_s_m": 84.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7473,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.0,
+            "route_s_m": 85.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7476,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.2,
+            "route_s_m": 85.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7479,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.4,
+            "route_s_m": 85.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7482,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.6000000000000005,
+            "route_s_m": 85.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7485,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.800000000000001,
+            "route_s_m": 85.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7488,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.0,
+            "route_s_m": 86.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7491,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.2,
+            "route_s_m": 86.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7494,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.4,
+            "route_s_m": 86.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7497,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.6000000000000005,
+            "route_s_m": 86.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7500,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.800000000000001,
+            "route_s_m": 86.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7503,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.0,
+            "route_s_m": 87.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7506,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.200000000000001,
+            "route_s_m": 87.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7509,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.4,
+            "route_s_m": 87.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7512,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.6,
+            "route_s_m": 87.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7515,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.8,
+            "route_s_m": 87.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7518,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.0,
+            "route_s_m": 88.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7521,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.200000000000001,
+            "route_s_m": 88.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7524,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.4,
+            "route_s_m": 88.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7527,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.600000000000001,
+            "route_s_m": 88.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7530,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.8,
+            "route_s_m": 88.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7533,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.0,
+            "route_s_m": 89.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7536,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.200000000000001,
+            "route_s_m": 89.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7539,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.4,
+            "route_s_m": 89.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7542,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.600000000000001,
+            "route_s_m": 89.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7545,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.8,
+            "route_s_m": 89.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7548,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.0,
+            "route_s_m": 90.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7551,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.200000000000001,
+            "route_s_m": 90.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7554,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.4,
+            "route_s_m": 90.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7557,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.600000000000001,
+            "route_s_m": 90.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7560,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.8,
+            "route_s_m": 90.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 7563,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.0,
+            "route_s_m": 91.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 7566,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.200000000000001,
+            "route_s_m": 91.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 7569,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.4,
+            "route_s_m": 91.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 7572,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.600000000000001,
+            "route_s_m": 91.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 7575,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.708225718218515,
+            "route_s_m": 91.70822571821851,
+            "status": "SUPPORTED",
+            "last_frame_id": 7578,
+            "last_reason": "bounded_surface_only"
+          }
+        ],
+        "sampled_frames": 89,
+        "classes": {
+          "car": 87
+        }
+      }
+    ],
+    "approach-survey-03": [
+      {
+        "route_s_m": 0.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.20821604170376,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.13332581061961,
+          "far_axial_m": 20.925106242429354,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": -1.4224191904067993,
+          "y": 24.680068969726562,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 0.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 19532,
+            "last_reason": "unconfirmed_or_invalid_depth"
+          }
+        ],
+        "sampled_frames": 11,
+        "classes": {
+          "car": 9,
+          "traffic light": 10
+        }
+      },
+      {
+        "route_s_m": 1.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208220088834814,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133329880070377,
+          "far_axial_m": 20.92511015820784,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": -0.4224229156970978,
+          "y": 24.68284797668457,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 1.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 19591,
+            "last_reason": "unconfirmed_or_invalid_depth"
+          }
+        ],
+        "sampled_frames": 13,
+        "classes": {
+          "car": 11,
+          "traffic light": 12
+        }
+      },
+      {
+        "route_s_m": 2.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208219216491123,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.13332953078697,
+          "far_axial_m": 20.92510949381531,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 0.5775732398033142,
+          "y": 24.685626983642578,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 2.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 19652,
+            "last_reason": "unconfirmed_or_invalid_depth"
+          }
+        ],
+        "sampled_frames": 14,
+        "classes": {
+          "car": 12,
+          "traffic light": 13
+        }
+      },
+      {
+        "route_s_m": 3.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208219102581408,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133329416877256,
+          "far_axial_m": 20.925109499114427,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 1.5775693655014038,
+          "y": 24.688405990600586,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 3.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 19723,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 24,
+        "classes": {
+          "car": 22,
+          "traffic light": 43
+        }
+      },
+      {
+        "route_s_m": 4.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.20821921649112,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.13332953078697,
+          "far_axial_m": 20.925109493815313,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 2.5775656700134277,
+          "y": 24.69118309020996,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 4.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 19774,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 5,
+        "classes": {
+          "car": 3,
+          "traffic light": 2
+        }
+      },
+      {
+        "route_s_m": 5.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208219320229048,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133329583966493,
+          "far_axial_m": 20.92510944587049,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 3.577561855316162,
+          "y": 24.69396209716797,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 5.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 19845,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.2,
+            "route_s_m": 5.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 19848,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.4,
+            "route_s_m": 5.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 19851,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.6000000000000001,
+            "route_s_m": 5.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 19854,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.8,
+            "route_s_m": 5.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 19857,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.0,
+            "route_s_m": 6.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 19860,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.2000000000000002,
+            "route_s_m": 6.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 19863,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.4000000000000001,
+            "route_s_m": 6.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 19866,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.6,
+            "route_s_m": 6.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 19869,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.8,
+            "route_s_m": 6.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 19872,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.0,
+            "route_s_m": 7.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 19875,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.2,
+            "route_s_m": 7.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 19878,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.4000000000000004,
+            "route_s_m": 7.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 19881,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.6,
+            "route_s_m": 7.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 19884,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.8000000000000003,
+            "route_s_m": 7.800000000000001,
+            "status": "SUPPORTED",
+            "last_frame_id": 19887,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.0,
+            "route_s_m": 8.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 19890,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.2,
+            "route_s_m": 8.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 19893,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.4000000000000004,
+            "route_s_m": 8.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 19896,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.6,
+            "route_s_m": 8.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 19899,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.8000000000000003,
+            "route_s_m": 8.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 19902,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.0,
+            "route_s_m": 9.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 19905,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.2,
+            "route_s_m": 9.2,
+            "status": "INCOMPLETE",
+            "last_frame_id": 19908,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 46,
+        "classes": {
+          "traffic light": 44,
+          "car": 43
+        }
+      },
+      {
+        "route_s_m": 6.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208218669598052,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133328438513903,
+          "far_axial_m": 20.92510875111482,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 4.5775580406188965,
+          "y": 24.696741104125977,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 6.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 19980,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.2,
+            "route_s_m": 6.2,
+            "status": "INCOMPLETE",
+            "last_frame_id": 19983,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 26,
+        "classes": {
+          "traffic light": 23,
+          "car": 24
+        }
+      },
+      {
+        "route_s_m": 7.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208218790040739,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133329213388375,
+          "far_axial_m": 20.92510915073146,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 5.577554225921631,
+          "y": 24.699520111083984,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 7.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20053,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.2,
+            "route_s_m": 7.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20056,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.4,
+            "route_s_m": 7.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20059,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.6000000000000001,
+            "route_s_m": 7.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20062,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.8,
+            "route_s_m": 7.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 20065,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.0,
+            "route_s_m": 8.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20068,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.2000000000000002,
+            "route_s_m": 8.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20071,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.4000000000000001,
+            "route_s_m": 8.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20074,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.6,
+            "route_s_m": 8.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20077,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.8,
+            "route_s_m": 8.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 20080,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.0,
+            "route_s_m": 9.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20083,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.2,
+            "route_s_m": 9.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20086,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.4000000000000004,
+            "route_s_m": 9.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20089,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.6,
+            "route_s_m": 9.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20092,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.8000000000000003,
+            "route_s_m": 9.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 20095,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.0,
+            "route_s_m": 10.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20098,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.2,
+            "route_s_m": 10.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20101,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.4000000000000004,
+            "route_s_m": 10.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20104,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.6,
+            "route_s_m": 10.6,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20107,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 43,
+        "classes": {
+          "car": 41,
+          "traffic light": 40
+        }
+      },
+      {
+        "route_s_m": 8.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208219363332597,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133329295562305,
+          "far_axial_m": 20.925109024177914,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 6.577550411224365,
+          "y": 24.70229721069336,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 8.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20179,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.2,
+            "route_s_m": 8.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20182,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.4,
+            "route_s_m": 8.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20185,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.6000000000000001,
+            "route_s_m": 8.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20188,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.8,
+            "route_s_m": 8.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 20191,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.0,
+            "route_s_m": 9.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20194,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.2000000000000002,
+            "route_s_m": 9.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20197,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.4000000000000001,
+            "route_s_m": 9.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20200,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.6,
+            "route_s_m": 9.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20203,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.8,
+            "route_s_m": 9.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 20206,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.0,
+            "route_s_m": 10.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20209,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.2,
+            "route_s_m": 10.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20212,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.4000000000000004,
+            "route_s_m": 10.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20215,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.6,
+            "route_s_m": 10.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20218,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.8000000000000003,
+            "route_s_m": 10.8,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20221,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 39,
+        "classes": {
+          "traffic light": 36,
+          "car": 37
+        }
+      },
+      {
+        "route_s_m": 9.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208219322668256,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133329469020104,
+          "far_axial_m": 20.92510885771776,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 7.5775465965271,
+          "y": 24.705076217651367,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 9.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20295,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.2,
+            "route_s_m": 9.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20298,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.4,
+            "route_s_m": 9.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20301,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.6000000000000001,
+            "route_s_m": 9.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20304,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.8,
+            "route_s_m": 9.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 20307,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.0,
+            "route_s_m": 10.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20310,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.2000000000000002,
+            "route_s_m": 10.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20313,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.4000000000000001,
+            "route_s_m": 10.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20316,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.6,
+            "route_s_m": 10.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20319,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.8,
+            "route_s_m": 10.8,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20322,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 34,
+        "classes": {
+          "traffic light": 31,
+          "car": 32
+        }
+      },
+      {
+        "route_s_m": 10.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208217006181506,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133327189439896,
+          "far_axial_m": 20.92510884328895,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 8.577542304992676,
+          "y": 24.707855224609375,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 10.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20394,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.2,
+            "route_s_m": 10.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20397,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.4,
+            "route_s_m": 10.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20400,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.6000000000000001,
+            "route_s_m": 10.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20403,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.8,
+            "route_s_m": 10.8,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20406,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 29,
+        "classes": {
+          "car": 27,
+          "traffic light": 26
+        }
+      },
+      {
+        "route_s_m": 11.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208217475018596,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.13332738492637,
+          "far_axial_m": 20.925108626734442,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 9.57753849029541,
+          "y": 24.710634231567383,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 11.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20477,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 24,
+        "classes": {
+          "car": 21,
+          "traffic light": 22
+        }
+      },
+      {
+        "route_s_m": 12.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208215640226289,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133325000851517,
+          "far_axial_m": 20.925105202297516,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 10.577530860900879,
+          "y": 24.713411331176758,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 12.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20546,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 24,
+        "classes": {
+          "traffic light": 22,
+          "car": 21
+        }
+      },
+      {
+        "route_s_m": 13.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208219697306307,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133328939795067,
+          "far_axial_m": 20.925108904950523,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 11.577530860900879,
+          "y": 24.716190338134766,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 13.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20596,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 5,
+        "classes": {
+          "traffic light": 7,
+          "car": 3
+        }
+      },
+      {
+        "route_s_m": 14.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.20821508270354,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133324380835028,
+          "far_axial_m": 20.925104930333156,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 12.577523231506348,
+          "y": 24.718969345092773,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 14.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20648,
+            "last_reason": "unconfirmed_or_invalid_depth"
+          }
+        ],
+        "sampled_frames": 5,
+        "classes": {
+          "car": 3,
+          "traffic light": 4
+        }
+      },
+      {
+        "route_s_m": 15.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.20821940367996,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133328803157802,
+          "far_axial_m": 20.92510907694831,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 13.577523231506348,
+          "y": 24.72174644470215,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 15.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20700,
+            "last_reason": "unconfirmed_or_invalid_depth"
+          }
+        ],
+        "sampled_frames": 7,
+        "classes": {
+          "car": 5,
+          "traffic light": 6
+        }
+      },
+      {
+        "route_s_m": 16.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208216253383561,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.13332547238771,
+          "far_axial_m": 20.925105299094092,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 14.577515602111816,
+          "y": 24.724525451660156,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 16.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20753,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 6,
+        "classes": {
+          "traffic light": 11,
+          "car": 4
+        }
+      },
+      {
+        "route_s_m": 17.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208218648099313,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133328342418217,
+          "far_axial_m": 20.925108546867904,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 15.577515602111816,
+          "y": 24.727304458618164,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 17.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20805,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 5,
+        "classes": {
+          "car": 5,
+          "traffic light": 4
+        }
+      },
+      {
+        "route_s_m": 18.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.20821912484607,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133328816884138,
+          "far_axial_m": 20.925108643544014,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 16.577512741088867,
+          "y": 24.730083465576172,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 18.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20858,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 6,
+        "classes": {
+          "traffic light": 6,
+          "car": 4
+        }
+      },
+      {
+        "route_s_m": 19.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208219834849121,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133329289736665,
+          "far_axial_m": 20.92510911641204,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 17.5775089263916,
+          "y": 24.732860565185547,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 19.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 20913,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 8,
+        "classes": {
+          "traffic light": 11,
+          "car": 6
+        }
+      },
+      {
+        "route_s_m": 20.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208219028197078,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133328485618883,
+          "far_axial_m": 20.92510888595715,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 18.577505111694336,
+          "y": 24.735639572143555,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 20.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20983,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.2,
+            "route_s_m": 20.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 20986,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.4,
+            "route_s_m": 20.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 20989,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.6000000000000001,
+            "route_s_m": 20.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 20992,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.8,
+            "route_s_m": 20.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 20995,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.0,
+            "route_s_m": 21.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 20998,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.2000000000000002,
+            "route_s_m": 21.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 21001,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.4000000000000001,
+            "route_s_m": 21.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 21004,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.6,
+            "route_s_m": 21.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 21007,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.8,
+            "route_s_m": 21.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 21010,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.0,
+            "route_s_m": 22.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 21013,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.2,
+            "route_s_m": 22.2,
+            "status": "INCOMPLETE",
+            "last_frame_id": 21016,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 36,
+        "classes": {
+          "traffic light": 67,
+          "car": 34
+        }
+      },
+      {
+        "route_s_m": 21.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.20821888860679,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133328420393106,
+          "far_axial_m": 20.925109198308906,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 19.57750129699707,
+          "y": 24.738418579101562,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 21.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 21069,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 6,
+        "classes": {
+          "car": 4,
+          "traffic light": 11
+        }
+      },
+      {
+        "route_s_m": 22.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Approach contains unsupported/unconfirmed all-track observation",
+        "road_id": 20,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208218658997886,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.13332813519175,
+          "far_axial_m": 20.925109639880947,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 20.577497482299805,
+          "y": 24.74119758605957,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 22.0,
+            "status": "INCOMPLETE",
+            "last_frame_id": 21121,
+            "last_reason": "incomplete_track_association"
+          }
+        ],
+        "sampled_frames": 5,
+        "classes": {
+          "car": 3,
+          "traffic light": 7
+        }
+      },
+      {
+        "route_s_m": 23.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 24.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 25.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 26.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 27.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 28.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 29.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 30.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 31.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 32.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 33.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 34.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 35.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 36.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 37.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 38.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 39.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 40.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 41.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 42.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 43.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 44.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 45.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 46.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 47.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 48.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 49.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 50.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 51.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 52.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 53.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 54.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 55.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 56.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 57.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 58.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 59.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 60.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 61.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 62.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 63.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 64.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 65.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 66.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 67.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 68.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 69.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 70.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 71.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 72.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 73.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 74.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 75.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 76.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 77.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 78.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Junction start is outside scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 79.0,
+        "status": "QUALIFIED_SAMPLED_APPROACH_NOT_ACCEPTANCE",
+        "reason": null,
+        "road_id": 21,
+        "lane_id": -1,
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208225718218515,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133333861368385,
+          "far_axial_m": 20.925116396177458,
+          "evaluation_only": true
+        },
+        "target_transform": {
+          "x": 77.57727813720703,
+          "y": 24.899572372436523,
+          "z": 0.05000000074505806,
+          "yaw": 0.15919755399227142
+        },
+        "poses": [
+          {
+            "distance_m": 0.0,
+            "route_s_m": 79.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22286,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.2,
+            "route_s_m": 79.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22289,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.4,
+            "route_s_m": 79.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22292,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.6000000000000001,
+            "route_s_m": 79.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22295,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 0.8,
+            "route_s_m": 79.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22298,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.0,
+            "route_s_m": 80.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22301,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.2000000000000002,
+            "route_s_m": 80.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22304,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.4000000000000001,
+            "route_s_m": 80.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22307,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.6,
+            "route_s_m": 80.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22310,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 1.8,
+            "route_s_m": 80.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22313,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.0,
+            "route_s_m": 81.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22316,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.2,
+            "route_s_m": 81.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22319,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.4000000000000004,
+            "route_s_m": 81.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22322,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.6,
+            "route_s_m": 81.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22325,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 2.8000000000000003,
+            "route_s_m": 81.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22328,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.0,
+            "route_s_m": 82.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22331,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.2,
+            "route_s_m": 82.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22334,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.4000000000000004,
+            "route_s_m": 82.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22337,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.6,
+            "route_s_m": 82.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22340,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 3.8000000000000003,
+            "route_s_m": 82.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22343,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.0,
+            "route_s_m": 83.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22346,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.2,
+            "route_s_m": 83.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22349,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.4,
+            "route_s_m": 83.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22352,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.6000000000000005,
+            "route_s_m": 83.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22355,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 4.800000000000001,
+            "route_s_m": 83.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22358,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.0,
+            "route_s_m": 84.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22361,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.2,
+            "route_s_m": 84.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22364,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.4,
+            "route_s_m": 84.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22367,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.6000000000000005,
+            "route_s_m": 84.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22370,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 5.800000000000001,
+            "route_s_m": 84.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22373,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.0,
+            "route_s_m": 85.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22376,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.2,
+            "route_s_m": 85.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22379,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.4,
+            "route_s_m": 85.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22382,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.6000000000000005,
+            "route_s_m": 85.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22385,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 6.800000000000001,
+            "route_s_m": 85.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22388,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.0,
+            "route_s_m": 86.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22391,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.2,
+            "route_s_m": 86.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22394,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.4,
+            "route_s_m": 86.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22397,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.6000000000000005,
+            "route_s_m": 86.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22400,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 7.800000000000001,
+            "route_s_m": 86.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22403,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.0,
+            "route_s_m": 87.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22406,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.200000000000001,
+            "route_s_m": 87.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22409,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.4,
+            "route_s_m": 87.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22412,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.6,
+            "route_s_m": 87.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22415,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 8.8,
+            "route_s_m": 87.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22418,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.0,
+            "route_s_m": 88.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22421,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.200000000000001,
+            "route_s_m": 88.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22424,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.4,
+            "route_s_m": 88.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22427,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.600000000000001,
+            "route_s_m": 88.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22430,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 9.8,
+            "route_s_m": 88.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22433,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.0,
+            "route_s_m": 89.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22436,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.200000000000001,
+            "route_s_m": 89.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22439,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.4,
+            "route_s_m": 89.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22442,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.600000000000001,
+            "route_s_m": 89.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22445,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 10.8,
+            "route_s_m": 89.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22448,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.0,
+            "route_s_m": 90.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22451,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.200000000000001,
+            "route_s_m": 90.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22454,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.4,
+            "route_s_m": 90.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22457,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.600000000000001,
+            "route_s_m": 90.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22460,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 11.8,
+            "route_s_m": 90.8,
+            "status": "SUPPORTED",
+            "last_frame_id": 22463,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.0,
+            "route_s_m": 91.0,
+            "status": "SUPPORTED",
+            "last_frame_id": 22466,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.200000000000001,
+            "route_s_m": 91.2,
+            "status": "SUPPORTED",
+            "last_frame_id": 22469,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.4,
+            "route_s_m": 91.4,
+            "status": "SUPPORTED",
+            "last_frame_id": 22472,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.600000000000001,
+            "route_s_m": 91.6,
+            "status": "SUPPORTED",
+            "last_frame_id": 22475,
+            "last_reason": "bounded_surface_only"
+          },
+          {
+            "distance_m": 12.708225718218515,
+            "route_s_m": 91.70822571821851,
+            "status": "SUPPORTED",
+            "last_frame_id": 22478,
+            "last_reason": "bounded_surface_only"
+          }
+        ],
+        "sampled_frames": 89,
+        "classes": {
+          "car": 87
+        }
+      }
+    ],
+    "approach-survey-04": [
+      {
+        "route_s_m": 80.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 81.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 82.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 83.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 84.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 85.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 86.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 87.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 88.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 89.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 90.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 91.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 92.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 93.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 94.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 95.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 96.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 97.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 98.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 99.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 100.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 101.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 102.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 103.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 104.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Ambiguous straight approach",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 105.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 106.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 107.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 108.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 109.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 110.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 111.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 112.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 113.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 114.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 115.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 116.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 117.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 118.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 119.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 120.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 121.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 122.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 123.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 124.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 125.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 126.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 127.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 128.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 129.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 130.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 131.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 132.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 133.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 134.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 135.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 136.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 137.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 138.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 139.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 140.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 141.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 142.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 143.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      },
+      {
+        "route_s_m": 144.0,
+        "status": "REJECTED",
+        "reason": "ValueError: Site exceeds bounded straight-approach scope",
+        "road_id": null,
+        "lane_id": null,
+        "startup_placement": null,
+        "target_transform": null,
+        "poses": [],
+        "sampled_frames": 0,
+        "classes": {}
+      }
+    ]
+  },
+  "candidate_grid_step_m": 1,
+  "grid_results": {
+    "tested": 145,
+    "reason_counts": {
+      "ValueError: Approach contains unsupported/unconfirmed all-track observation": 23,
+      "ValueError: Site exceeds bounded straight-approach scope": 95,
+      "ValueError: Junction start is outside scope": 1,
+      "QUALIFIED_SAMPLED_APPROACH_NOT_ACCEPTANCE": 1,
+      "ValueError: Ambiguous straight approach": 25
+    },
+    "nearest_sampled_qualified_s_m": 79,
+    "operationally_accepted_site": null,
+    "limitation": "Finite nominal braked poses did not predict model output under actual moving vehicle views; no claim of exhaustive real-valued site exclusion"
+  },
+  "normal_acceptance": {
+    "verdict": "BLOCKED_GUARD_INDUCED_STOP",
+    "runner_status": "EVIDENCE_COLLECTED_REVIEW_REQUIRED",
+    "cycles": 600,
+    "first_raw_target": {
+      "frame_id": 27096,
+      "sim_time_s": 249.0187613889575,
+      "speed_mps": 0.0,
+      "target_mps": 0.0,
+      "gap_m": 15.208225718218515,
+      "reason": "unconfirmed_or_invalid_depth"
+    },
+    "first_confirmed_admitted_target": {
+      "frame_id": 27097,
+      "sim_time_s": 249.06876138970256,
+      "speed_mps": 0.0,
+      "target_mps": 0.05,
+      "gap_m": 15.208225718218515,
+      "reason": "bounded_surface_only"
+    },
+    "first_positive_command": {
+      "frame_id": 27097,
+      "sim_time_s": 249.06876138970256
+    },
+    "peak_speed_mps": 2.107883484576589,
+    "first_zero_request": {
+      "frame_id": 27146,
+      "sim_time_s": 251.5187614262104,
+      "speed_mps": 2.107883484576589,
+      "target_mps": 0.0,
+      "gap_m": 12.978821600120881,
+      "reason": "unconfirmed_or_invalid_depth"
+    },
+    "zero_command_ack_ms": 1.2306659991736524,
+    "physical_guard_stop": {
+      "frame_id": 27151,
+      "sim_time_s": 251.7687614299357,
+      "speed_mps": 0.0002248691918825545,
+      "target_mps": 0.0,
+      "gap_m": 12.614798851645972,
+      "reason": "bounded_surface_only"
+    },
+    "minimum_gap_m": 12.614798851645972,
+    "final_gap_m": 12.616156373067582,
+    "observed_guard_hold_s": 27.150000404566526,
+    "target_induced_regulating_brake": null,
+    "target_induced_zero_request": null,
+    "target_hold_duration_s": null,
+    "first_pid_regulating_brake_frame": 27122,
+    "regulating_brake_note": "Earlier braking while the governed target was still increasing is PID speed regulation, not established obstacle-induced braking",
+    "watchdog_fault": null,
+    "settings_restored": true,
+    "no_actor_leaks": true,
+    "all_track_invalid_reasons": {
+      "bounded_surface_only": 1,
+      "unconfirmed_or_invalid_depth": 4,
+      "incomplete_track_association": 21,
+      "unknown_or_expired_track": 1
+    },
+    "decisive_track_history": [
+      {
+        "frame_id": 27144,
+        "tracks": {
+          "expired": [],
+          "tracks": [
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 343.8358459472656,
+                  "x_min": 301.3260803222656,
+                  "y_max": 221.73947143554688,
+                  "y_min": 186.45574951171875
+                },
+                "class_name": "car",
+                "confidence": 0.6733039021492004,
+                "track_id": 1
+              },
+              "distance_m": 14.186532020568848,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 1
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27144,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.4187614247203,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 14.372468948364258
+            }
+          ],
+          "untracked": [],
+          "usable_for_clearance": false
+        }
+      },
+      {
+        "frame_id": 27145,
+        "tracks": {
+          "expired": [],
+          "tracks": [
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 343.94378662109375,
+                  "x_min": 301.4706726074219,
+                  "y_max": 222.0141143798828,
+                  "y_min": 185.77438354492188
+                },
+                "class_name": "car",
+                "confidence": 0.6499998569488525,
+                "track_id": 1
+              },
+              "distance_m": 14.088869094848633,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 1
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27145,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.46876142546535,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 14.272690773010254
+            }
+          ],
+          "untracked": [],
+          "usable_for_clearance": false
+        }
+      },
+      {
+        "frame_id": 27146,
+        "tracks": {
+          "expired": [],
+          "tracks": [
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 343.808837890625,
+                  "x_min": 301.0703430175781,
+                  "y_max": 222.31988525390625,
+                  "y_min": 187.0889434814453
+                },
+                "class_name": "car",
+                "confidence": 0.6997896432876587,
+                "track_id": 1
+              },
+              "distance_m": 13.985038757324219,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 1
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27146,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.5187614262104,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 14.186532020568848
+            },
+            {
+              "confirmed": false,
+              "current": true,
+              "depth_valid": false,
+              "detection": {
+                "box": {
+                  "x_max": 629.3055419921875,
+                  "x_min": 569.08447265625,
+                  "y_max": 239.42782592773438,
+                  "y_min": 199.38294982910156
+                },
+                "class_name": "car",
+                "confidence": 0.5552809834480286,
+                "track_id": 2
+              },
+              "distance_m": null,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 2
+              },
+              "invalid_reason": "unconfirmed",
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27146,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.5187614262104,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": null
+            }
+          ],
+          "untracked": [],
+          "usable_for_clearance": false
+        }
+      },
+      {
+        "frame_id": 27147,
+        "tracks": {
+          "expired": [],
+          "tracks": [
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 344.2161560058594,
+                  "x_min": 301.5273742675781,
+                  "y_max": 222.68609619140625,
+                  "y_min": 186.98411560058594
+                },
+                "class_name": "car",
+                "confidence": 0.7007328271865845,
+                "track_id": 1
+              },
+              "distance_m": 13.87339973449707,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 1
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27147,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.56876142695546,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 14.088869094848633
+            },
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 633.1856689453125,
+                  "x_min": 571.7089233398438,
+                  "y_max": 240.40989685058594,
+                  "y_min": 199.69195556640625
+                },
+                "class_name": "car",
+                "confidence": 0.5369552969932556,
+                "track_id": 2
+              },
+              "distance_m": 10.019035339355469,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 2
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27147,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.56876142695546,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 10.070488929748535
+            }
+          ],
+          "untracked": [],
+          "usable_for_clearance": false
+        }
+      },
+      {
+        "frame_id": 27148,
+        "tracks": {
+          "expired": [],
+          "tracks": [
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 343.9342956542969,
+                  "x_min": 301.6701965332031,
+                  "y_max": 222.7535858154297,
+                  "y_min": 187.7026824951172
+                },
+                "class_name": "car",
+                "confidence": 0.7328770160675049,
+                "track_id": 1
+              },
+              "distance_m": 13.76572322845459,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 1
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27148,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.61876142770052,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 13.985038757324219
+            },
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 637.1430053710938,
+                  "x_min": 573.9127197265625,
+                  "y_max": 241.30906677246094,
+                  "y_min": 199.1651153564453
+                },
+                "class_name": "car",
+                "confidence": 0.40790146589279175,
+                "track_id": 2
+              },
+              "distance_m": 9.91714096069336,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 2
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27148,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.61876142770052,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 10.019035339355469
+            }
+          ],
+          "untracked": [],
+          "usable_for_clearance": false
+        }
+      },
+      {
+        "frame_id": 27149,
+        "tracks": {
+          "expired": [],
+          "tracks": [
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 344.3206481933594,
+                  "x_min": 301.63818359375,
+                  "y_max": 222.81747436523438,
+                  "y_min": 188.6949005126953
+                },
+                "class_name": "car",
+                "confidence": 0.7566834092140198,
+                "track_id": 1
+              },
+              "distance_m": 13.666332244873047,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 1
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27149,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.66876142844558,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 13.87339973449707
+            },
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 639.849365234375,
+                  "x_min": 576.478271484375,
+                  "y_max": 241.71534729003906,
+                  "y_min": 198.75802612304688
+                },
+                "class_name": "car",
+                "confidence": 0.5360297560691833,
+                "track_id": 2
+              },
+              "distance_m": 9.821176528930664,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 2
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27149,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.66876142844558,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 9.968088150024414
+            }
+          ],
+          "untracked": [],
+          "usable_for_clearance": false
+        }
+      },
+      {
+        "frame_id": 27150,
+        "tracks": {
+          "expired": [],
+          "tracks": [
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 344.9242858886719,
+                  "x_min": 301.83721923828125,
+                  "y_max": 222.8679656982422,
+                  "y_min": 188.42462158203125
+                },
+                "class_name": "car",
+                "confidence": 0.7278503775596619,
+                "track_id": 1
+              },
+              "distance_m": 13.61468505859375,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 1
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27150,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.71876142919064,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 13.76572322845459
+            },
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 640.0,
+                  "x_min": 578.7044677734375,
+                  "y_max": 240.6361083984375,
+                  "y_min": 198.9605712890625
+                },
+                "class_name": "car",
+                "confidence": 0.5478401780128479,
+                "track_id": 2
+              },
+              "distance_m": 9.793937683105469,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 2
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27150,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.71876142919064,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 9.91714096069336
+            }
+          ],
+          "untracked": [],
+          "usable_for_clearance": false
+        }
+      },
+      {
+        "frame_id": 27151,
+        "tracks": {
+          "expired": [],
+          "tracks": [
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 345.03057861328125,
+                  "x_min": 301.6513977050781,
+                  "y_max": 222.74205017089844,
+                  "y_min": 188.50840759277344
+                },
+                "class_name": "car",
+                "confidence": 0.7668362855911255,
+                "track_id": 1
+              },
+              "distance_m": 13.610631942749023,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 1
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27151,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.7687614299357,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 13.666332244873047
+            },
+            {
+              "confirmed": true,
+              "current": true,
+              "depth_valid": true,
+              "detection": {
+                "box": {
+                  "x_max": 639.9286499023438,
+                  "x_min": 578.8671875,
+                  "y_max": 239.76808166503906,
+                  "y_min": 198.4575653076172
+                },
+                "class_name": "car",
+                "confidence": 0.4357474446296692,
+                "track_id": 2
+              },
+              "distance_m": 9.811699867248535,
+              "identity": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "source_id": "front-rgbd",
+                "track_id": 2
+              },
+              "invalid_reason": null,
+              "metadata": {
+                "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+                "frame_id": 27151,
+                "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+                "sim_time_s": 251.7687614299357,
+                "source_id": "front-rgbd"
+              },
+              "robust_distance_m": 9.821176528930664
+            }
+          ],
+          "untracked": [],
+          "usable_for_clearance": false
+        }
+      }
+    ]
+  }
+}

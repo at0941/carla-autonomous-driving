@@ -1,0 +1,63 @@
+{
+  "status": "SOURCE_BOUNDARY_AND_TRUTH_ISOLATION_REVIEWED",
+  "surface_files": [
+    {
+      "path": "src/autonomy/control_cycle.py",
+      "sha256": "f86a15f7eec6c9fff15dcc3aa02e5328e6adb0771db48d1cc92050356788f06f",
+      "changed_from_committed_pr99_head": false
+    },
+    {
+      "path": "src/autonomy/route_controller.py",
+      "sha256": "aa385276535a90e6c7165a487bbe7f65a8684c24d145543211f6ca24cc1462f2",
+      "changed_from_committed_pr99_head": false
+    },
+    {
+      "path": "src/autonomy/surface_provider.py",
+      "sha256": "65fe72a9b6116c4a7b54948c6ab4be5487d548a50f731d1432079256f7248c2b",
+      "changed_from_committed_pr99_head": false
+    },
+    {
+      "path": "src/autonomy/watchdog.py",
+      "sha256": "310ed910e4e03a82725ce76a638db53297c1776fe283c03f2c5c8db14f52da79",
+      "changed_from_committed_pr99_head": false
+    },
+    {
+      "path": "src/carla_adapter/control_cycle.py",
+      "sha256": "7e98db06ffbf5a567955906d34d57a52b43f52e34664a874442b800feb26f246",
+      "changed_from_committed_pr99_head": false
+    },
+    {
+      "path": "src/carla_adapter/first_stop_runner.py",
+      "sha256": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
+      "changed_from_committed_pr99_head": true
+    },
+    {
+      "path": "src/carla_adapter/rgbd_control_loop.py",
+      "sha256": "a21e4cd6e9394ec4239bac95b7c37e332bb8b60433e74c6ce0c7665bcd11f1e7",
+      "changed_from_committed_pr99_head": false
+    },
+    {
+      "path": "src/sim_harness/issue41_contracts.py",
+      "sha256": "4bc761743df453f4d0a1225eff8ebc89594c04e7353519bc4fe10f4d11575992",
+      "changed_from_committed_pr99_head": false
+    }
+  ],
+  "only_reconstructed_runtime_change": "src/carla_adapter/first_stop_runner.py",
+  "core_boundary": "AST and 89 blocked-simulator import smoke PASS",
+  "runtime_inputs": "FrameBundle RGB/depth, ego navigation pose and frozen configuration; target actor geometry only setup/post-dispatch evaluation",
+  "preflight": "sensor-only full class set, own temporal filter, reset backend before final discarded warmup and fresh operational confirmation",
+  "fault_dispatch": "Same real packet path; bounded full-brake acknowledgement on operational exception; no positive packet synthesized",
+  "controls_unchanged": [
+    "25 m depth support",
+    "all-track HOLD",
+    "2-of-3 confirmation",
+    "0.1 s command TTL",
+    "0.5 s observation age",
+    "0.1 s max step",
+    "4.0 m/s stationary vehicle profile",
+    "1.497566177392398 m/s2 deceleration",
+    "0.9500000052154064 s response budget",
+    "6.0 m margin",
+    "pedestrian admission deferred"
+  ]
+}

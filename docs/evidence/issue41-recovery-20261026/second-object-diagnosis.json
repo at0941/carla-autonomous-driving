@@ -1,0 +1,442 @@
+{
+  "evaluation_only": true,
+  "model_label_not_physical_identity": "car",
+  "first_visually_present_in_retained_record": 362075,
+  "visibility_method": "Manual inspection of original earliest RGB and timeline; does not establish when it first appeared before recording",
+  "first_detector_frame": 362153,
+  "detection": {
+    "box": {
+      "x_max": 629.326904296875,
+      "x_min": 569.1097412109375,
+      "y_max": 239.45318603515625,
+      "y_min": 199.4168243408203
+    },
+    "class_name": "car",
+    "confidence": 0.5716564059257507,
+    "track_id": 2
+  },
+  "current_depth_estimate": {
+    "valid": true,
+    "reason": null,
+    "axial_depth_m": 10.121942520141602,
+    "point_ego_m": [
+      13.008349651373699,
+      -8.831974417141826,
+      0.7526285756428026
+    ],
+    "valid_pixels": 551,
+    "valid_fraction": 1.0,
+    "spread_m": 0.9444360733032227,
+    "source": "aligned_depth",
+    "usable_for_clearance": false
+  },
+  "track_history": [
+    {
+      "frame_id": 362153,
+      "confirmed": false,
+      "current": true,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362154,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 10.019035339355469,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362155,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.91714096069336,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362156,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.854972839355469,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362157,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.793937683105469,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362158,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.811699867248535,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362159,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.811908721923828,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362160,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.809733390808105,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362161,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.812475204467773,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362162,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.796262741088867,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362163,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.797067642211914,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362164,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.798080444335938,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362165,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.79924201965332,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362166,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.794713020324707,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362167,
+      "confirmed": true,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "not_visible"
+    },
+    {
+      "frame_id": 362168,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.794713020324707,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362169,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362170,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.79924201965332,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362171,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362172,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362173,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362174,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362175,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362176,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362177,
+      "confirmed": false,
+      "current": true,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362178,
+      "confirmed": true,
+      "current": true,
+      "depth_valid": true,
+      "distance_m": 9.794713020324707,
+      "invalid_reason": null
+    },
+    {
+      "frame_id": 362179,
+      "confirmed": true,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "not_visible"
+    },
+    {
+      "frame_id": 362180,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362181,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362182,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362183,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362184,
+      "confirmed": false,
+      "current": true,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362185,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362186,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362187,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362188,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362189,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362190,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362191,
+      "confirmed": false,
+      "current": true,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362192,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362193,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362194,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362195,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362196,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362197,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362198,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362199,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    },
+    {
+      "frame_id": 362200,
+      "confirmed": false,
+      "current": false,
+      "depth_valid": false,
+      "distance_m": null,
+      "invalid_reason": "unconfirmed"
+    }
+  ],
+  "first_fully_supported_frame": 362154,
+  "fov": "Already visible on right roadside in earliest retained RGB; moves toward right edge as ego advances. First detection is not first FOV entry.",
+  "association": "New ID 2, not a switch from target ID 1; confirmation correctly unavailable on first observation",
+  "classification": "Static map trash-can mesh at the diagnostic pixel; detector car label is a model misclassification, not another scenario actor",
+  "world_point_m": [
+    71.3929491663373,
+    33.65064362781765,
+    0.8050546812126416
+  ],
+  "diagnostic_pixel": [
+    600,
+    218
+  ],
+  "matches": [
+    {
+      "id": 4511138292185797514,
+      "name": "SM_TrashCan25_2674_SM_0",
+      "type": "Static",
+      "bbox": "BoundingBox(Location(x=71.368431, y=33.954891, z=0.682007), Extent(x=0.396557, y=0.334812, z=0.529543), Rotation(pitch=0.000000, yaw=179.999878, roll=0.000000))",
+      "transform": "Transform(Location(x=71.368431, y=33.954891, z=0.152400), Rotation(pitch=0.000000, yaw=179.999878, roll=0.000000))"
+    }
+  ],
+  "map_query_status": "MATCHED"
+}

@@ -1,0 +1,23 @@
+{
+  "verdict": "BLOCKED \u2014 #41 acceptance requirement remains",
+  "new_tests": 5,
+  "focused": "95 passed",
+  "full_pytest": "1061 passed, 1 skipped, 3 subtests passed",
+  "production_admission": "IDENTITY_AND_LOADER_PASS",
+  "negative_probes": "14/14 rejected, exact isolated proposal accepted",
+  "ruff": "PASS",
+  "simulator_boundary": "AST and 89 blocked-simulator import smoke PASS",
+  "sphinx_W": "PASS",
+  "git_diff_check": "PASS working tree and index",
+  "evidence_hash_check": "Original 2230 raw files and metadata ZIP unchanged; new infrastructure probe verified",
+  "runtime_source_changed_this_followup": false,
+  "runner_fingerprint_unchanged": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+  "config_and_admission_identities_unchanged": true,
+  "live_poses_sampled": 0,
+  "qualified_sites": [],
+  "infrastructure_blocker": "client.get_world() timed out at 172.28.176.1:2000",
+  "new_normal_acceptance": "NOT_RUN_NO_QUALIFIED_SITE",
+  "fault_evidence": "Existing exact-source moving fault evidence retained, not rerun",
+  "commits_created": 0,
+  "github_state_changed": false
+}

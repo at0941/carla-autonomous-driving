@@ -1,0 +1,61 @@
+"""Post-run diagnostic only; CARLA object truth is never supplied to control."""
+import json
+import math
+from dataclasses import asdict
+from pathlib import Path
+import numpy as np
+from autonomy.interfaces import CameraCalibration
+from geometry.camera import pixel_depth_to_ego
+from obstacle_perception.box_depth import DepthPolicy, estimate_box_depth
+from obstacle_perception.types import PixelBox
+
+root=Path(__file__).resolve().parents[3]
+e=Path(__file__).resolve().parent
+run=root/"runs/issue41/recovery-stop-01"
+report=json.loads((run/"report.json").read_text())
+rows=[json.loads(line) for line in (run/"cycles.jsonl").read_text().splitlines()]
+evaluations=[r for r in rows if r.get("event")=="evaluation_after_dispatch"]
+first=next(r for r in evaluations if r.get("perception_batch") and any(d["track_id"]==2 for d in r["perception_batch"]["detections"]))
+detection=next(d for d in first["perception_batch"]["detections"] if d["track_id"]==2)
+source=next(r for r in rows if r.get("event")=="source_archived" and r["frame_id"]==first["frame_id"])
+calibration=CameraCalibration(**report["calibration"])
+depth=np.load(run/f"frames/{first['frame_id']}-decoded_depth.npy")
+estimate=estimate_box_depth(depth,PixelBox(**detection["box"]),calibration,
+                            DepthPolicy(**json.loads((run/"mission_baseline.json").read_text())["baseline_threshold_freeze"]["depth_policy"]))
+point=pixel_depth_to_ego(600,218,float(depth[218,600]),calibration)
+state=source["ego"]["state"];yaw=state["yaw_rad"]
+world=[float(state["x_m"]+point[0]*math.cos(yaw)-point[1]*math.sin(yaw)),
+       float(-(state["y_m"]+point[0]*math.sin(yaw)+point[1]*math.cos(yaw))),float(source["ego"]["z_m"]+point[2])]
+history=[]
+for row in evaluations:
+    tracks=(row.get("track_batch") or {}).get("tracks",[])
+    for t in tracks:
+        if t["identity"]["track_id"]==2:
+            history.append({"frame_id":row["frame_id"],**{k:t[k] for k in ("confirmed","current","depth_valid","distance_m","invalid_reason")}})
+result={"evaluation_only":True,"model_label_not_physical_identity":"car",
+        "first_visually_present_in_retained_record":362075,
+        "visibility_method":"Manual inspection of original earliest RGB and timeline; does not establish when it first appeared before recording",
+        "first_detector_frame":first["frame_id"],"detection":detection,"current_depth_estimate":asdict(estimate),
+        "track_history":history,"first_fully_supported_frame":next(t["frame_id"] for t in history if t["confirmed"] and t["current"] and t["depth_valid"]),
+        "fov":"Already visible on right roadside in earliest retained RGB; moves toward right edge as ego advances. First detection is not first FOV entry.",
+        "association":"New ID 2, not a switch from target ID 1; confirmation correctly unavailable on first observation",
+        "classification":"Exact environment-object identity unresolved until matching-map query succeeds; RGB resembles roadside street furniture, not sufficient to label it a parked car",
+        "world_point_m":world,"diagnostic_pixel":[600,218],"matches":[]}
+try:
+    import carla
+    import hashlib
+    client=carla.Client("172.28.176.1",2000);client.set_timeout(5)
+    live=client.get_world();map_=live.get_map()
+    assert client.get_server_version()==report["server"]
+    assert hashlib.sha256(map_.to_opendrive().replace("\r\n","\n").encode()).hexdigest()==report["opendrive_sha256"]
+    for obj in live.get_environment_objects(carla.CityObjectLabel.Any):
+        if obj.bounding_box.contains(carla.Location(*world),carla.Transform()):
+            result["matches"].append({"id":obj.id,"name":obj.name,"type":str(obj.type),"bbox":str(obj.bounding_box),"transform":str(obj.transform)})
+    result["map_query_status"]="MATCHED" if result["matches"] else "NO_CONTAINING_OBJECT_UNRESOLVED"
+    if result["matches"]:
+        result["classification"]="Static map trash-can mesh at the diagnostic pixel; detector car label is a model misclassification, not another scenario actor"
+except Exception as error:
+    result["map_query_status"]="UNAVAILABLE_OR_MISMATCHED"
+    result["map_query_error"]=f"{type(error).__name__}: {error}"
+(e/"second-object-diagnosis.json").write_text(json.dumps(result,indent=2)+"\n")
+print(json.dumps({k:v for k,v in result.items() if k!="track_history"},indent=2))

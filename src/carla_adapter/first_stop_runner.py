@@ -28,15 +28,17 @@ from carla_adapter.rgbd_control_loop import CycleJournal, create_baseline_rgbd_l
 from carla_adapter.sensors import CameraRig, RGBDCapture
 from carla_adapter.vehicle import FixedVehicleAdapter
 from carla_adapter.world import SynchronousWorldSession, WorldTiming, _settings_record
+from navigation_control.path import ReferencePath
 from navigation_control.types import ControlCommand, ControllerConfig, VehicleState, Waypoint
 from obstacle_perception.box_depth import DepthPolicy
 from obstacle_perception.tracking import TrackDepthFilter, TrackPolicy
+from perception.frame_detector import FrameDetector
 from planning.speed_governor import SpeedGovernor, stopping_distance
 
 SCOPE = {
     "kind": "bounded_stationary_vehicle_first_stop_no_removal_or_resume",
-    "server": "0.9.16", "map": "Town10HD_Opt", "spawn_index": 22,
-    "straight_length_m": 50.0, "max_target_actor_distance_m": 25.0,
+    "server": "0.9.16", "map": "Town10HD_Opt", "ego_route_s_m": 79.0,
+    "straight_length_m": 25.0, "max_target_actor_distance_m": 25.0,
     "target_start_policy": "smallest_1m_offset_with_full_candidate_gap_and_supported_bbox_depth",
     "pre_operational_tracking_calls": 2,
     "warmup_outputs": "discarded; fresh post-warmup confirmation required",
@@ -192,6 +194,99 @@ def checked_straight(map_, spawn):
     return points
 
 
+def frozen_route_scene(api, map_, root, baseline):
+    """Place the actor on the frozen rear-axle route; keep the entire control path.
+
+    Map queries are setup checks only. No obstacle truth enters control.
+    """
+    route_path = root / "configs" / baseline["route_file"]
+    route = json.loads(route_path.read_text())
+    waypoints = tuple(Waypoint(x, y) for x, y, _ in route["points_xyz_m"])
+    path = ReferencePath(waypoints)
+    start = SCOPE["ego_route_s_m"]
+    if not math.isfinite(start) or not 0 <= start <= path.length_m - SCOPE["straight_length_m"]:
+        raise ValueError("Site lies outside the frozen route")
+    rear = path.point_at(start)
+    ahead = path.point_at(start + 1)
+    yaw = math.atan2(ahead.y_m - rear.y_m, ahead.x_m - rear.x_m)
+    original = route["spawn_pose"]
+    first = waypoints[0]
+    offset = math.hypot(original["x_m"] - first.x_m, original["y_m"] - first.y_m)
+    spawn = api.Transform(api.Location(
+        rear.x_m + offset * math.cos(yaw), -(rear.y_m + offset * math.sin(yaw)),
+        original["z_m"]), api.Rotation(yaw=-math.degrees(yaw)))
+    points = checked_straight(map_, spawn)
+    # Native road membership, not projection of a distant/off-road pose.
+    native = map_.get_waypoint(spawn.location, project_to_road=False)
+    if native is None or native.lane_type != api.LaneType.Driving:
+        raise ValueError("Site must be on a native driving lane")
+    for distance, point in enumerate(points, 1):
+        expected = path.point_at(start + offset + distance)
+        if math.hypot(point.transform.location.x - expected.x_m,
+                      -point.transform.location.y - expected.y_m) > SCOPE["max_lateral_deviation_m"]:
+            raise ValueError("Straight approach diverges from frozen route")
+    return spawn, points, waypoints, digest(route_path), {
+        "ego_route_s_m": start, "road_id": native.road_id, "lane_id": native.lane_id,
+        "route_file": baseline["route_file"], "evaluation_only": True,
+    }
+
+
+def acknowledge_terminal_brake(adapter, client, journal, report):
+    """Owner-thread full-brake RPC with the existing delivery-reserve timeout.
+
+    This does not authorize motion or replace the independent watchdog.
+    """
+    started = time.monotonic()
+    event = {"event": "terminal_brake_acknowledgement", "request_monotonic_s": started}
+    try:
+        adapter.apply(ControlCommand(0, 0, 1), client=client)
+        event.update(acknowledged=True, completion_monotonic_s=time.monotonic())
+    except Exception as error:
+        event.update(acknowledged=False, completion_monotonic_s=time.monotonic(),
+                     error=f"{type(error).__name__}: {error}")
+    report["terminal_brake"] = event
+    journal.write(event)
+    return event
+
+
+def preflight_scene(loop, recorded, backend, provider, profile, model_version,
+                    stopped_speed, adapter, client, output, journal, episode):
+    """Braked sensor-only all-track feasibility check; discard every output.
+
+    The existing confirmation window and one stopped-duration interval define
+    coverage. Any invalid current track fails; target labels never filter input.
+    """
+    detector = FrameDetector(backend, source_id="front-rgbd", model_version=model_version)
+    filter_ = TrackDepthFilter(source_id="front-rgbd", model_version=model_version,
+                              policy=TrackPolicy(**profile["track_policy"]),
+                              depth_policy=DepthPolicy(**profile["depth_policy"]))
+    filter_.reset(episode_id=episode)
+    count = profile["track_policy"]["window"] + math.ceil(
+        profile["preflight_stopped_duration_s"] / profile["fixed_delta_seconds"])
+    recorded.phase = "preflight"
+    try:
+        for index in range(count):
+            hold_startup_brake(adapter, client, stopped_speed)
+            frame = loop._capture(warmup=True)
+            try:
+                batch = detector.track(frame)
+                tracks = filter_.update(frame, batch)
+                observation = provider(frame, batch, tracks)
+                journal.write({"event": "braked_scene_preflight", "frame_id": frame.frame_id,
+                               "batch": asdict(batch), "tracks": asdict(tracks),
+                               "observation": asdict(observation),
+                               "provider_reason": provider.last_reason, "motion_authorized": False})
+                if index >= profile["track_policy"]["window"] - 1 and not observation.valid:
+                    raise ValueError("Braked scene preflight lacks all-track supported observations")
+                hold_startup_brake(adapter, client, stopped_speed)
+            finally:
+                recorded.archive(output / "frames", journal)
+    finally:
+        # Invalidate warmup generation; fresh warmup and fresh confirmation follow.
+        backend.reset(episode_id=episode)
+        recorded.phase = "operational"
+
+
 def evaluation_gap(ego, target):
     """Evaluation only: project actor boxes along ego forward after the decision.
 
@@ -299,6 +394,8 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
                   map=map_.name, opendrive_sha256=map_hash, weather=str(world.get_weather()),
                   versions={n: importlib.metadata.version(n)
                             for n in ("numpy", "ultralytics", "torch", "lap")})
+    terminal_client = carla.Client(host, port)
+    terminal_client.set_timeout(profile["response_composition"]["post_decision_delivery_reserve_s"])
     backend = None
     owner = SynchronousWorldSession(
         client, WorldTiming(fixed_delta_seconds=profile["fixed_delta_seconds"]),
@@ -312,8 +409,9 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
         settings = world.get_settings()
         settings.no_rendering_mode = False
         world.apply_settings(settings)
-        spawn = map_.get_spawn_points()[SCOPE["spawn_index"]]
-        points = checked_straight(map_, spawn)
+        spawn, points, waypoints, route_hash, site = frozen_route_scene(
+            carla, map_, root, baseline)
+        report["frozen_route_site"] = site
         blueprint = world.get_blueprint_library().find("vehicle.tesla.model3")
         ego = owner.try_spawn(blueprint, spawn)
         if ego is None:
@@ -340,11 +438,7 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
         origin = adapter.state()
         check_approach_state(origin, VehicleState(
             origin.x_m, origin.y_m, -math.radians(points[0].transform.rotation.yaw), 0))
-        waypoints = (Waypoint(origin.x_m, origin.y_m),) + tuple(
-            Waypoint(p.transform.location.x, -p.transform.location.y) for p in points
-        )
         route = [asdict(p) for p in waypoints]
-        route_hash = hashlib.sha256(json.dumps(route, sort_keys=True).encode()).hexdigest()
         front = ego.bounding_box.location.x + ego.bounding_box.extent.x + adapter.geometry.rear_axle_offset_m
         depth_policy = DepthPolicy(**profile["depth_policy"])
         provider = RecordedSurfaceProvider(front_from_rear_m=front, depth_policy=depth_policy)
@@ -394,6 +488,19 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
                     )
                 finally:
                     recorded.phase = "operational"
+                preflight_profile = dict(profile, preflight_stopped_duration_s=
+                    json.loads((root / "configs/acceptance.json").read_text())["stopped_duration_s"])
+                preflight_scene(loop, recorded, backend, provider, preflight_profile, model["sha256"],
+                                stopped_speed, adapter, client, output, journal, episode)
+                recorded.phase = "warmup"
+                try:
+                    loop.warm_up_backend(
+                        calls=SCOPE["pre_operational_tracking_calls"],
+                        hold_brake=lambda: hold_startup_brake(adapter, client, stopped_speed),
+                        archive_source=lambda: recorded.archive(output / "frames", journal),
+                    )
+                finally:
+                    recorded.phase = "operational"
                 report["warmup_completed"] = loop.warmup_ready
                 report["cycles"] = 0
                 report["positive_command_cycles"] = 0
@@ -403,6 +510,7 @@ def run_live(root, baseline_path, baseline, output, report, *, host, port, fault
                     try:
                         result = loop.step()
                     except Exception:
+                        acknowledge_terminal_brake(adapter, terminal_client, journal, report)
                         # Cycle has already requested braking; preserve the
                         # withheld real source too, then propagate the failure.
                         recorded.archive(output / "frames", journal)

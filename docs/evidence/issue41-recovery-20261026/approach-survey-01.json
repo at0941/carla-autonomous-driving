@@ -1,0 +1,12 @@
+{
+  "route_s_m": 79.0,
+  "status": "REJECTED",
+  "qualification_only": true,
+  "acceptance": false,
+  "motion_authorized": false,
+  "poses": [],
+  "script_sha256": "6045ad6fde3a4117365378aed3f56163ff05dd4277800818b8470da5b6527a54",
+  "baseline_sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+  "reason": "RuntimeError: time-out of 5000ms while waiting for the simulator, make sure the simulator is ready and connected to 172.28.176.1:2000",
+  "cleanup_errors": []
+}

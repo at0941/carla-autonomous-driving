@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "decision": "PASS",
-  "publication_state": "PR98_INVENTORY_REBIND_PREPARED_FOR_DESIGNATED_REVIEW",
+  "publication_state": "ISSUE41_RECOVERY_EXACT_BINDING_USER_AUTHORIZED_LIVE_ACCEPTANCE_PENDING",
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
@@ -16,8 +16,8 @@
   },
   "config_path": "configs/mission_baseline.json",
   "config_identity_scheme": "sha256(json.dumps(parsed_json, sort_keys=True, separators=(comma,colon), ensure_ascii=True, allow_nan=False).encode(utf8)); all fields, no omissions",
-  "config_identity_sha256": "2903124878485c8030e160f3598c381bf0197329f79d74773d84048a96c2e9ef",
-  "config_file_sha256": "a4b5e669f9426db24d42d9a1d20114981c95bb15302af006b1196044696fe187",
+  "config_identity_sha256": "b95113964dda9ac54cdea2cf861ea596be23776c9f16d7a0e0f6fc27bda12a12",
+  "config_file_sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
   "runner_base_revision": "897bd126cb098ccc29a9a16f9b06c1052ca13d73",
   "admission_base_revision": "d1edba6765f6590b5b8a61586903cbf9cf411772",
   "source_revision_note": "No future commit invented: exact final source is pinned by per-file manifests and combined fingerprint; base revisions name committed origins. Record final publication commit after committing/merging this proposal.",
@@ -25,8 +25,8 @@
     "kind": "bounded_stationary_vehicle_first_stop_no_removal_or_resume",
     "server": "0.9.16",
     "map": "Town10HD_Opt",
-    "spawn_index": 22,
-    "straight_length_m": 50.0,
+    "ego_route_s_m": 79.0,
+    "straight_length_m": 25.0,
     "max_target_actor_distance_m": 25.0,
     "target_start_policy": "smallest_1m_offset_with_full_candidate_gap_and_supported_bbox_depth",
     "pre_operational_tracking_calls": 2,
@@ -40,12 +40,12 @@
     "provider": "all-current-confirmed-track-surface-points; no lateral exclusion",
     "clearance_or_resume_established": false
   },
-  "runner_scope_sha256": "cac8bc9c4f131b16b871191f69562d87517d3f1b956849b9950543e582ff400a",
+  "runner_scope_sha256": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
   "previous_runner_scope_sha256": "e49901d1a096434e90b7b2dfb1ec5539df42cb0c906d1138a2f53a2d822e77f4",
   "source_variants": {
     "canonical_loader_only": {
       "kind": "loader_only",
-      "scope_sha256": "bb8f19fedc92a330b90ee090a928bd836612390019104d823a44482ff242203d",
+      "scope_sha256": "0863ad961ece6db5534f9e2d68473d7b2f7a6535ff670479b83c8b7f776de30f",
       "source_hashes": {
         "src/autodrive/perception/lane_dataset.py": "571b6eccd88ab3c83280f852deb0afb4261c302d283b5f0a893354487debbf5f",
         "src/autodrive/perception/lane_inference.py": "5990fa15e3be89f161128bb709c36056aecb2f71417e9b3b6467d53611ecf471",
@@ -168,7 +168,7 @@
     },
     "issue41_runner": {
       "kind": "issue41_runner",
-      "scope_sha256": "cac8bc9c4f131b16b871191f69562d87517d3f1b956849b9950543e582ff400a",
+      "scope_sha256": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
       "source_hashes": {
         "src/autodrive/perception/lane_dataset.py": "571b6eccd88ab3c83280f852deb0afb4261c302d283b5f0a893354487debbf5f",
         "src/autodrive/perception/lane_inference.py": "5990fa15e3be89f161128bb709c36056aecb2f71417e9b3b6467d53611ecf471",
@@ -197,10 +197,12 @@
         "src/carla_adapter/conversions.py": "935091861bdedece4b2b25e1c2ef60a2e56323341a020785a95f3af2d2e5d78e",
         "src/carla_adapter/dataset_capture.py": "fe3240a133ab453972344d40332ddc036b228e09744fe0a128f3badcc650b0bf",
         "src/carla_adapter/depth_calibration.py": "e658985d15748abfca46998ca876239beed62704dd0c4dcc68bf8fbc8f0dcdd3",
-        "src/carla_adapter/first_stop_runner.py": "493e7fe8e72345b1ffc1d538308b33a74b441bbf21199e7083cdadc264275a83",
+        "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
         "src/carla_adapter/longitudinal.py": "43198304502eb607d929efcebb47a5e07157d272deacf5221449e72562e03802",
         "src/carla_adapter/rgbd_control_loop.py": "a21e4cd6e9394ec4239bac95b7c37e332bb8b60433e74c6ce0c7665bcd11f1e7",
         "src/carla_adapter/s0_runner.py": "f25eb879515d66d47fa7e67fb83ac9a555824d577dab6479778860b98c664542",
+        "src/carla_adapter/scenario_verification.py": "03a5e1b72105476a07c9007f34fb4b3c599fe66a21a56a132f34b579cde3bbd2",
+        "src/carla_adapter/scenario_world.py": "f156f26e50725456322630dd2184f00e17aef3f5a43888d6f31497e30bc947d8",
         "src/carla_adapter/sensors.py": "71ea20ad14f736e3606acb92b9a433b85dd86631c7d9a51cd7ae133b6e6d0a6a",
         "src/carla_adapter/steering_calibration.py": "e8450d420215988843195a5f988a98dbfe17364b407daed36f340a551a92eec5",
         "src/carla_adapter/topology.py": "2777a67403e9e8184e30431dfb0aa318add0b5bd90c9c9e2d86d02844812a372",
@@ -219,7 +221,10 @@
         "src/evaluation/metrics.py": "4a79758bc757b4cbfcd7fdae7c0331adb3af743c605100a86c44d31f17a93ac3",
         "src/evaluation/run_log.py": "acaf970aa61b1789306a133e2c3deab56bd56274163769bb9a182e4a846fbb0b",
         "src/evaluation/s0_metrics.py": "ed498f9227fee68003edb93d06943c6e23a53451733a566bc70a5c325c697541",
+        "src/evaluation/scenario_events.py": "672851c760b0b15c35b53071629bd86d18e9b45d04e28e9aad61e911084f8cdf",
+        "src/evaluation/scenarios.py": "3c7e52061e05a0a60b28a0aae3d6adf7c1a089584bfa6b70f91b2324ac18bba4",
         "src/evaluation/steering_calibration.py": "9fd864affb08ee6f3717e62e298c7f26d0df5fd1e1720d87b86d2e5475c1cfd3",
+        "src/evaluation/stop_truth.py": "dddc4485a9f05a97ce450744c94f28eec146d56049f7877b7abe218c420b2fcc",
         "src/geometry/__init__.py": "9261e7d68807624bc04fe94895a03deb140a77bd9c92c4ed8af80edfaec07aa5",
         "src/geometry/camera.py": "6947c5b4016932157a0c3759318e01a36d1a405d65768f0ce2774a150f9df267",
         "src/geometry/ground_projection.py": "e17eaa658385532604fd3b0f9fc1761ba1ce77b3aad757ac9b5e445e1f393eae",
@@ -279,7 +284,11 @@
         "configs/acceptance.json": "9f8ba3cf712dedd6d0483eb228a6df8155e9f2e65880bd6a560ec07495c6c7d8",
         "configs/models.yaml": "a8e1a7956ed5646593167694264235dcd106c4d4eb4cb0cf97f4527191117533",
         "configs/routes/town10hd_baseline_v1.json": "ceb97ada3abef563c12bbcc15395f6fc272e0e4c90795a7e147eab0835325bf2",
-        "configs/scenarios/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "configs/scenarios/S1.json": "938940c899d7236ca86b142d78a0490b471273ff357ea5fbc5a23df96be4cae9",
+        "configs/scenarios/S2.json": "f3cc2664153d0644568f13b0de053b609db56dc28772d361daa35f1bc9246e70",
+        "configs/scenarios/S3.json": "eb43303130c9b5810acf4d4fab12e3b2a8c45fad29ad245ff46f3ebc7edd9629",
+        "configs/scenarios/S4.json": "97694513184c68dddb6cdc43cba8993913244be71ebe3e62ce7ced051a6ec8fc",
+        "configs/scenarios/S5.json": "2f6fc530c76fcba71120c2d6ccf410951ede6779d1cbd3a84fc2f91d0301206c",
         "configs/stack.yaml": "127570e0b9086b2621bb338e9d9ed7106f1e421074d6e236f4d1ea4b3a690d13",
         "configs/test01_a1_sources.json": "585e52df67dc83f361b5e7160cb6e2937ac6901c344b67bf8137828ba0ba4990",
         "configs/vehicle_steering_sweep.yaml": "5dcab8cba8db5128c203080eb2a4674934d2c95e01d3215cc40aaf5473667e0d",
@@ -324,5 +333,14 @@
       "changed": []
     },
     "issue41_runner_variant": "Unchanged historical reviewed runner variant; no runner is added or new physical-control scope admitted by PR98."
+  },
+  "issue41_recovery_authorization": {
+    "date": "2026-10-26",
+    "runner_scope_sha256": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+    "authorization": "User explicitly authorized exact reconstructed binding and live runs",
+    "source_base_revision": "897bd126cb098ccc29a9a16f9b06c1052ca13d73",
+    "normal_merge_head": "ae6a83d6ba54cbc09121a326bb5e95f6740970d4",
+    "scope": "Reconstructed frozen-route s=79 m site; braked all-track preflight; bounded terminal brake acknowledgement; unchanged values and guards",
+    "live_acceptance": "NOT_YET_ESTABLISHED"
   }
 }

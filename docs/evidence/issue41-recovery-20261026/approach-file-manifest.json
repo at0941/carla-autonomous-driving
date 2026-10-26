@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "path": "scripts/qualify_issue41_approach.py",
+      "sha256": "a90cc0d3b38262ac1a55244570dd4d3836d40e523cb25ce15b83373099730e7f"
+    },
+    {
+      "path": "tests/unit/test_issue41_approach_qualification.py",
+      "sha256": "d6de724d630baeb0a5d628931af8b06933f784f0f1b1a8ea2f19b229dbfca8e8"
+    },
+    {
+      "path": "docs/issue41_first_stop_runner.md",
+      "sha256": "c42364bf40bd5584017f92a40a12efe21bd6486cec522a581cceb7bdf8105374"
+    }
+  ],
+  "evidence_files": [
+    "approach-admission.json",
+    "approach-boundary.log",
+    "approach-diff-check.log",
+    "approach-focused.log",
+    "approach-negative-probes.log",
+    "approach-probe-manifest.json",
+    "approach-pytest.log",
+    "approach-qualification.md",
+    "approach-ruff.log",
+    "approach-survey-01.json",
+    "approach-validation.json",
+    "diagnose-second-object.py.txt",
+    "second-car-timeline.png",
+    "second-object-diagnosis.json",
+    "raw-validation-logs.zip",
+    "raw-validation-logs-manifest.json"
+  ],
+  "archived_validation_logs_manifest": "raw-validation-logs-manifest.json"
+}

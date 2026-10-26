@@ -1,0 +1,20 @@
+{
+  "classification": "INFRASTRUCTURE_BLOCKED_NOT_SCENE_EVIDENCE",
+  "files": [
+    {
+      "path": "runs/issue41/approach-survey-01/candidate-000/report.json",
+      "sha256": "eb8883a266143702009077f8703b50270eaed172e7333fe534a07eaed0508646",
+      "bytes": 495
+    },
+    {
+      "path": "runs/issue41/approach-survey-01/qualification-script.py",
+      "sha256": "6045ad6fde3a4117365378aed3f56163ff05dd4277800818b8470da5b6527a54",
+      "bytes": 17725
+    },
+    {
+      "path": "runs/issue41/approach-survey-01/survey.json",
+      "sha256": "f5d04ddba8b01cbca0a4374115c324809ad64e9e3af6f60942982d2aa53b24a9",
+      "bytes": 599
+    }
+  ]
+}

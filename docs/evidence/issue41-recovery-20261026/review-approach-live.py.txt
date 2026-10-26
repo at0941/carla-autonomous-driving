@@ -1,0 +1,99 @@
+"""Post-run sensor/evaluation audit; never drives or feeds control."""
+import collections
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+from carla_adapter.first_stop_runner import source_fingerprint
+
+root=Path(__file__).resolve().parents[3]
+e=Path(__file__).resolve().parent
+names=["approach-survey-02","approach-survey-03","approach-survey-04","recovery-stop-02"]
+fp,hashes=source_fingerprint(root)
+files=[]
+summary={"qualification_only":True,"runner_fingerprint":fp,"runtime_source_changed":False,"surveys":{},"candidate_grid_step_m":1}
+for name in names[:3]:
+    path=root/"runs/issue41"/name
+    report=json.loads((path/"survey.json").read_text())
+    candidates=report["candidates"]
+    rows=[]
+    for index,candidate in enumerate(candidates):
+        sample_path=path/f"candidate-{index:03d}/samples.jsonl"
+        samples=[json.loads(l) for l in sample_path.read_text().splitlines()] if sample_path.exists() else []
+        for sample in samples:
+            assert sample["motion_authorized"] is False
+            assert sample["brake"]["brake"]==1 and sample["brake"]["throttle"]==0
+            assert abs(sample["ego"]["state"]["speed_mps"])<=.1
+            for item in sample["files"].values():
+                file=sample_path.parent/"frames"/item["file"]
+                assert hashlib.sha256(file.read_bytes()).hexdigest()==item["sha256"]
+        if candidate["status"].startswith("QUALIFIED"):
+            required=[r for r in samples if r["phase"]=="qualification" and (r["pose_index"]>0 or r["sample_index"]>=2)]
+            assert required and all(r["observation"]["valid"] for r in required)
+            assert all(p["status"]=="SUPPORTED" for p in candidate["poses"])
+        assert candidate.get("settings_restored") and candidate.get("no_actor_leaks")
+        rows.append({"route_s_m":candidate["route_s_m"],"status":candidate["status"],"reason":candidate.get("reason"),
+                     "road_id":candidate.get("road_id"),"lane_id":candidate.get("lane_id"),
+                     "startup_placement":candidate.get("startup_placement"),"target_transform":candidate.get("target_transform"),
+                     "poses":candidate["poses"],"sampled_frames":len(samples),
+                     "classes":dict(collections.Counter(d["class_name"] for r in samples if r.get("batch") for d in r["batch"]["detections"]))})
+    summary["surveys"][name]=rows
+all_candidates=summary["surveys"]["approach-survey-03"]+summary["surveys"]["approach-survey-04"]
+assert [r["route_s_m"] for r in all_candidates]==list(range(145))
+summary["grid_results"]={"tested":145,"reason_counts":dict(collections.Counter(r["reason"] or r["status"] for r in all_candidates)),
+                         "nearest_sampled_qualified_s_m":79,"operationally_accepted_site":None,
+                         "limitation":"Finite nominal braked poses did not predict model output under actual moving vehicle views; no claim of exhaustive real-valued site exclusion"}
+path=root/"runs/issue41/recovery-stop-02"
+report=json.loads((path/"report.json").read_text())
+assert report["source_hashes"]==hashes
+for name,expected in hashes.items():
+    assert hashlib.sha256((path/"source"/name).read_bytes().replace(b"\r\n",b"\n")).hexdigest()==expected
+rows=[json.loads(l) for l in (path/"cycles.jsonl").read_text().splitlines()]
+ev=[r for r in rows if r.get("event")=="evaluation_after_dispatch"]
+ack=[r for r in rows if r.get("event")=="command_acknowledged"]
+capture={r["frame_id"]:r for r in rows if r.get("event")=="capture_joined"}
+for row in rows:
+    if row.get("event")=="source_archived":
+        for item in row["files"].values(): assert hashlib.sha256((path/"frames"/item["file"]).read_bytes()).hexdigest()==item["sha256"]
+raw=next(r for r in ev if r.get("perception_batch") and r["perception_batch"]["detections"])
+admitted=next(r for r in ev if r["policy_observation_valid"])
+positive=next(r for r in ack if r["packet"]["command"]["throttle"]>0)
+zero=next(r for i,r in enumerate(ev) if i and ev[i-1]["target_mps"]>0 and r["target_mps"]==0)
+stop=next(r for r in ev if r["frame_id"]>zero["frame_id"] and r["speed_mps"]<=.1)
+zero_ack=next(r for r in ack if r["packet"]["source_frame_id"]==zero["frame_id"])
+by_frame={r["frame_id"]:r for r in ev}
+regulating=[r for r in ack if r["packet"]["command"]["brake"]>0 and by_frame[r["packet"]["source_frame_id"]]["speed_mps"]>.1 and r["packet"]["source_frame_id"]<zero["frame_id"]]
+def stamp(r):
+    return {"frame_id":r["frame_id"],"sim_time_s":capture[r["frame_id"]]["sim_time_s"],
+            "speed_mps":r["speed_mps"],"target_mps":r["target_mps"],"gap_m":r["projected_box_gap_m"],"reason":r["provider_reason"]}
+normal={"verdict":"BLOCKED_GUARD_INDUCED_STOP","runner_status":report["status"],"cycles":report["cycles"],
+        "first_raw_target":stamp(raw),"first_confirmed_admitted_target":stamp(admitted),
+        "first_positive_command":{"frame_id":positive["packet"]["source_frame_id"],"sim_time_s":positive["packet"]["source_sim_time_s"]},
+        "peak_speed_mps":max(r["speed_mps"] for r in ev),"first_zero_request":stamp(zero),
+        "zero_command_ack_ms":1000*(zero_ack["acknowledged_monotonic_s"]-zero_ack["dispatch_monotonic_s"]),
+        "physical_guard_stop":stamp(stop),"minimum_gap_m":min(r["projected_box_gap_m"] for r in ev),
+        "final_gap_m":ev[-1]["projected_box_gap_m"],
+        "observed_guard_hold_s":capture[ev[-1]["frame_id"]]["sim_time_s"]-capture[stop["frame_id"]]["sim_time_s"],
+        "target_induced_regulating_brake":None,"target_induced_zero_request":None,"target_hold_duration_s":None,
+        "first_pid_regulating_brake_frame":regulating[0]["packet"]["source_frame_id"] if regulating else None,
+        "regulating_brake_note":"Earlier braking while the governed target was still increasing is PID speed regulation, not established obstacle-induced braking",
+        "watchdog_fault":report["watchdog_at_close"]["fault"],"settings_restored":report["settings_restored"],"no_actor_leaks":report["no_actor_leaks"],
+        "all_track_invalid_reasons":dict(collections.Counter(r["provider_reason"] for r in ev if not r["policy_observation_valid"])),
+        "decisive_track_history":[{"frame_id":r["frame_id"],"tracks":r["track_batch"]} for r in ev if r.get("track_batch") and zero["frame_id"]-2<=r["frame_id"]<=stop["frame_id"]]}
+assert not zero["policy_observation_valid"] and zero["provider_reason"]=="unconfirmed_or_invalid_depth"
+assert len(ack)==600 and normal["watchdog_fault"] is None
+assert all(r["packet"]["command"]["throttle"]==0 for r in ack if r["packet"]["source_frame_id"]>=zero["frame_id"])
+summary["normal_acceptance"]=normal
+(e/"approach-live-review.json").write_text(json.dumps(summary,indent=2)+"\n")
+for name in names:
+    for p in sorted((root/"runs/issue41"/name).rglob("*")):
+        if p.is_file(): files.append({"path":p.relative_to(root).as_posix(),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
+with zipfile.ZipFile(e/"approach-live-metadata.zip","w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+    for item in files:
+        if not item["path"].endswith(".npy"): z.write(root/item["path"],item["path"])
+with zipfile.ZipFile(e/"approach-live-metadata.zip") as z:
+    assert z.testzip() is None
+    for item in files:
+        if not item["path"].endswith(".npy"): assert hashlib.sha256(z.read(item["path"])).hexdigest()==item["sha256"]
+(e/"approach-live-manifest.json").write_text(json.dumps({"raw_storage":"Durable home worktree; arrays intentionally outside metadata ZIP","files":files,"metadata_zip_sha256":hashlib.sha256((e/"approach-live-metadata.zip").read_bytes()).hexdigest()},indent=2)+"\n")
+print(json.dumps({"verdict":"BLOCKED","sites":145,"normal_cycles":600,"new_durable_files":len(files),"raw_bytes":sum(f["bytes"] for f in files),"metadata_zip_bytes":(e/"approach-live-metadata.zip").stat().st_size,"source_fingerprint":fp},indent=2))
