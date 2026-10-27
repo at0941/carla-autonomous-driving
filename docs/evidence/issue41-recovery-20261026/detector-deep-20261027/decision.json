@@ -1,0 +1,67 @@
+{
+  "verdict": "BLOCKED \u2014 detector/model defect requires focused follow-up",
+  "root_cause": "Learned class score in the YOLO26 one-to-many branch, also reproduced by the existing native one-to-one branch; not a tracker/depth/NMS conversion error",
+  "frame_id": 27146,
+  "false_car_score": 0.5552809834480286,
+  "car_raw_logit": 0.2220315933227539,
+  "next_class_truck_score": 0.014850284904241562,
+  "class_margin": 0.5404307246208191,
+  "native_head_false_car_score": 0.5987095236778259,
+  "confidence_calibration": {
+    "decision": "REJECTED",
+    "labelled_false_observations": 40,
+    "known_negative_physical_assets": 1,
+    "false_max": 0.5716564059257507,
+    "strict_accepted_genuine_observations": 260,
+    "strict_accepted_genuine_observations_lost": 72
+  },
+  "scale_grid": [
+    {
+      "image_size": 512,
+      "border_crop_px": 0,
+      "false_region_car_outputs": 10,
+      "false_region_max_confidence": 0.47140857577323914,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 11
+    },
+    {
+      "image_size": 640,
+      "border_crop_px": 0,
+      "false_region_car_outputs": 12,
+      "false_region_max_confidence": 0.5587843656539917,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 12
+    },
+    {
+      "image_size": 768,
+      "border_crop_px": 0,
+      "false_region_car_outputs": 3,
+      "false_region_max_confidence": 0.431803435087204,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 12
+    },
+    {
+      "image_size": 640,
+      "border_crop_px": 4,
+      "false_region_car_outputs": 14,
+      "false_region_max_confidence": 0.6265823841094971,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 12
+    },
+    {
+      "image_size": 640,
+      "border_crop_px": 8,
+      "false_region_car_outputs": 14,
+      "false_region_max_confidence": 0.6115065813064575,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 12
+    }
+  ],
+  "accepted_fix": null,
+  "model_training_started": false,
+  "production_source_config_weights_changed": false,
+  "new_binding_required": false,
+  "fresh_live_acceptance": "NOT_RUN_NO_VALIDATED_FIX",
+  "existing_fault_evidence": "Unchanged source/path and hashes; not rerun",
+  "focused_followup": "Curated held-out hard-negative data and reviewed detector fine-tuning or independent sensor-only verifier with recall/range/timing validation; no existing independent registered vehicle model or detector-training dataset/driver"
+}

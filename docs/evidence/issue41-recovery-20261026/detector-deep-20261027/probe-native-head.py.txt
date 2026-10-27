@@ -1,0 +1,34 @@
+"""Compare existing checkpoint heads offline, keeping weights/confidence/size fixed."""
+import json
+from pathlib import Path
+from dataclasses import asdict
+import numpy as np
+from perception.object_detection import ObjectDetector
+from perception.types import PerceptionConfig
+root=Path(__file__).resolve().parents[4];out=Path(__file__).parent;run=root/"runs/issue41/recovery-stop-02"
+rows=[json.loads(l) for l in (run/"cycles.jsonl").read_text().splitlines()]
+ev=[r for r in rows if r.get("event")=="evaluation_after_dispatch"]
+config=PerceptionConfig(model_name=str(root/"yolo26n.pt"));result={"diagnostic_only":True,"production_changed":False,"confidence":.25,"image_size":640,"native_detect":[],"native_track":[]}
+for tracking in (False,True):
+    backend=ObjectDetector(config)
+    try:
+        if tracking:
+            backend.reset(episode_id="native-probe")
+            selected=[r for r in ev if r.get("perception_batch") and r["frame_id"]<=27160]
+            warm=[r["frame_id"] for r in rows if r.get("event")=="warmup_result_discarded"][-2:]
+        else:
+            selected=[r for r in ev if 27140<=r["frame_id"]<=27160];warm=[]
+        def infer(frame):
+            image=np.load(run/f"frames/{frame}-rgb.npy");kwargs=dict(conf=.25,imgsz=640,classes=backend.class_ids,nms=False,verbose=False)
+            if tracking:raw=backend.model.track(image[:,:,::-1].copy(),persist=True,tracker=backend._tracker,**kwargs)
+            else:raw=backend.model.predict(image[:,:,::-1].copy(),**kwargs)
+            return [asdict(d) for d in backend._convert(raw[0],include_track_ids=tracking)]
+        for frame in warm:infer(frame)
+        for row in selected:
+            detections=infer(row["frame_id"])
+            result["native_track" if tracking else "native_detect"].append({"frame_id":row["frame_id"],"detections":detections})
+        result["resolved_end2end"] = backend.model.predictor.model.end2end
+    finally:backend.close()
+(out/"native-head-probe.json").write_text(json.dumps(result,indent=2)+"\n")
+for mode in ("native_detect","native_track"):
+    print(mode,json.dumps(next(r for r in result[mode] if r["frame_id"]==27146)))

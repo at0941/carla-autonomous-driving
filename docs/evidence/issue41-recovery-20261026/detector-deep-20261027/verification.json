@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "original_raw_files": 4993,
+  "original_archives_including_six_raw_validation_logs": "UNCHANGED_VERIFIED",
+  "confidence_samples": 3049,
+  "explicitly_labelled_source_files": 9,
+  "strict_admitted_positive_loss_if_all_known_false_scores_rejected": "72/260",
+  "weights_source_config_admission": "UNCHANGED",
+  "validation_archive_members": "CRC and SHA256 verified",
+  "accepted_fix": null,
+  "acceptance": "BLOCKED detector/model defect requires focused follow-up"
+}

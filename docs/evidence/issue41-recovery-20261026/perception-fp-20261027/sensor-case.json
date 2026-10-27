@@ -1,0 +1,489 @@
+{
+  "origin": "Exact retained issue41 recovery-stop-02 RGB/decoded axial depth and detector outputs, unmodified arrays",
+  "calibration": {
+    "fx_px": 320.00000000000006,
+    "fy_px": 320.00000000000006,
+    "cx_px": 320.0,
+    "cy_px": 180.0,
+    "camera_to_ego": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        2.8864071312320974
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        2.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "profile": {
+    "status": "FROZEN_GATED_OPERATIONAL",
+    "required_evidence": {
+      "depth_accuracy": "BL-B-04",
+      "detector_range_and_latency": "BL-C-05",
+      "longitudinal_response": "BL-E-03"
+    },
+    "candidate_constraints": {
+      "cruise_speed_mps": 5.0,
+      "minimum_detection_range_m": 25.0,
+      "stop_margin_m": {
+        "minimum": 2.5,
+        "maximum": 6.0
+      },
+      "perception_latency_p95_s": 0.1
+    },
+    "frozen_values": {
+      "cruise_speed_mps": 4.0,
+      "deceleration_mps2": 1.497566177392398,
+      "response_budget_s": 0.9500000052154064,
+      "stop_margin_m": 6.0
+    },
+    "freeze_rule": "Admitted values are enforced by docs/gates/G1-admission.json config/source identity. Stationary-vehicle G2 profile only; exact reviewed #41 source plus admission hardening, all-track validity and unchanged timing/depth/confirmation guards. Downstream live acceptance remains separate.",
+    "review_date": "2026-10-21",
+    "review_report": "../docs/evidence/BL-D-06/review.json",
+    "decision_record": "../docs/baseline_threshold_freeze.md",
+    "candidate_constraints_note": "Original candidate constraints and measured candidate history are preserved. Numeric candidate inputs are unchanged; frozen values now represent the exact stationary-vehicle G1 admission proposal, pending publication and final designated review.",
+    "implementation_policy": {
+      "acceleration_mps2": 1.0,
+      "lateral_acceleration_mps2": 1.5,
+      "emergency_margin_m": 2.0,
+      "provenance": "Existing BL-D-07 tests/unit/test_speed_governor.py config fixture; explicitly policy, not newly measured physical limits."
+    },
+    "parameter_kinds": {
+      "cruise_speed_mps": "4.0 m/s exact stationary-vehicle frozen admission proposal; publication/final designated review pending",
+      "deceleration_mps2": "BL-E-03 calibration with existing reserve",
+      "response_budget_s": "0.5 s enforced capture age + 0.1 s separate delivery reserve + measured BL-E lag once",
+      "stop_margin_m": "Unchanged acceptance upper bound",
+      "lateral_acceleration_mps2": "Existing implementation policy, not physical calibration",
+      "emergency_margin_m": "Existing emergency policy, not normal stopped acceptance margin"
+    },
+    "operational_gate": {
+      "command_ttl_s": 0.1,
+      "max_observation_age_s": 0.5,
+      "max_step_wall_s": 0.1,
+      "require_depth": true
+    },
+    "track_policy": {
+      "hits": 2,
+      "window": 3,
+      "expiry_s": 0.5,
+      "distance_samples": 5
+    },
+    "detector": {
+      "confidence": 0.25,
+      "image_size": 640,
+      "model_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+      "tracker": "botsort.yaml",
+      "tracker_settings": {
+        "tracker_type": "botsort",
+        "track_high_thresh": 0.25,
+        "track_low_thresh": 0.1,
+        "new_track_thresh": 0.25,
+        "track_buffer": 30,
+        "match_thresh": 0.8,
+        "fuse_score": true,
+        "gmc_method": "sparseOptFlow",
+        "proximity_thresh": 0.5,
+        "appearance_thresh": 0.8,
+        "with_reid": false,
+        "model": "auto"
+      },
+      "device": "cuda:0",
+      "versions": {
+        "ultralytics": "8.4.177",
+        "torch": "2.6.0+cu124",
+        "numpy": "2.5.2",
+        "lap": "0.5.13"
+      },
+      "allowed_classes": [
+        "person",
+        "bicycle",
+        "car",
+        "motorcycle",
+        "bus",
+        "truck",
+        "traffic light",
+        "stop sign"
+      ]
+    },
+    "fixed_delta_seconds": 0.05,
+    "response_composition": {
+      "measured_perception_control_max_s": 0.06097370599854912,
+      "measured_vehicle_response_s": 0.3500000052154064,
+      "measured_total_s": 0.41097371121395554,
+      "enforced_capture_age_budget_s": 0.5,
+      "post_decision_delivery_reserve_s": 0.1,
+      "note": "Sensor, detector, filter and control availability appear once in measured end-to-end response. Candidate covers the enforced admission bound, plus distinct command-delivery reserve and vehicle lag once.",
+      "candidate_total_response_budget_s": 0.9500000052154064
+    },
+    "depth_policy": {
+      "inner_fraction": 0.5,
+      "min_valid_fraction": 0.6,
+      "min_pixels": 9,
+      "max_depth_m": 25.0,
+      "max_spread_m": 1.0,
+      "max_relative_spread": 0.1
+    },
+    "camera_rig": {
+      "width": 640,
+      "height": 360,
+      "fov_deg": 90,
+      "x_actor_m": 1.5,
+      "z_actor_m": 2.0
+    },
+    "candidate_values": {
+      "cruise_speed_mps": 4.0,
+      "deceleration_mps2": 1.497566177392398,
+      "response_budget_s": 0.9500000052154064,
+      "stop_margin_m": 6.0
+    },
+    "publication_status": "PREPARED_G1_ADMISSION_PENDING_PUBLICATION_AND_FINAL_REVIEW",
+    "operational_range_evidence": {
+      "report": "../docs/evidence/BL-D-06/operational-approach/review.json",
+      "usable_first_admission_range_m": 22.348599722608924,
+      "scope": "Stationary-vehicle controlled straight-scene all-track supported-surface provider only; pedestrian first-admission unestablished; no empty-corridor clearance or general visibility certificate"
+    },
+    "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
+    "admitted_profile": "stationary_vehicle_g2_only",
+    "issue41_runner_scope_sha256": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+    "issue41_runner_source_revision": "897bd126cb098ccc29a9a16f9b06c1052ca13d73"
+  },
+  "frames": [
+    {
+      "frame_id": 27144,
+      "sim_time_s": 251.4187614247203,
+      "ego": {
+        "state": {
+          "speed_mps": 1.998216305002373,
+          "x_m": 58.21108227122128,
+          "y_m": -24.85097628330069,
+          "yaw_rad": 0.001200552889370558
+        },
+        "z_m": 0.0018122100736945868
+      },
+      "received_monotonic_s": 4991.826774706,
+      "capture_started_monotonic_s": 4991.813134277,
+      "batch": {
+        "detections": [
+          {
+            "box": {
+              "x_max": 343.8358459472656,
+              "x_min": 301.3260803222656,
+              "y_max": 221.73947143554688,
+              "y_min": 186.45574951171875
+            },
+            "class_name": "car",
+            "confidence": 0.6733039021492004,
+            "track_id": 1
+          }
+        ],
+        "image_height": 360,
+        "image_width": 640,
+        "invalid_reason": null,
+        "metadata": {
+          "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+          "frame_id": 27144,
+          "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+          "sim_time_s": 251.4187614247203,
+          "source_id": "front-rgbd"
+        },
+        "timing": {
+          "inference_wall_s": null,
+          "total_wall_s": 0.021407792999525554,
+          "transport_wall_s": null
+        },
+        "valid": true
+      },
+      "raw_source_files": {
+        "decoded_depth": {
+          "file": "27144-decoded_depth.npy",
+          "sha256": "b2b1741abff339ce2117a2bc9c64a8f8c168f63a786aa279f290914411146193"
+        },
+        "rgb": {
+          "file": "27144-rgb.npy",
+          "sha256": "b1b6e7f4bce47b3eca6781d5e414a4924d9a9213fca7e6b280ffb8224441c8f7"
+        }
+      }
+    },
+    {
+      "frame_id": 27145,
+      "sim_time_s": 251.46876142546535,
+      "ego": {
+        "state": {
+          "speed_mps": 2.0260611270627575,
+          "x_m": 58.311828869031295,
+          "y_m": -24.85151180869144,
+          "yaw_rad": 0.0014423679163497528
+        },
+        "z_m": 0.001809196430258453
+      },
+      "received_monotonic_s": 4991.868553689,
+      "capture_started_monotonic_s": 4991.854934682,
+      "batch": {
+        "detections": [
+          {
+            "box": {
+              "x_max": 343.94378662109375,
+              "x_min": 301.4706726074219,
+              "y_max": 222.0141143798828,
+              "y_min": 185.77438354492188
+            },
+            "class_name": "car",
+            "confidence": 0.6499998569488525,
+            "track_id": 1
+          }
+        ],
+        "image_height": 360,
+        "image_width": 640,
+        "invalid_reason": null,
+        "metadata": {
+          "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+          "frame_id": 27145,
+          "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+          "sim_time_s": 251.46876142546535,
+          "source_id": "front-rgbd"
+        },
+        "timing": {
+          "inference_wall_s": null,
+          "total_wall_s": 0.02389733800009708,
+          "transport_wall_s": null
+        },
+        "valid": true
+      },
+      "raw_source_files": {
+        "decoded_depth": {
+          "file": "27145-decoded_depth.npy",
+          "sha256": "cd4331f2d5d030636cad88ca7a68620220f7122712fe5636ebc568defc3b4a02"
+        },
+        "rgb": {
+          "file": "27145-rgb.npy",
+          "sha256": "50db12c31320a9b1c2d2b60de1ff42c9c536f17618f65daa25e58d3e8d387744"
+        }
+      }
+    },
+    {
+      "frame_id": 27146,
+      "sim_time_s": 251.5187614262104,
+      "ego": {
+        "state": {
+          "speed_mps": 2.107883484576589,
+          "x_m": 58.415600157548525,
+          "y_m": -24.85169922917026,
+          "yaw_rad": 0.0014812498081905846
+        },
+        "z_m": 0.0018046187469735742
+      },
+      "received_monotonic_s": 4991.911947197,
+      "capture_started_monotonic_s": 4991.899176709,
+      "batch": {
+        "detections": [
+          {
+            "box": {
+              "x_max": 343.808837890625,
+              "x_min": 301.0703430175781,
+              "y_max": 222.31988525390625,
+              "y_min": 187.0889434814453
+            },
+            "class_name": "car",
+            "confidence": 0.6997896432876587,
+            "track_id": 1
+          },
+          {
+            "box": {
+              "x_max": 629.3055419921875,
+              "x_min": 569.08447265625,
+              "y_max": 239.42782592773438,
+              "y_min": 199.38294982910156
+            },
+            "class_name": "car",
+            "confidence": 0.5552809834480286,
+            "track_id": 2
+          }
+        ],
+        "image_height": 360,
+        "image_width": 640,
+        "invalid_reason": null,
+        "metadata": {
+          "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+          "frame_id": 27146,
+          "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+          "sim_time_s": 251.5187614262104,
+          "source_id": "front-rgbd"
+        },
+        "timing": {
+          "inference_wall_s": null,
+          "total_wall_s": 0.02059533999999985,
+          "transport_wall_s": null
+        },
+        "valid": true
+      },
+      "raw_source_files": {
+        "decoded_depth": {
+          "file": "27146-decoded_depth.npy",
+          "sha256": "f76b6eef88d1c3c65fff7c5618c504b57ec4c671460287bd20a994381903db2b"
+        },
+        "rgb": {
+          "file": "27146-rgb.npy",
+          "sha256": "9378aff5ad0f5389fd78955a7e985b6dbc53aaef35d7e841092a83313304e5cc"
+        }
+      }
+    },
+    {
+      "frame_id": 27147,
+      "sim_time_s": 251.56876142695546,
+      "ego": {
+        "state": {
+          "speed_mps": 2.092434157753258,
+          "x_m": 58.52090179328242,
+          "y_m": -24.852200563061842,
+          "yaw_rad": 0.0018029600579836443
+        },
+        "z_m": 0.001809997484087944
+      },
+      "received_monotonic_s": 4991.954613533,
+      "capture_started_monotonic_s": 4991.940946592,
+      "batch": {
+        "detections": [
+          {
+            "box": {
+              "x_max": 344.2161560058594,
+              "x_min": 301.5273742675781,
+              "y_max": 222.68609619140625,
+              "y_min": 186.98411560058594
+            },
+            "class_name": "car",
+            "confidence": 0.7007328271865845,
+            "track_id": 1
+          },
+          {
+            "box": {
+              "x_max": 633.1856689453125,
+              "x_min": 571.7089233398438,
+              "y_max": 240.40989685058594,
+              "y_min": 199.69195556640625
+            },
+            "class_name": "car",
+            "confidence": 0.5369552969932556,
+            "track_id": 2
+          }
+        ],
+        "image_height": 360,
+        "image_width": 640,
+        "invalid_reason": null,
+        "metadata": {
+          "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+          "frame_id": 27147,
+          "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+          "sim_time_s": 251.56876142695546,
+          "source_id": "front-rgbd"
+        },
+        "timing": {
+          "inference_wall_s": null,
+          "total_wall_s": 0.02023125199957576,
+          "transport_wall_s": null
+        },
+        "valid": true
+      },
+      "raw_source_files": {
+        "decoded_depth": {
+          "file": "27147-decoded_depth.npy",
+          "sha256": "48f5846eaaeb66a430456909c539cbb3fec30bd92b21183cf733dac43ce8722f"
+        },
+        "rgb": {
+          "file": "27147-rgb.npy",
+          "sha256": "e73c92b03bac522e299ceb04b6311b18101ae074b4f34bf6a4aa7751f1791ec7"
+        }
+      }
+    },
+    {
+      "frame_id": 27148,
+      "sim_time_s": 251.61876142770052,
+      "ego": {
+        "state": {
+          "speed_mps": 2.0544519262200307,
+          "x_m": 58.62463530949891,
+          "y_m": -24.852331838240016,
+          "yaw_rad": 0.0019760653988016323
+        },
+        "z_m": 0.0018324279226362705
+      },
+      "received_monotonic_s": 4991.994755365,
+      "capture_started_monotonic_s": 4991.982214527,
+      "batch": {
+        "detections": [
+          {
+            "box": {
+              "x_max": 343.9342956542969,
+              "x_min": 301.6701965332031,
+              "y_max": 222.7535858154297,
+              "y_min": 187.7026824951172
+            },
+            "class_name": "car",
+            "confidence": 0.7328770160675049,
+            "track_id": 1
+          },
+          {
+            "box": {
+              "x_max": 637.1430053710938,
+              "x_min": 573.9127197265625,
+              "y_max": 241.30906677246094,
+              "y_min": 199.1651153564453
+            },
+            "class_name": "car",
+            "confidence": 0.40790146589279175,
+            "track_id": 2
+          }
+        ],
+        "image_height": 360,
+        "image_width": 640,
+        "invalid_reason": null,
+        "metadata": {
+          "episode_id": "issue41-40e98fcc-40b0-421c-ae3b-71d4677f36dd",
+          "frame_id": 27148,
+          "model_version": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+          "sim_time_s": 251.61876142770052,
+          "source_id": "front-rgbd"
+        },
+        "timing": {
+          "inference_wall_s": null,
+          "total_wall_s": 0.023307047999878705,
+          "transport_wall_s": null
+        },
+        "valid": true
+      },
+      "raw_source_files": {
+        "decoded_depth": {
+          "file": "27148-decoded_depth.npy",
+          "sha256": "40dfb1dba6ff26cbe8546a215b143ac10033bdac7ae5f271f5f323d8b585729e"
+        },
+        "rgb": {
+          "file": "27148-rgb.npy",
+          "sha256": "6d965aae224a6763bef2b08ea97b10551013e663b00dc71d003d55f1c45773fa"
+        }
+      }
+    }
+  ],
+  "array_file": "sensor-case.npz",
+  "array_sha256": "617af626b2074215914195cb148de59fafb057ec223b538e9013efe38a0b66e1",
+  "evaluation_only_roles": {
+    "genuine_target_track_id": 1,
+    "posthoc_false_positive_track_id": 2
+  },
+  "runtime_truth_input": false
+}

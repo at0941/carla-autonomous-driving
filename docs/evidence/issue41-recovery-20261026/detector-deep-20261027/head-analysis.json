@@ -1,0 +1,676 @@
+{
+  "method": "Exact installed head forward hook; original RGB; no source/config mutation",
+  "score_semantics": "Independent sigmoid class scores, not normalized/calibrated class posterior",
+  "frames": [
+    {
+      "frame_id": 27144,
+      "input_hw": [
+        384,
+        640
+      ],
+      "head_type": "Detect",
+      "end2end": false,
+      "query_count": 5040,
+      "classes": 80,
+      "nms_option": null,
+      "nms_iou": 0.7,
+      "agnostic_nms": false,
+      "reg_max": 1,
+      "regions": [
+        {
+          "evaluation_region": "recorded_track_1",
+          "box_original_xyxy": [
+            301.3197326660156,
+            185.82247924804688,
+            344.0115661621094,
+            221.76553344726562
+          ],
+          "reference_iou": 0.9774697486395366,
+          "class_id": 2,
+          "confidence": 0.6733039021492004,
+          "query_index": 4380,
+          "query_match_cost": 0.0,
+          "top_classes": [
+            {
+              "class": "car",
+              "class_id": 2,
+              "sigmoid_score": 0.6733039021492004,
+              "raw_logit": 0.7231664657592773
+            },
+            {
+              "class": "truck",
+              "class_id": 7,
+              "sigmoid_score": 0.007878238335251808,
+              "raw_logit": -4.8357415199279785
+            },
+            {
+              "class": "motorcycle",
+              "class_id": 3,
+              "sigmoid_score": 0.0030035818926990032,
+              "raw_logit": -5.804941654205322
+            },
+            {
+              "class": "person",
+              "class_id": 0,
+              "sigmoid_score": 0.0006506788777187467,
+              "raw_logit": -7.336843490600586
+            },
+            {
+              "class": "backpack",
+              "class_id": 24,
+              "sigmoid_score": 0.0004758241702802479,
+              "raw_logit": -7.649986267089844
+            },
+            {
+              "class": "bench",
+              "class_id": 13,
+              "sigmoid_score": 0.0003263134858570993,
+              "raw_logit": -8.027325630187988
+            },
+            {
+              "class": "suitcase",
+              "class_id": 28,
+              "sigmoid_score": 0.00024778861552476883,
+              "raw_logit": -8.30268669128418
+            },
+            {
+              "class": "parking meter",
+              "class_id": 12,
+              "sigmoid_score": 0.00016470572154503316,
+              "raw_logit": -8.711185455322266
+            }
+          ],
+          "top1_minus_top2": 0.6654256582260132
+        }
+      ]
+    },
+    {
+      "frame_id": 27146,
+      "input_hw": [
+        384,
+        640
+      ],
+      "head_type": "Detect",
+      "end2end": false,
+      "query_count": 5040,
+      "classes": 80,
+      "nms_option": null,
+      "nms_iou": 0.7,
+      "agnostic_nms": false,
+      "reg_max": 1,
+      "regions": [
+        {
+          "evaluation_region": "recorded_track_1",
+          "box_original_xyxy": [
+            301.0142517089844,
+            187.85511779785156,
+            343.7054138183594,
+            222.30653381347656
+          ],
+          "reference_iou": 0.9742570875192675,
+          "class_id": 2,
+          "confidence": 0.6997896432876587,
+          "query_index": 4380,
+          "query_match_cost": 0.0,
+          "top_classes": [
+            {
+              "class": "car",
+              "class_id": 2,
+              "sigmoid_score": 0.6997896432876587,
+              "raw_logit": 0.8462963104248047
+            },
+            {
+              "class": "truck",
+              "class_id": 7,
+              "sigmoid_score": 0.014909964054822922,
+              "raw_logit": -4.190703392028809
+            },
+            {
+              "class": "motorcycle",
+              "class_id": 3,
+              "sigmoid_score": 0.003046625293791294,
+              "raw_logit": -5.7906694412231445
+            },
+            {
+              "class": "person",
+              "class_id": 0,
+              "sigmoid_score": 0.0005688407109118998,
+              "raw_logit": -7.471341133117676
+            },
+            {
+              "class": "backpack",
+              "class_id": 24,
+              "sigmoid_score": 0.00045350249274633825,
+              "raw_logit": -7.698056221008301
+            },
+            {
+              "class": "bench",
+              "class_id": 13,
+              "sigmoid_score": 0.00039427290903404355,
+              "raw_logit": -7.838072776794434
+            },
+            {
+              "class": "suitcase",
+              "class_id": 28,
+              "sigmoid_score": 0.0002054536307696253,
+              "raw_logit": -8.490084648132324
+            },
+            {
+              "class": "parking meter",
+              "class_id": 12,
+              "sigmoid_score": 0.00015895857359282672,
+              "raw_logit": -8.746707916259766
+            }
+          ],
+          "top1_minus_top2": 0.6848796606063843
+        },
+        {
+          "evaluation_region": "recorded_track_2",
+          "box_original_xyxy": [
+            569.1085205078125,
+            199.28463745117188,
+            629.4266357421875,
+            239.27560424804688
+          ],
+          "reference_iou": 0.9913772258458353,
+          "class_id": 2,
+          "confidence": 0.5552809834480286,
+          "query_index": 4438,
+          "query_match_cost": 0.0,
+          "top_classes": [
+            {
+              "class": "car",
+              "class_id": 2,
+              "sigmoid_score": 0.5552809834480286,
+              "raw_logit": 0.2220315933227539
+            },
+            {
+              "class": "truck",
+              "class_id": 7,
+              "sigmoid_score": 0.014850284904241562,
+              "raw_logit": -4.194774627685547
+            },
+            {
+              "class": "bench",
+              "class_id": 13,
+              "sigmoid_score": 0.0013746748445555568,
+              "raw_logit": -6.588162422180176
+            },
+            {
+              "class": "backpack",
+              "class_id": 24,
+              "sigmoid_score": 0.0010545507539063692,
+              "raw_logit": -6.853585243225098
+            },
+            {
+              "class": "motorcycle",
+              "class_id": 3,
+              "sigmoid_score": 0.00103463523555547,
+              "raw_logit": -6.872671127319336
+            },
+            {
+              "class": "person",
+              "class_id": 0,
+              "sigmoid_score": 0.000716999638825655,
+              "raw_logit": -7.239717960357666
+            },
+            {
+              "class": "suitcase",
+              "class_id": 28,
+              "sigmoid_score": 0.00046391887008212507,
+              "raw_logit": -7.675336837768555
+            },
+            {
+              "class": "couch",
+              "class_id": 57,
+              "sigmoid_score": 0.0004456143651623279,
+              "raw_logit": -7.715610980987549
+            }
+          ],
+          "top1_minus_top2": 0.5404307246208191
+        }
+      ]
+    },
+    {
+      "frame_id": 27147,
+      "input_hw": [
+        384,
+        640
+      ],
+      "head_type": "Detect",
+      "end2end": false,
+      "query_count": 5040,
+      "classes": 80,
+      "nms_option": null,
+      "nms_iou": 0.7,
+      "agnostic_nms": false,
+      "reg_max": 1,
+      "regions": [
+        {
+          "evaluation_region": "recorded_track_1",
+          "box_original_xyxy": [
+            301.857666015625,
+            186.95428466796875,
+            344.3414306640625,
+            222.7362060546875
+          ],
+          "reference_iou": 0.9871660752691187,
+          "class_id": 2,
+          "confidence": 0.7007328271865845,
+          "query_index": 4380,
+          "query_match_cost": 0.0,
+          "top_classes": [
+            {
+              "class": "car",
+              "class_id": 2,
+              "sigmoid_score": 0.7007328271865845,
+              "raw_logit": 0.8507900238037109
+            },
+            {
+              "class": "truck",
+              "class_id": 7,
+              "sigmoid_score": 0.014014210551977158,
+              "raw_logit": -4.253570079803467
+            },
+            {
+              "class": "motorcycle",
+              "class_id": 3,
+              "sigmoid_score": 0.0015114148845896125,
+              "raw_logit": -6.493196487426758
+            },
+            {
+              "class": "person",
+              "class_id": 0,
+              "sigmoid_score": 0.0004930108552798629,
+              "raw_logit": -7.614486217498779
+            },
+            {
+              "class": "bench",
+              "class_id": 13,
+              "sigmoid_score": 0.00028585485415533185,
+              "raw_logit": -8.159740447998047
+            },
+            {
+              "class": "backpack",
+              "class_id": 24,
+              "sigmoid_score": 0.0002484005526639521,
+              "raw_logit": -8.300219535827637
+            },
+            {
+              "class": "bus",
+              "class_id": 5,
+              "sigmoid_score": 0.0001873084984254092,
+              "raw_logit": -8.582566261291504
+            },
+            {
+              "class": "parking meter",
+              "class_id": 12,
+              "sigmoid_score": 0.0001276097900699824,
+              "raw_logit": -8.966405868530273
+            }
+          ],
+          "top1_minus_top2": 0.6867186427116394
+        },
+        {
+          "evaluation_region": "recorded_track_2",
+          "box_original_xyxy": [
+            571.8273315429688,
+            199.65335083007812,
+            633.5039672851562,
+            240.43698120117188
+          ],
+          "reference_iou": 0.9913367134878304,
+          "class_id": 2,
+          "confidence": 0.5369552969932556,
+          "query_index": 4437,
+          "query_match_cost": 0.0,
+          "top_classes": [
+            {
+              "class": "car",
+              "class_id": 2,
+              "sigmoid_score": 0.5369552969932556,
+              "raw_logit": 0.14809131622314453
+            },
+            {
+              "class": "bench",
+              "class_id": 13,
+              "sigmoid_score": 0.018445389345288277,
+              "raw_logit": -3.974323272705078
+            },
+            {
+              "class": "truck",
+              "class_id": 7,
+              "sigmoid_score": 0.010566150769591331,
+              "raw_logit": -4.539477348327637
+            },
+            {
+              "class": "couch",
+              "class_id": 57,
+              "sigmoid_score": 0.0020784165244549513,
+              "raw_logit": -6.174068450927734
+            },
+            {
+              "class": "backpack",
+              "class_id": 24,
+              "sigmoid_score": 0.0015063644386827946,
+              "raw_logit": -6.496548652648926
+            },
+            {
+              "class": "motorcycle",
+              "class_id": 3,
+              "sigmoid_score": 0.001120328321121633,
+              "raw_logit": -6.793012619018555
+            },
+            {
+              "class": "person",
+              "class_id": 0,
+              "sigmoid_score": 0.0008768870029598475,
+              "raw_logit": -7.038255214691162
+            },
+            {
+              "class": "suitcase",
+              "class_id": 28,
+              "sigmoid_score": 0.0007432614802382886,
+              "raw_logit": -7.203719139099121
+            }
+          ],
+          "top1_minus_top2": 0.5185099244117737
+        }
+      ]
+    },
+    {
+      "frame_id": 27150,
+      "input_hw": [
+        384,
+        640
+      ],
+      "head_type": "Detect",
+      "end2end": false,
+      "query_count": 5040,
+      "classes": 80,
+      "nms_option": null,
+      "nms_iou": 0.7,
+      "agnostic_nms": false,
+      "reg_max": 1,
+      "regions": [
+        {
+          "evaluation_region": "recorded_track_1",
+          "box_original_xyxy": [
+            301.740478515625,
+            188.40554809570312,
+            345.0103759765625,
+            223.05966186523438
+          ],
+          "reference_iou": 0.9897182242697166,
+          "class_id": 2,
+          "confidence": 0.7278503775596619,
+          "query_index": 4380,
+          "query_match_cost": 0.0,
+          "top_classes": [
+            {
+              "class": "car",
+              "class_id": 2,
+              "sigmoid_score": 0.7278503775596619,
+              "raw_logit": 0.9837436676025391
+            },
+            {
+              "class": "truck",
+              "class_id": 7,
+              "sigmoid_score": 0.007437613792717457,
+              "raw_logit": -4.893739700317383
+            },
+            {
+              "class": "motorcycle",
+              "class_id": 3,
+              "sigmoid_score": 0.002278008731082082,
+              "raw_logit": -6.082172870635986
+            },
+            {
+              "class": "person",
+              "class_id": 0,
+              "sigmoid_score": 0.0004712179652415216,
+              "raw_logit": -7.6597185134887695
+            },
+            {
+              "class": "backpack",
+              "class_id": 24,
+              "sigmoid_score": 0.0004197143134661019,
+              "raw_logit": -7.775516510009766
+            },
+            {
+              "class": "bench",
+              "class_id": 13,
+              "sigmoid_score": 0.00019937826436944306,
+              "raw_logit": -8.52010726928711
+            },
+            {
+              "class": "parking meter",
+              "class_id": 12,
+              "sigmoid_score": 0.00014271883992478251,
+              "raw_logit": -8.854491233825684
+            },
+            {
+              "class": "suitcase",
+              "class_id": 28,
+              "sigmoid_score": 0.00011667233047774062,
+              "raw_logit": -9.056024551391602
+            }
+          ],
+          "top1_minus_top2": 0.7204127907752991
+        },
+        {
+          "evaluation_region": "recorded_track_2",
+          "box_original_xyxy": [
+            578.962890625,
+            199.30044555664062,
+            639.643798828125,
+            240.20626831054688
+          ],
+          "reference_iou": 0.9716887900003295,
+          "class_id": 2,
+          "confidence": 0.5478401780128479,
+          "query_index": 4438,
+          "query_match_cost": 0.0,
+          "top_classes": [
+            {
+              "class": "car",
+              "class_id": 2,
+              "sigmoid_score": 0.5478401780128479,
+              "raw_logit": 0.19194793701171875
+            },
+            {
+              "class": "truck",
+              "class_id": 7,
+              "sigmoid_score": 0.011561418883502483,
+              "raw_logit": -4.448452949523926
+            },
+            {
+              "class": "bench",
+              "class_id": 13,
+              "sigmoid_score": 0.0015720295486971736,
+              "raw_logit": -6.453814506530762
+            },
+            {
+              "class": "motorcycle",
+              "class_id": 3,
+              "sigmoid_score": 0.0013621923280879855,
+              "raw_logit": -6.597296714782715
+            },
+            {
+              "class": "person",
+              "class_id": 0,
+              "sigmoid_score": 0.0007574884803034365,
+              "raw_logit": -7.184744358062744
+            },
+            {
+              "class": "backpack",
+              "class_id": 24,
+              "sigmoid_score": 0.0004639109247364104,
+              "raw_logit": -7.67535400390625
+            },
+            {
+              "class": "couch",
+              "class_id": 57,
+              "sigmoid_score": 0.0002406022686045617,
+              "raw_logit": -8.332124710083008
+            },
+            {
+              "class": "skateboard",
+              "class_id": 36,
+              "sigmoid_score": 0.00017057667719200253,
+              "raw_logit": -8.676155090332031
+            }
+          ],
+          "top1_minus_top2": 0.5362787842750549
+        }
+      ]
+    },
+    {
+      "frame_id": 27156,
+      "input_hw": [
+        384,
+        640
+      ],
+      "head_type": "Detect",
+      "end2end": false,
+      "query_count": 5040,
+      "classes": 80,
+      "nms_option": null,
+      "nms_iou": 0.7,
+      "agnostic_nms": false,
+      "reg_max": 1,
+      "regions": [
+        {
+          "evaluation_region": "recorded_track_1",
+          "box_original_xyxy": [
+            301.3293762207031,
+            188.43264770507812,
+            345.2513122558594,
+            223.04721069335938
+          ],
+          "reference_iou": 0.9863424946350812,
+          "class_id": 2,
+          "confidence": 0.7527807950973511,
+          "query_index": 4380,
+          "query_match_cost": 0.0,
+          "top_classes": [
+            {
+              "class": "car",
+              "class_id": 2,
+              "sigmoid_score": 0.7527807950973511,
+              "raw_logit": 1.1134986877441406
+            },
+            {
+              "class": "truck",
+              "class_id": 7,
+              "sigmoid_score": 0.01067391037940979,
+              "raw_logit": -4.529221534729004
+            },
+            {
+              "class": "motorcycle",
+              "class_id": 3,
+              "sigmoid_score": 0.0014727131929248571,
+              "raw_logit": -6.519175052642822
+            },
+            {
+              "class": "backpack",
+              "class_id": 24,
+              "sigmoid_score": 0.0002726433740463108,
+              "raw_logit": -8.207073211669922
+            },
+            {
+              "class": "person",
+              "class_id": 0,
+              "sigmoid_score": 0.00024569910601712763,
+              "raw_logit": -8.3111572265625
+            },
+            {
+              "class": "bench",
+              "class_id": 13,
+              "sigmoid_score": 0.00014930828183423728,
+              "raw_logit": -8.809348106384277
+            },
+            {
+              "class": "suitcase",
+              "class_id": 28,
+              "sigmoid_score": 7.032626308500767e-05,
+              "raw_logit": -9.562294960021973
+            },
+            {
+              "class": "handbag",
+              "class_id": 26,
+              "sigmoid_score": 6.342618871713057e-05,
+              "raw_logit": -9.665570259094238
+            }
+          ],
+          "top1_minus_top2": 0.7421069145202637
+        },
+        {
+          "evaluation_region": "recorded_track_2",
+          "box_original_xyxy": [
+            578.8736572265625,
+            198.70416259765625,
+            639.695068359375,
+            241.19940185546875
+          ],
+          "reference_iou": 0.9919342448558827,
+          "class_id": 2,
+          "confidence": 0.5417370200157166,
+          "query_index": 4438,
+          "query_match_cost": 0.0,
+          "top_classes": [
+            {
+              "class": "car",
+              "class_id": 2,
+              "sigmoid_score": 0.5417370200157166,
+              "raw_logit": 0.16733741760253906
+            },
+            {
+              "class": "truck",
+              "class_id": 7,
+              "sigmoid_score": 0.02518434263765812,
+              "raw_logit": -3.6560258865356445
+            },
+            {
+              "class": "person",
+              "class_id": 0,
+              "sigmoid_score": 0.0016478098696097732,
+              "raw_logit": -6.406659126281738
+            },
+            {
+              "class": "bench",
+              "class_id": 13,
+              "sigmoid_score": 0.0013758575078099966,
+              "raw_logit": -6.587301254272461
+            },
+            {
+              "class": "couch",
+              "class_id": 57,
+              "sigmoid_score": 0.0012034893734380603,
+              "raw_logit": -6.721325874328613
+            },
+            {
+              "class": "bus",
+              "class_id": 5,
+              "sigmoid_score": 0.0007819794700480998,
+              "raw_logit": -7.152899742126465
+            },
+            {
+              "class": "backpack",
+              "class_id": 24,
+              "sigmoid_score": 0.0006729383603669703,
+              "raw_logit": -7.303183555603027
+            },
+            {
+              "class": "motorcycle",
+              "class_id": 3,
+              "sigmoid_score": 0.0005275397561490536,
+              "raw_logit": -7.546758651733398
+            }
+          ],
+          "top1_minus_top2": 0.5165526866912842
+        }
+      ]
+    }
+  ]
+}

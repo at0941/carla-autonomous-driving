@@ -1,0 +1,382 @@
+{
+  "diagnostic_only": true,
+  "thresholds_changed": false,
+  "rows": [
+    {
+      "frame_id": 27140,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7739790678024292,
+      "crop_xyxy": [
+        302,
+        187,
+        343,
+        221
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27141,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7678144574165344,
+      "crop_xyxy": [
+        302,
+        187,
+        344,
+        221
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27142,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7308664917945862,
+      "crop_xyxy": [
+        302,
+        187,
+        344,
+        222
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27143,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7266039252281189,
+      "crop_xyxy": [
+        301,
+        187,
+        344,
+        222
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27144,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.6733039021492004,
+      "crop_xyxy": [
+        301,
+        186,
+        344,
+        222
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27145,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.6499998569488525,
+      "crop_xyxy": [
+        301,
+        185,
+        344,
+        223
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27146,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.6997896432876587,
+      "crop_xyxy": [
+        301,
+        187,
+        344,
+        223
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27146,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.5552809834480286,
+      "crop_xyxy": [
+        569,
+        199,
+        630,
+        240
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27147,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7007328271865845,
+      "crop_xyxy": [
+        301,
+        186,
+        345,
+        223
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27147,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.5369552969932556,
+      "crop_xyxy": [
+        571,
+        199,
+        634,
+        241
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27148,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7328770160675049,
+      "crop_xyxy": [
+        301,
+        187,
+        344,
+        223
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27148,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.40790146589279175,
+      "crop_xyxy": [
+        573,
+        199,
+        638,
+        242
+      ],
+      "predictions": [
+        {
+          "class_name": "keyboard",
+          "confidence": 0.33701837062835693,
+          "bounding_box": {
+            "x_min": 1.1687558889389038,
+            "y_min": 2.3040201663970947,
+            "x_max": 62.592201232910156,
+            "y_max": 42.40668869018555
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27149,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7566834092140198,
+      "crop_xyxy": [
+        301,
+        188,
+        345,
+        223
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27149,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.5360297560691833,
+      "crop_xyxy": [
+        576,
+        198,
+        640,
+        242
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27150,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7278503775596619,
+      "crop_xyxy": [
+        301,
+        188,
+        345,
+        223
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27150,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.5478401780128479,
+      "crop_xyxy": [
+        578,
+        198,
+        640,
+        241
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27151,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7668362855911255,
+      "crop_xyxy": [
+        301,
+        188,
+        346,
+        223
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27151,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.4357474446296692,
+      "crop_xyxy": [
+        578,
+        198,
+        640,
+        240
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27152,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7560681700706482,
+      "crop_xyxy": [
+        301,
+        188,
+        346,
+        224
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27152,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.4274387061595917,
+      "crop_xyxy": [
+        578,
+        198,
+        640,
+        240
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27153,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7227609753608704,
+      "crop_xyxy": [
+        301,
+        188,
+        345,
+        224
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27153,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.3165813386440277,
+      "crop_xyxy": [
+        579,
+        198,
+        640,
+        240
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27154,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7530171275138855,
+      "crop_xyxy": [
+        301,
+        188,
+        346,
+        224
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27154,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.4548720121383667,
+      "crop_xyxy": [
+        578,
+        198,
+        640,
+        240
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27155,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.760394275188446,
+      "crop_xyxy": [
+        301,
+        187,
+        346,
+        224
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27155,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.4056547284126282,
+      "crop_xyxy": [
+        578,
+        199,
+        640,
+        241
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27156,
+      "track_id": 1,
+      "source_class": "car",
+      "source_confidence": 0.7527807950973511,
+      "crop_xyxy": [
+        301,
+        188,
+        346,
+        224
+      ],
+      "predictions": []
+    },
+    {
+      "frame_id": 27156,
+      "track_id": 2,
+      "source_class": "car",
+      "source_confidence": 0.5417370200157166,
+      "crop_xyxy": [
+        578,
+        198,
+        640,
+        242
+      ],
+      "predictions": []
+    }
+  ]
+}

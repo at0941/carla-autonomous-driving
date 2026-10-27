@@ -1,0 +1,1728 @@
+{
+  "diagnostic_only": true,
+  "production_changed": false,
+  "confidence": 0.25,
+  "image_size": 640,
+  "native_detect": [
+    {
+      "frame_id": 27140,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8274022936820984,
+          "bounding_box": {
+            "x_min": 301.7095642089844,
+            "y_min": 187.923583984375,
+            "x_max": 342.9668273925781,
+            "y_max": 220.694580078125
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27141,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8156700730323792,
+          "bounding_box": {
+            "x_min": 301.9040832519531,
+            "y_min": 188.03875732421875,
+            "x_max": 343.3420715332031,
+            "y_max": 220.69583129882812
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27142,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8239109516143799,
+          "bounding_box": {
+            "x_min": 301.8155822753906,
+            "y_min": 187.25436401367188,
+            "x_max": 343.1700134277344,
+            "y_max": 220.9639129638672
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27143,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8136774897575378,
+          "bounding_box": {
+            "x_min": 301.4183044433594,
+            "y_min": 187.87921142578125,
+            "x_max": 343.3375244140625,
+            "y_max": 221.49334716796875
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27144,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.784625768661499,
+          "bounding_box": {
+            "x_min": 301.43353271484375,
+            "y_min": 186.06796264648438,
+            "x_max": 343.8983459472656,
+            "y_max": 221.70481872558594
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.33185094594955444,
+          "bounding_box": {
+            "x_min": 564.6947021484375,
+            "y_min": 200.22813415527344,
+            "x_max": 623.1246337890625,
+            "y_max": 239.1336669921875
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27145,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7545783519744873,
+          "bounding_box": {
+            "x_min": 301.7122497558594,
+            "y_min": 185.69796752929688,
+            "x_max": 343.7552795410156,
+            "y_max": 221.9617462158203
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.6321402192115784,
+          "bounding_box": {
+            "x_min": 567.051513671875,
+            "y_min": 199.67828369140625,
+            "x_max": 626.3232421875,
+            "y_max": 239.12216186523438
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27146,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7750245332717896,
+          "bounding_box": {
+            "x_min": 301.12109375,
+            "y_min": 187.92593383789062,
+            "x_max": 343.63037109375,
+            "y_max": 222.1994171142578
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.5987095236778259,
+          "bounding_box": {
+            "x_min": 569.3560180664062,
+            "y_min": 199.33026123046875,
+            "x_max": 629.9456787109375,
+            "y_max": 239.11972045898438
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27147,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7841591238975525,
+          "bounding_box": {
+            "x_min": 301.9617004394531,
+            "y_min": 187.068359375,
+            "x_max": 344.28973388671875,
+            "y_max": 222.63754272460938
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.6094964146614075,
+          "bounding_box": {
+            "x_min": 571.8258056640625,
+            "y_min": 199.9010467529297,
+            "x_max": 633.800537109375,
+            "y_max": 240.44406127929688
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27148,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8027404546737671,
+          "bounding_box": {
+            "x_min": 301.93438720703125,
+            "y_min": 188.141357421875,
+            "x_max": 343.6285400390625,
+            "y_max": 222.57138061523438
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.45647671818733215,
+          "bounding_box": {
+            "x_min": 574.1762084960938,
+            "y_min": 199.19915771484375,
+            "x_max": 637.2620239257812,
+            "y_max": 240.69052124023438
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27149,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8319960236549377,
+          "bounding_box": {
+            "x_min": 301.5949401855469,
+            "y_min": 189.1292724609375,
+            "x_max": 344.23419189453125,
+            "y_max": 222.76666259765625
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.5571674704551697,
+          "bounding_box": {
+            "x_min": 576.5183715820312,
+            "y_min": 198.68124389648438,
+            "x_max": 639.6854248046875,
+            "y_max": 241.69012451171875
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27150,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8226268887519836,
+          "bounding_box": {
+            "x_min": 301.8188781738281,
+            "y_min": 188.38998413085938,
+            "x_max": 344.8442077636719,
+            "y_max": 223.01547241210938
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.5820108652114868,
+          "bounding_box": {
+            "x_min": 579.0193481445312,
+            "y_min": 199.35691833496094,
+            "x_max": 639.7927856445312,
+            "y_max": 240.667236328125
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27151,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8402425646781921,
+          "bounding_box": {
+            "x_min": 301.44024658203125,
+            "y_min": 188.5519256591797,
+            "x_max": 344.76409912109375,
+            "y_max": 222.97303771972656
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.43279600143432617,
+          "bounding_box": {
+            "x_min": 578.8995971679688,
+            "y_min": 198.54653930664062,
+            "x_max": 639.810546875,
+            "y_max": 239.8753662109375
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27152,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8371512293815613,
+          "bounding_box": {
+            "x_min": 301.39404296875,
+            "y_min": 188.3287353515625,
+            "x_max": 344.83941650390625,
+            "y_max": 223.2760772705078
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.42814189195632935,
+          "bounding_box": {
+            "x_min": 578.9022216796875,
+            "y_min": 198.9908447265625,
+            "x_max": 639.8014526367188,
+            "y_max": 240.04954528808594
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27153,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8197357058525085,
+          "bounding_box": {
+            "x_min": 301.4992370605469,
+            "y_min": 188.07191467285156,
+            "x_max": 344.5836181640625,
+            "y_max": 223.26058959960938
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.29210165143013,
+          "bounding_box": {
+            "x_min": 579.140869140625,
+            "y_min": 198.96070861816406,
+            "x_max": 639.8275146484375,
+            "y_max": 240.74578857421875
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27154,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8310589790344238,
+          "bounding_box": {
+            "x_min": 301.59197998046875,
+            "y_min": 188.1918182373047,
+            "x_max": 344.9160461425781,
+            "y_max": 223.3621368408203
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.47030845284461975,
+          "bounding_box": {
+            "x_min": 579.04833984375,
+            "y_min": 199.01101684570312,
+            "x_max": 639.7946166992188,
+            "y_max": 239.95297241210938
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27155,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8503583073616028,
+          "bounding_box": {
+            "x_min": 301.32684326171875,
+            "y_min": 187.33657836914062,
+            "x_max": 344.9837646484375,
+            "y_max": 223.1424102783203
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.3931577205657959,
+          "bounding_box": {
+            "x_min": 578.8516235351562,
+            "y_min": 199.39688110351562,
+            "x_max": 639.8828735351562,
+            "y_max": 241.64187622070312
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27156,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8386794924736023,
+          "bounding_box": {
+            "x_min": 301.3896179199219,
+            "y_min": 188.5201416015625,
+            "x_max": 345.1228942871094,
+            "y_max": 222.9476318359375
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.5455985069274902,
+          "bounding_box": {
+            "x_min": 578.8648681640625,
+            "y_min": 198.71612548828125,
+            "x_max": 639.819580078125,
+            "y_max": 241.44985961914062
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27157,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8524162769317627,
+          "bounding_box": {
+            "x_min": 301.509765625,
+            "y_min": 189.231201171875,
+            "x_max": 344.8441162109375,
+            "y_max": 223.28536987304688
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.36197441816329956,
+          "bounding_box": {
+            "x_min": 579.250244140625,
+            "y_min": 200.09243774414062,
+            "x_max": 639.7564086914062,
+            "y_max": 241.15585327148438
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27158,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8416886925697327,
+          "bounding_box": {
+            "x_min": 301.4617004394531,
+            "y_min": 187.59234619140625,
+            "x_max": 345.0240478515625,
+            "y_max": 223.3367919921875
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.2607159912586212,
+          "bounding_box": {
+            "x_min": 579.0078735351562,
+            "y_min": 199.8515625,
+            "x_max": 639.780029296875,
+            "y_max": 240.77435302734375
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27159,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8258633613586426,
+          "bounding_box": {
+            "x_min": 301.21099853515625,
+            "y_min": 188.97129821777344,
+            "x_max": 345.0951843261719,
+            "y_max": 223.4627227783203
+          },
+          "track_id": null
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.26572543382644653,
+          "bounding_box": {
+            "x_min": 579.1270751953125,
+            "y_min": 199.7420196533203,
+            "x_max": 639.692138671875,
+            "y_max": 241.28054809570312
+          },
+          "track_id": null
+        }
+      ]
+    },
+    {
+      "frame_id": 27160,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8035141229629517,
+          "bounding_box": {
+            "x_min": 301.159423828125,
+            "y_min": 188.92282104492188,
+            "x_max": 345.4020080566406,
+            "y_max": 223.15902709960938
+          },
+          "track_id": null
+        }
+      ]
+    }
+  ],
+  "native_track": [
+    {
+      "frame_id": 27096,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8092072606086731,
+          "bounding_box": {
+            "x_min": 301.98541259765625,
+            "y_min": 186.49476623535156,
+            "x_max": 340.3023986816406,
+            "y_max": 216.81201171875
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27097,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8016075491905212,
+          "bounding_box": {
+            "x_min": 301.8534851074219,
+            "y_min": 186.8827362060547,
+            "x_max": 340.5147705078125,
+            "y_max": 216.75523376464844
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27098,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7986401915550232,
+          "bounding_box": {
+            "x_min": 301.4443664550781,
+            "y_min": 187.11642456054688,
+            "x_max": 340.35198974609375,
+            "y_max": 216.8166961669922
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27099,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8037456274032593,
+          "bounding_box": {
+            "x_min": 301.7909851074219,
+            "y_min": 186.34213256835938,
+            "x_max": 340.29864501953125,
+            "y_max": 216.77125549316406
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27100,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8031837940216064,
+          "bounding_box": {
+            "x_min": 301.9368896484375,
+            "y_min": 186.02748107910156,
+            "x_max": 340.2141418457031,
+            "y_max": 216.7517852783203
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27101,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7859743237495422,
+          "bounding_box": {
+            "x_min": 301.9637451171875,
+            "y_min": 186.16648864746094,
+            "x_max": 340.1324768066406,
+            "y_max": 216.8494873046875
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27102,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8018440008163452,
+          "bounding_box": {
+            "x_min": 301.8656921386719,
+            "y_min": 186.2447509765625,
+            "x_max": 340.10400390625,
+            "y_max": 216.94253540039062
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27103,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8073199987411499,
+          "bounding_box": {
+            "x_min": 301.7994384765625,
+            "y_min": 186.7159423828125,
+            "x_max": 340.12017822265625,
+            "y_max": 216.86941528320312
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27104,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8202093839645386,
+          "bounding_box": {
+            "x_min": 301.8771667480469,
+            "y_min": 186.56944274902344,
+            "x_max": 340.3546447753906,
+            "y_max": 216.83062744140625
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27105,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8015113472938538,
+          "bounding_box": {
+            "x_min": 301.636962890625,
+            "y_min": 186.6770782470703,
+            "x_max": 340.31787109375,
+            "y_max": 216.85012817382812
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27106,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7811542749404907,
+          "bounding_box": {
+            "x_min": 301.6028137207031,
+            "y_min": 186.93258666992188,
+            "x_max": 340.101806640625,
+            "y_max": 216.71849060058594
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27107,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8078963160514832,
+          "bounding_box": {
+            "x_min": 301.8307189941406,
+            "y_min": 186.1166229248047,
+            "x_max": 340.2063903808594,
+            "y_max": 216.813720703125
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27108,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7972062826156616,
+          "bounding_box": {
+            "x_min": 301.9266052246094,
+            "y_min": 185.97848510742188,
+            "x_max": 340.1829528808594,
+            "y_max": 216.88360595703125
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27109,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.785830020904541,
+          "bounding_box": {
+            "x_min": 301.89178466796875,
+            "y_min": 186.09384155273438,
+            "x_max": 340.16265869140625,
+            "y_max": 216.9402618408203
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27110,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7960999608039856,
+          "bounding_box": {
+            "x_min": 301.737060546875,
+            "y_min": 186.05226135253906,
+            "x_max": 340.08465576171875,
+            "y_max": 216.92425537109375
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27111,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8159219026565552,
+          "bounding_box": {
+            "x_min": 301.79473876953125,
+            "y_min": 186.59169006347656,
+            "x_max": 340.25103759765625,
+            "y_max": 216.78167724609375
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27112,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8159484267234802,
+          "bounding_box": {
+            "x_min": 301.6761169433594,
+            "y_min": 186.66690063476562,
+            "x_max": 340.147705078125,
+            "y_max": 216.70350646972656
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27113,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7899963855743408,
+          "bounding_box": {
+            "x_min": 301.79522705078125,
+            "y_min": 186.7981719970703,
+            "x_max": 340.14447021484375,
+            "y_max": 216.7316436767578
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27114,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7882658243179321,
+          "bounding_box": {
+            "x_min": 301.7001037597656,
+            "y_min": 186.99281311035156,
+            "x_max": 340.19207763671875,
+            "y_max": 216.70040893554688
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27115,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8058835864067078,
+          "bounding_box": {
+            "x_min": 301.8208312988281,
+            "y_min": 186.35165405273438,
+            "x_max": 340.285400390625,
+            "y_max": 216.7764434814453
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27116,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7932104468345642,
+          "bounding_box": {
+            "x_min": 301.87890625,
+            "y_min": 186.3225555419922,
+            "x_max": 340.21728515625,
+            "y_max": 216.85128784179688
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27117,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7790616154670715,
+          "bounding_box": {
+            "x_min": 301.59820556640625,
+            "y_min": 186.4139862060547,
+            "x_max": 340.2414855957031,
+            "y_max": 216.95700073242188
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27118,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7990002036094666,
+          "bounding_box": {
+            "x_min": 301.5982360839844,
+            "y_min": 186.62142944335938,
+            "x_max": 340.2266540527344,
+            "y_max": 216.85008239746094
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27119,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8112677931785583,
+          "bounding_box": {
+            "x_min": 301.4935607910156,
+            "y_min": 187.09478759765625,
+            "x_max": 340.2226257324219,
+            "y_max": 216.84356689453125
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27120,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.801681399345398,
+          "bounding_box": {
+            "x_min": 301.6832580566406,
+            "y_min": 186.91896057128906,
+            "x_max": 340.1232604980469,
+            "y_max": 216.78140258789062
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27121,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8141075968742371,
+          "bounding_box": {
+            "x_min": 301.6192932128906,
+            "y_min": 186.7591094970703,
+            "x_max": 340.3354187011719,
+            "y_max": 216.98471069335938
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27122,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8095619678497314,
+          "bounding_box": {
+            "x_min": 301.78271484375,
+            "y_min": 187.12037658691406,
+            "x_max": 340.4108581542969,
+            "y_max": 217.4318389892578
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27123,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8193053007125854,
+          "bounding_box": {
+            "x_min": 301.56494140625,
+            "y_min": 186.61256408691406,
+            "x_max": 340.6660461425781,
+            "y_max": 217.6847686767578
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27124,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8094119429588318,
+          "bounding_box": {
+            "x_min": 301.3775329589844,
+            "y_min": 186.52162170410156,
+            "x_max": 340.56939697265625,
+            "y_max": 217.97610473632812
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27125,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8011984825134277,
+          "bounding_box": {
+            "x_min": 301.377685546875,
+            "y_min": 186.69309997558594,
+            "x_max": 340.5754699707031,
+            "y_max": 217.96893310546875
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27126,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7914493680000305,
+          "bounding_box": {
+            "x_min": 301.2999572753906,
+            "y_min": 186.6749267578125,
+            "x_max": 340.7149658203125,
+            "y_max": 217.92527770996094
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27127,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7843785881996155,
+          "bounding_box": {
+            "x_min": 301.5141296386719,
+            "y_min": 187.14608764648438,
+            "x_max": 340.6946716308594,
+            "y_max": 217.94772338867188
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27128,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7909112572669983,
+          "bounding_box": {
+            "x_min": 301.82757568359375,
+            "y_min": 186.7925262451172,
+            "x_max": 340.95904541015625,
+            "y_max": 217.86831665039062
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27129,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7848628759384155,
+          "bounding_box": {
+            "x_min": 301.7386169433594,
+            "y_min": 186.34042358398438,
+            "x_max": 341.05767822265625,
+            "y_max": 218.0713653564453
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27130,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7859421968460083,
+          "bounding_box": {
+            "x_min": 301.5169677734375,
+            "y_min": 186.95985412597656,
+            "x_max": 341.2522888183594,
+            "y_max": 218.3321533203125
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27131,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7652533054351807,
+          "bounding_box": {
+            "x_min": 301.1828308105469,
+            "y_min": 187.28880310058594,
+            "x_max": 341.4735412597656,
+            "y_max": 218.570556640625
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27132,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.760831356048584,
+          "bounding_box": {
+            "x_min": 301.319091796875,
+            "y_min": 187.7709197998047,
+            "x_max": 341.1756896972656,
+            "y_max": 218.5483856201172
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27133,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.788759708404541,
+          "bounding_box": {
+            "x_min": 301.11444091796875,
+            "y_min": 187.76705932617188,
+            "x_max": 341.28582763671875,
+            "y_max": 218.6170654296875
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27134,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.784636378288269,
+          "bounding_box": {
+            "x_min": 301.4505310058594,
+            "y_min": 186.4987335205078,
+            "x_max": 341.3348388671875,
+            "y_max": 218.92051696777344
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27135,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7823131680488586,
+          "bounding_box": {
+            "x_min": 301.5630187988281,
+            "y_min": 186.11013793945312,
+            "x_max": 341.4076232910156,
+            "y_max": 219.35943603515625
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27136,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.796909511089325,
+          "bounding_box": {
+            "x_min": 301.7013244628906,
+            "y_min": 185.88145446777344,
+            "x_max": 341.28436279296875,
+            "y_max": 219.6407470703125
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27137,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7897101640701294,
+          "bounding_box": {
+            "x_min": 301.4712219238281,
+            "y_min": 186.0325927734375,
+            "x_max": 341.7864074707031,
+            "y_max": 220.0812530517578
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27138,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7968618273735046,
+          "bounding_box": {
+            "x_min": 301.6278076171875,
+            "y_min": 186.85365295410156,
+            "x_max": 342.01251220703125,
+            "y_max": 220.264892578125
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27139,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.812548816204071,
+          "bounding_box": {
+            "x_min": 301.77947998046875,
+            "y_min": 187.13172912597656,
+            "x_max": 342.54962158203125,
+            "y_max": 220.38894653320312
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27140,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8274022936820984,
+          "bounding_box": {
+            "x_min": 301.7098693847656,
+            "y_min": 187.69166564941406,
+            "x_max": 342.86004638671875,
+            "y_max": 220.6875762939453
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27141,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8156700730323792,
+          "bounding_box": {
+            "x_min": 301.8172607421875,
+            "y_min": 187.97865295410156,
+            "x_max": 343.2315979003906,
+            "y_max": 220.79940795898438
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27142,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8239109516143799,
+          "bounding_box": {
+            "x_min": 301.7906799316406,
+            "y_min": 187.56005859375,
+            "x_max": 343.2470397949219,
+            "y_max": 221.02513122558594
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27143,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8136774897575378,
+          "bounding_box": {
+            "x_min": 301.5550231933594,
+            "y_min": 187.7871856689453,
+            "x_max": 343.38568115234375,
+            "y_max": 221.40699768066406
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27144,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.784625768661499,
+          "bounding_box": {
+            "x_min": 301.4112243652344,
+            "y_min": 186.65304565429688,
+            "x_max": 343.74041748046875,
+            "y_max": 221.67567443847656
+          },
+          "track_id": 1
+        }
+      ]
+    },
+    {
+      "frame_id": 27145,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7545783519744873,
+          "bounding_box": {
+            "x_min": 301.59130859375,
+            "y_min": 185.982666015625,
+            "x_max": 343.8230285644531,
+            "y_max": 221.93994140625
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.6321402192115784,
+          "bounding_box": {
+            "x_min": 566.9954833984375,
+            "y_min": 199.87718200683594,
+            "x_max": 626.20458984375,
+            "y_max": 239.29611206054688
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27146,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7750245332717896,
+          "bounding_box": {
+            "x_min": 301.20745849609375,
+            "y_min": 187.2140655517578,
+            "x_max": 343.709716796875,
+            "y_max": 222.2198944091797
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.5987095236778259,
+          "bounding_box": {
+            "x_min": 569.2869873046875,
+            "y_min": 199.5670928955078,
+            "x_max": 629.69140625,
+            "y_max": 239.37054443359375
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27147,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.7841591238975525,
+          "bounding_box": {
+            "x_min": 301.6683044433594,
+            "y_min": 187.10377502441406,
+            "x_max": 344.1427001953125,
+            "y_max": 222.5823211669922
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.6094964146614075,
+          "bounding_box": {
+            "x_min": 571.78076171875,
+            "y_min": 199.84255981445312,
+            "x_max": 633.5994262695312,
+            "y_max": 240.31614685058594
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27148,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8027404546737671,
+          "bounding_box": {
+            "x_min": 301.8206481933594,
+            "y_min": 187.7937469482422,
+            "x_max": 343.8507995605469,
+            "y_max": 222.6839599609375
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.45647671818733215,
+          "bounding_box": {
+            "x_min": 574.1746826171875,
+            "y_min": 199.41326904296875,
+            "x_max": 637.2196044921875,
+            "y_max": 240.7810516357422
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27149,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8319960236549377,
+          "bounding_box": {
+            "x_min": 301.71929931640625,
+            "y_min": 188.69691467285156,
+            "x_max": 344.1946105957031,
+            "y_max": 222.8050079345703
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.5571674704551697,
+          "bounding_box": {
+            "x_min": 576.53076171875,
+            "y_min": 198.8567657470703,
+            "x_max": 639.9780883789062,
+            "y_max": 241.5753173828125
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27150,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8226268887519836,
+          "bounding_box": {
+            "x_min": 301.93133544921875,
+            "y_min": 188.4114227294922,
+            "x_max": 344.7659912109375,
+            "y_max": 222.83358764648438
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.5820108652114868,
+          "bounding_box": {
+            "x_min": 578.7366943359375,
+            "y_min": 198.98843383789062,
+            "x_max": 640.0,
+            "y_max": 240.91094970703125
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27151,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8402425646781921,
+          "bounding_box": {
+            "x_min": 301.7447814941406,
+            "y_min": 188.427490234375,
+            "x_max": 344.84954833984375,
+            "y_max": 222.77468872070312
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.43279600143432617,
+          "bounding_box": {
+            "x_min": 578.9761962890625,
+            "y_min": 198.4850616455078,
+            "x_max": 640.0,
+            "y_max": 240.02845764160156
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27152,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8371512293815613,
+          "bounding_box": {
+            "x_min": 301.6360778808594,
+            "y_min": 188.3737335205078,
+            "x_max": 344.91973876953125,
+            "y_max": 223.04513549804688
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.42814189195632935,
+          "bounding_box": {
+            "x_min": 578.9991455078125,
+            "y_min": 198.71038818359375,
+            "x_max": 639.9088745117188,
+            "y_max": 239.9204559326172
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27153,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8197357058525085,
+          "bounding_box": {
+            "x_min": 301.6700744628906,
+            "y_min": 188.21142578125,
+            "x_max": 344.78546142578125,
+            "y_max": 223.16983032226562
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.29210165143013,
+          "bounding_box": {
+            "x_min": 579.16748046875,
+            "y_min": 198.81790161132812,
+            "x_max": 639.8536987304688,
+            "y_max": 240.40118408203125
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27154,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8310589790344238,
+          "bounding_box": {
+            "x_min": 301.7056884765625,
+            "y_min": 188.23361206054688,
+            "x_max": 344.92181396484375,
+            "y_max": 223.2913360595703
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.47030845284461975,
+          "bounding_box": {
+            "x_min": 579.130859375,
+            "y_min": 198.89305114746094,
+            "x_max": 639.78662109375,
+            "y_max": 240.04385375976562
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27155,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8503583073616028,
+          "bounding_box": {
+            "x_min": 301.5391540527344,
+            "y_min": 187.6593475341797,
+            "x_max": 345.01910400390625,
+            "y_max": 223.18321228027344
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.3931577205657959,
+          "bounding_box": {
+            "x_min": 579.0029296875,
+            "y_min": 199.1854705810547,
+            "x_max": 639.8514404296875,
+            "y_max": 241.05740356445312
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27156,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8386794924736023,
+          "bounding_box": {
+            "x_min": 301.51611328125,
+            "y_min": 188.21990966796875,
+            "x_max": 345.1470947265625,
+            "y_max": 223.01205444335938
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.5455985069274902,
+          "bounding_box": {
+            "x_min": 578.9517822265625,
+            "y_min": 198.8382568359375,
+            "x_max": 639.8255615234375,
+            "y_max": 241.2982177734375
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27157,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8524162769317627,
+          "bounding_box": {
+            "x_min": 301.55694580078125,
+            "y_min": 188.8933563232422,
+            "x_max": 344.9840087890625,
+            "y_max": 223.15838623046875
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.36197441816329956,
+          "bounding_box": {
+            "x_min": 579.1649780273438,
+            "y_min": 199.6042938232422,
+            "x_max": 639.7549438476562,
+            "y_max": 241.1783447265625
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27158,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8416886925697327,
+          "bounding_box": {
+            "x_min": 301.5557556152344,
+            "y_min": 188.04531860351562,
+            "x_max": 345.05828857421875,
+            "y_max": 223.24742126464844
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.2607159912586212,
+          "bounding_box": {
+            "x_min": 579.1110229492188,
+            "y_min": 199.7462921142578,
+            "x_max": 639.7783203125,
+            "y_max": 240.8853759765625
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27159,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8258633613586426,
+          "bounding_box": {
+            "x_min": 301.3830871582031,
+            "y_min": 188.63966369628906,
+            "x_max": 345.12786865234375,
+            "y_max": 223.3665008544922
+          },
+          "track_id": 1
+        },
+        {
+          "class_name": "car",
+          "confidence": 0.26572543382644653,
+          "bounding_box": {
+            "x_min": 579.1627197265625,
+            "y_min": 199.7289276123047,
+            "x_max": 639.7258911132812,
+            "y_max": 241.11727905273438
+          },
+          "track_id": 2
+        }
+      ]
+    },
+    {
+      "frame_id": 27160,
+      "detections": [
+        {
+          "class_name": "car",
+          "confidence": 0.8035141229629517,
+          "bounding_box": {
+            "x_min": 301.2688293457031,
+            "y_min": 188.8234100341797,
+            "x_max": 345.342041015625,
+            "y_max": 223.20037841796875
+          },
+          "track_id": 1
+        }
+      ]
+    }
+  ],
+  "resolved_end2end": true
+}

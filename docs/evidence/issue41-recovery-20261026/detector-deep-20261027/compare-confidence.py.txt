@@ -1,0 +1,52 @@
+"""Evaluation-only confidence census; labels never enter production control."""
+import hashlib
+import gzip
+import json
+from pathlib import Path
+import numpy as np
+root=Path(__file__).resolve().parents[4];out=Path(__file__).parent
+original=Path("/home/alan/26-S2-Assignment2-Group7/runs")
+samples=[];sources=[]
+model_hash="9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef"
+def add(source,episode,frame,d,label,within=False,admitted=False):
+    if d["class_name"]=="car":samples.append({"source":source,"episode":episode,"frame_id":frame,"confidence":float(d["confidence"]),"label":label,"whole_target_within_25m":within,"admitted":admitted})
+for path in sorted(original.rglob("sequences.json")):
+    d=json.loads(path.read_text());settings=d.get("settings",{})
+    if settings.get("model_sha256")!=model_hash:continue
+    sources.append({"path":str(path),"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"kind":"labelled_capture","timing_warning":"Old track-depth timing is withdrawn; this census uses classification scores only"})
+    for seq in d["sequences"]:
+        for row in seq["frames"]:
+            e=row.get("evaluation",{});box=e.get("target_box",{});within=0<box.get("axial_min_m",-1) and box.get("axial_max_m",1e9)<=25
+            for i in row.get("target_detection_indices",[]):add(str(path),seq["episode_id"],row["frame_id"],row["detections"][i],"genuine_target",within)
+path=original/"BL-D-06/operational-approach/same-frame-04/report.json"
+d=json.loads(path.read_text());assert model_hash in d["model_version"]
+sources.append({"path":str(path),"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"kind":"accepted_same_frame_operational"})
+for case in d["cases"]:
+    for row in case["rows"]:
+        e=row.get("evaluation",{});box=e.get("target_reference",{});within=0<box.get("axial_min_m",-1) and box.get("axial_max_m",1e9)<=25
+        for i in e.get("target_detection_indices",[]):add(str(path),case["episode_id"],row["frame_id"],row["detections"][i],"genuine_target",within,row.get("admitted",False))
+for name in ("recovery-stop-01","recovery-stop-02","recovery-timeout-01","recovery-missing-depth-01","recovery-invalid-depth-01"):
+    path=root/"runs/issue41"/name/"cycles.jsonl"
+    sources.append({"path":str(path),"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"kind":"sensor_and_posthoc_verified_recovery","labels":"Target ID1; trash-can ID2 in the two normal attempts only; other detections not labelled as false"})
+    for line in path.read_text().splitlines():
+        row=json.loads(line)
+        if row.get("event")!="evaluation_after_dispatch" or not row.get("perception_batch"):continue
+        batch=row["perception_batch"]
+        for detection in batch["detections"]:
+            if detection["track_id"]==1: add(str(path),batch["metadata"]["episode_id"],row["frame_id"],detection,"genuine_target",True,row["policy_observation_valid"])
+            elif name in ("recovery-stop-01","recovery-stop-02") and detection["track_id"]==2:add(str(path),batch["metadata"]["episode_id"],row["frame_id"],detection,"posthoc_trash_can")
+def stats(items):
+    values=np.array([s["confidence"] for s in items])
+    return {"count":len(values),"min":float(values.min()),"p05":float(np.quantile(values,.05)),"median":float(np.median(values)),"p95":float(np.quantile(values,.95)),"max":float(values.max())} if len(values) else {"count":0}
+positive=[s for s in samples if s["label"]=="genuine_target"];negative=[s for s in samples if s["label"]=="posthoc_trash_can"];maximum=max(s["confidence"] for s in negative)
+cohorts={"all_observed_genuine_targets":positive,"whole_target_within_25m":[s for s in positive if s["whole_target_within_25m"]],"admitted_target_observations":[s for s in positive if s["admitted"]],"accepted_bl_d_admitted_targets":[s for s in positive if s["admitted"] and s["source"].endswith("same-frame-04/report.json")],"posthoc_false_positives":negative}
+summary={name:{**stats(values),"genuine_detections_lost_if_confidence_above_false_max":sum(s["confidence"]<=maximum for s in values) if name!="posthoc_false_positives" else None} for name,values in cohorts.items()}
+result={"model_sha256":model_hash,"source_files":sources,"summary":summary,"threshold_to_remove_all_observed_false_positives_must_exceed":maximum,
+        "production_confidence_unchanged":.25,"decision":"REJECT_GLOBAL_THRESHOLD_CALIBRATION" if any(s["confidence"]<=maximum for s in cohorts["admitted_target_observations"]) else "SAMPLE_SEPARATION_NOT_SUFFICIENT_FOR_FORMAL_CALIBRATION",
+        "limitations":["Scores are conditional on admitted 0.25 detection cutoff; missing targets have no invented zero confidence","Adjacent frames are correlated; same map/Tesla and one identified trash-can asset are not independent general calibration data","Unlabelled non-target detections and survey objects are not assumed negatives","Historical withdrawn timing is not reinstated","Combined admitted_target_observations includes accepted BL-D admitted packets plus recovery policy-valid observations, including HOLD; strict BL-D subset is separate"],"samples":samples}
+payload=gzip.compress(json.dumps(samples,sort_keys=True,separators=(",",":")).encode(),mtime=0)
+(out/"confidence-samples.json.gz").write_bytes(payload)
+result.pop("samples")
+result["samples_archive"]={"path":"confidence-samples.json.gz","sha256":hashlib.sha256(payload).hexdigest(),"count":len(samples)}
+(out/"confidence-census.json").write_text(json.dumps(result,indent=2)+"\n")
+print(json.dumps({k:v for k,v in result.items() if k in ("summary","decision","threshold_to_remove_all_observed_false_positives_must_exceed")},indent=2))

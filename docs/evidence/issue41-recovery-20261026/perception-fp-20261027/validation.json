@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-27",
+  "status": "CHECKS_PASS",
+  "acceptance": "BLOCKED_NO_VALIDATED_PERCEPTION_CORRECTION",
+  "commands": [
+    {
+      "name": "focused",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_issue41_false_positive_evidence.py",
+        "tests/unit/test_issue41_approach_qualification.py",
+        "tests/unit/test_issue41_recovery.py",
+        "tests/unit/test_first_stop_runner.py",
+        "tests/unit/test_rgbd_control_loop.py",
+        "tests/unit/test_issue41_contracts.py",
+        "tests/unit/test_g1_admission.py"
+      ],
+      "returncode": 0,
+      "wall_s": 3.855997216999981,
+      "log_sha256": "b59da776f2c185c70ae40acedf31b173b353f300bf494d86be8db16d0d227b7c"
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "wall_s": 33.29949302299997,
+      "log_sha256": "0fb7edb0132de16bea7dcc3e7a19ed03c3cfd38d4bcc2156f29fb9786a86a705"
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "returncode": 0,
+      "wall_s": 0.027706159999979718,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "name": "boundary",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "scripts/check_simulator_boundary.py",
+        "--smoke"
+      ],
+      "returncode": 0,
+      "wall_s": 5.172148599000025,
+      "log_sha256": "6edc5837e982fe8d1d596ffc7012e096b1948167c4484f5e5d3b8548cd781b50"
+    },
+    {
+      "name": "sphinx",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/sphinx-build",
+        "-W",
+        "docs",
+        "docs/_build/html"
+      ],
+      "returncode": 0,
+      "wall_s": 2.1449816059999876,
+      "log_sha256": "ca685b459aba6531649655c53cf55b8c5a879a7c13b4dd1a1dd32d8d999f026e"
+    },
+    {
+      "name": "admission",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "scripts/check_g1_admission.py"
+      ],
+      "returncode": 0,
+      "wall_s": 0.27923421100001633,
+      "log_sha256": "5c8bdf1a3efdd8471a63d4edebf618f059aa7e579cad39e4fa5f5f8744bef1a0"
+    },
+    {
+      "name": "negative-probes",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "docs/evidence/issue41-recovery-20261026/verify-proposal.py.txt"
+      ],
+      "returncode": 0,
+      "wall_s": 0.6097753519999287,
+      "log_sha256": "c350690e9a23e618c4a40363a68df00545dd1c445523101a65ed671efef25d6b"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "wall_s": 0.013965593999955672,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cached-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 0,
+      "wall_s": 0.005285992000040096,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sphinx-final",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/sphinx-build",
+        "-W",
+        "docs",
+        "docs/_build/html"
+      ],
+      "returncode": 0,
+      "wall_s": 1.4311526660000027,
+      "log_sha256": "e4199c7e2db23f671db92e20029700904158d130341fa9856be1459f386f246e"
+    }
+  ],
+  "raw_log_storage": "/home/alan/issue41-live/runs/issue41/perception-fp-20261027-validation",
+  "archive": "validation-logs.zip",
+  "archive_sha256": "601c075de5382d6a3e17b1f371a8619052a0c0ae18b3e734518981d1d67c1236",
+  "raw_logs_edited": false
+}

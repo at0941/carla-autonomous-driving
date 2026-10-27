@@ -199,3 +199,33 @@ Archive SHA256: `5e0829681322da41aeeba562736d49ae695f860f70287e0b39730e21f541fd4
 [raw-validation-logs-manifest.json](raw-validation-logs-manifest.json) records the
 archive size/hash and each member's uncompressed size/SHA256. This packaging
 change does not change any recorded validation or acceptance result.
+
+
+## 27 October sensor-only correction investigation
+
+[False-positive investigation](perception-fp-20261027/README.md) reproduces the
+learned detector error directly and records rejected correction candidates.
+No safe production correction was validated; normal #41 acceptance remains
+BLOCKED. Existing source/configuration binding and moving-fault evidence are
+unchanged.
+
+```{toctree}
+:hidden:
+
+perception-fp-20261027/README
+```
+
+
+## Deep detector/model follow-up
+
+[Deep detector review](detector-deep-20261027/README.md) records raw class logits,
+actual NMS/head behavior, image-scale/border probes, the broader retained
+confidence census and a focused model/data follow-up scope. No tested option
+removes the error while preserving required genuine-car evidence. Production
+source, model, confidence and admission are unchanged; #41 remains BLOCKED.
+
+```{toctree}
+:hidden:
+
+detector-deep-20261027/README
+```

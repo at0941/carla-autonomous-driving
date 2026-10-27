@@ -1,0 +1,16 @@
+{
+  "runner_scope_sha256": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+  "source_count": 125,
+  "model_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "config_semantic_sha256": "b95113964dda9ac54cdea2cf861ea596be23776c9f16d7a0e0f6fc27bda12a12",
+  "config_file_sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+  "admission_file_sha256": "5469ad776e58c9f34446951682ed99252e6a80d1840241aaf020b6b36a167166",
+  "frozen_values": {
+    "cruise_speed_mps": 4.0,
+    "deceleration_mps2": 1.497566177392398,
+    "response_budget_s": 0.9500000052154064,
+    "stop_margin_m": 6.0
+  },
+  "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
+  "runtime_changed": false
+}

@@ -1,0 +1,120 @@
+{
+  "model_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "source_files": [
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-C-05-refresh/20261021-wait-aware-02/sequences.json",
+      "sha256": "7d5d17d6274a31a52b221fa5fe205bb8940bd12b1ec61d035be66190ede98e68",
+      "kind": "labelled_capture",
+      "timing_warning": "Old track-depth timing is withdrawn; this census uses classification scores only"
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/track-depth-capture/sequences.json",
+      "sha256": "a405500d461efbe6024432253ce4afb3e4acd965514d605c833c3546ea57e0b1",
+      "kind": "labelled_capture",
+      "timing_warning": "Old track-depth timing is withdrawn; this census uses classification scores only"
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/track-depth-capture-v2/sequences.json",
+      "sha256": "08252a7e0090b2335f69ab38b7fd31cd46e1b5fedb74720b7430925cffbd7a81",
+      "kind": "labelled_capture",
+      "timing_warning": "Old track-depth timing is withdrawn; this census uses classification scores only"
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/report.json",
+      "sha256": "f90e94b2a8a112d8bdbb70bb7c2941c9e8d14bb298845270e354ff37aea6b79b",
+      "kind": "accepted_same_frame_operational"
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-01/cycles.jsonl",
+      "sha256": "15d3bbc23a35a867de80760e3edd8a23ec7679ae89254535881b54869e475714",
+      "kind": "sensor_and_posthoc_verified_recovery",
+      "labels": "Target ID1; trash-can ID2 in the two normal attempts only; other detections not labelled as false"
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/cycles.jsonl",
+      "sha256": "77f4839fdb7d1a943eb72c0bd02654b6518fd062ee3874316a4fb7c332bbbc99",
+      "kind": "sensor_and_posthoc_verified_recovery",
+      "labels": "Target ID1; trash-can ID2 in the two normal attempts only; other detections not labelled as false"
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-timeout-01/cycles.jsonl",
+      "sha256": "ad609a6798576f3c1f118271e4d1dd422dd6391fc27e99cbe2d29c763e2e8727",
+      "kind": "sensor_and_posthoc_verified_recovery",
+      "labels": "Target ID1; trash-can ID2 in the two normal attempts only; other detections not labelled as false"
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-missing-depth-01/cycles.jsonl",
+      "sha256": "2df555b0a94f534481db94bcc5979f5d7521a4809245383cd92a3343b648ad08",
+      "kind": "sensor_and_posthoc_verified_recovery",
+      "labels": "Target ID1; trash-can ID2 in the two normal attempts only; other detections not labelled as false"
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-invalid-depth-01/cycles.jsonl",
+      "sha256": "b5fa92befda4284fc02ca5f28af088ec25c3ce6bf3a05eba110eff3da4c4063a",
+      "kind": "sensor_and_posthoc_verified_recovery",
+      "labels": "Target ID1; trash-can ID2 in the two normal attempts only; other detections not labelled as false"
+    }
+  ],
+  "summary": {
+    "all_observed_genuine_targets": {
+      "count": 3009,
+      "min": 0.2501821517944336,
+      "p05": 0.3539807915687561,
+      "median": 0.6762460470199585,
+      "p95": 0.7899839639663696,
+      "max": 0.8732086420059204,
+      "genuine_detections_lost_if_confidence_above_false_max": 861
+    },
+    "whole_target_within_25m": {
+      "count": 2055,
+      "min": 0.30675211548805237,
+      "p05": 0.5639492392539978,
+      "median": 0.7295593023300171,
+      "p95": 0.8116690933704376,
+      "max": 0.8732086420059204,
+      "genuine_detections_lost_if_confidence_above_false_max": 117
+    },
+    "admitted_target_observations": {
+      "count": 1046,
+      "min": 0.30675211548805237,
+      "p05": 0.5478841364383698,
+      "median": 0.7555272281169891,
+      "p95": 0.7839571982622147,
+      "max": 0.8146505355834961,
+      "genuine_detections_lost_if_confidence_above_false_max": 72
+    },
+    "accepted_bl_d_admitted_targets": {
+      "count": 260,
+      "min": 0.30675211548805237,
+      "p05": 0.44818082004785537,
+      "median": 0.6150064468383789,
+      "p95": 0.7919102907180786,
+      "max": 0.8146505355834961,
+      "genuine_detections_lost_if_confidence_above_false_max": 72
+    },
+    "posthoc_false_positives": {
+      "count": 40,
+      "min": 0.2562248408794403,
+      "p05": 0.26772228330373765,
+      "median": 0.40677809715270996,
+      "p95": 0.5681736677885055,
+      "max": 0.5716564059257507,
+      "genuine_detections_lost_if_confidence_above_false_max": null
+    }
+  },
+  "threshold_to_remove_all_observed_false_positives_must_exceed": 0.5716564059257507,
+  "production_confidence_unchanged": 0.25,
+  "decision": "REJECT_GLOBAL_THRESHOLD_CALIBRATION",
+  "limitations": [
+    "Scores are conditional on admitted 0.25 detection cutoff; missing targets have no invented zero confidence",
+    "Adjacent frames are correlated; same map/Tesla and one identified trash-can asset are not independent general calibration data",
+    "Unlabelled non-target detections and survey objects are not assumed negatives",
+    "Historical withdrawn timing is not reinstated",
+    "Combined admitted_target_observations includes accepted BL-D admitted packets plus recovery policy-valid observations, including HOLD; strict BL-D subset is separate"
+  ],
+  "samples_archive": {
+    "path": "confidence-samples.json.gz",
+    "sha256": "e8db3ae90406a2731619e7b6e5e67528543c468e8b7ff940086cda21dbb4b26c",
+    "count": 3049
+  }
+}

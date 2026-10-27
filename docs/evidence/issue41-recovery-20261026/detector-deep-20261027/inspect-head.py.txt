@@ -1,0 +1,67 @@
+"""Offline installed-model internals; no production logic or control outputs."""
+import hashlib
+import json
+from pathlib import Path
+import numpy as np
+import torch
+from ultralytics.utils import ops, nms
+from perception.object_detection import ObjectDetector
+from perception.types import PerceptionConfig
+
+root=Path(__file__).resolve().parents[4];out=Path(__file__).parent
+run=root/"runs/issue41/recovery-stop-02"
+records=[json.loads(l) for l in (run/"cycles.jsonl").read_text().splitlines()]
+byframe={r["frame_id"]:r for r in records if r.get("event")=="evaluation_after_dispatch"}
+backend=ObjectDetector(PerceptionConfig(model_name=str(root/"yolo26n.pt"),allowed_classes=None))
+backend.detect(np.load(run/"frames/27144-rgb.npy"))  # complete internal warmup before attaching hook
+head=backend.model.predictor.model.model.model[-1]
+state={}; results=[]
+def iou(a,b):
+    inter=np.maximum(0,np.minimum(a[:,2:],b[2:])-np.maximum(a[:,:2],b[:2])).prod(axis=1)
+    area=np.maximum(0,a[:,2:]-a[:,:2]).prod(axis=1)
+    other=np.maximum(0,b[2:]-b[:2]).prod()
+    return inter/np.maximum(area+other-inter,1e-9)
+def hook(module,inputs,output):
+    predicted,raw=output
+    raw=raw["one2one" if module.end2end else "one2many"] if "one2one" in raw else raw
+    decoded=module._inference(raw).detach() if module.end2end else predicted.detach()
+    shape=tuple(int(s*float(module.stride[0])) for s in raw["feats"][0].shape[-2:])
+    boxes=decoded[0,:4].T
+    if not module.end2end:
+        boxes=ops.xywh2xyxy(boxes)
+    pred=nms.non_max_suppression(predicted.detach().clone(),conf_thres=.25,iou_thres=backend.model.predictor.args.iou,classes=None,end2end=module.end2end)[0]
+    mapped=ops.scale_boxes(shape,pred[:,:4].clone(),state["rgb_shape"]).cpu().numpy()
+    source_boxes=boxes.cpu().numpy();scores=decoded[0,4:].T.cpu().numpy()
+    logits=raw["scores"][0].T.detach().cpu().numpy()
+    row={"frame_id":state["frame_id"],"input_hw":shape,"head_type":type(module).__name__,
+         "end2end":bool(module.end2end),"query_count":len(source_boxes),"classes":int(module.nc),
+         "nms_option":backend.model.predictor.args.nms,"nms_iou":backend.model.predictor.args.iou,
+         "agnostic_nms":backend.model.predictor.args.agnostic_nms,"reg_max":int(module.reg_max),"regions":[]}
+    eligible=(pred[:,5].cpu().numpy()==2)&(pred[:,4].cpu().numpy()>=.25)
+    indices=np.flatnonzero(eligible)
+    for label,reference in state["regions"]:
+        if not len(indices):continue
+        overlaps=iou(mapped[indices],np.array(reference))
+        selected=int(indices[int(np.argmax(overlaps))])
+        if overlaps.max()==0:continue
+        p=pred[selected].cpu().numpy();class_id=int(p[5]);cost=np.abs(source_boxes-p[:4]).sum(axis=1)+np.abs(scores[:,class_id]-p[4])
+        query=int(np.argmin(cost));rank=np.argsort(scores[query])[::-1][:8]
+        row["regions"].append({"evaluation_region":label,"box_original_xyxy":mapped[selected].tolist(),
+             "reference_iou":float(overlaps.max()),"class_id":class_id,"confidence":float(p[4]),"query_index":query,
+             "query_match_cost":float(cost[query]),"top_classes":[{"class":backend.model.names[int(c)],"class_id":int(c),
+             "sigmoid_score":float(scores[query,c]),"raw_logit":float(logits[query,c])} for c in rank],
+             "top1_minus_top2":float(scores[query,rank[0]]-scores[query,rank[1]])})
+    results.append(row)
+handle=head.register_forward_hook(hook)
+try:
+    for frame in [27144,27146,27147,27150,27156]:
+        rgb=np.load(run/f"frames/{frame}-rgb.npy")
+        regions=[]
+        for d in byframe[frame]["perception_batch"]["detections"]:
+            b=d["box"];regions.append(("recorded_track_"+str(d["track_id"]),[b[k] for k in ["x_min","y_min","x_max","y_max"]]))
+        state.update(frame_id=frame,rgb_shape=rgb.shape[:2],regions=regions)
+        backend.detect(rgb)
+finally:handle.remove();backend.close()
+(out/"head-analysis.json").write_text(json.dumps({"method":"Exact installed head forward hook; original RGB; no source/config mutation", "score_semantics":"Independent sigmoid class scores, not normalized/calibrated class posterior", "frames":results},indent=2)+"\n")
+for row in results:
+    if row["frame_id"]==27146:print(json.dumps(row,indent=2))

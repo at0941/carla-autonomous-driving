@@ -1,0 +1,45 @@
+"""Fixed diagnostic scale/border probes; no production parameter selection."""
+import json
+from pathlib import Path
+from dataclasses import asdict
+import numpy as np
+from perception.object_detection import ObjectDetector
+from perception.types import PerceptionConfig
+root=Path(__file__).resolve().parents[4];out=Path(__file__).parent;run=root/"runs/issue41/recovery-stop-02"
+rows=[json.loads(l) for l in (run/"cycles.jsonl").read_text().splitlines()];items=[]
+for row in rows:
+    if row.get("event")=="evaluation_after_dispatch" and 27140<=row["frame_id"]<=27156:
+        items.append({"kind":"recovery_false_region","path":str(run/f"frames/{row['frame_id']}-rgb.npy"),"frame_id":row["frame_id"],"reference":[569,199,630,241]})
+accepted=Path("/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04")
+d=json.loads((accepted/"report.json").read_text())
+for case in d["cases"]:
+    labelled=[r for r in case["rows"] if r.get("admitted") and r.get("evaluation",{}).get("target_detection_indices")]
+    ranked=sorted(labelled,key=lambda r:min(r["detections"][i]["confidence"] for i in r["evaluation"]["target_detection_indices"]))
+    chosen={r["frame_id"]:r for r in [labelled[0],ranked[0],ranked[-1]]}
+    for row in chosen.values():items.append({"kind":"accepted_genuine_target","path":str(accepted/row["rgb_npy"]),"frame_id":row["frame_id"],"scenario":case["scenario"],"reference":row["evaluation"]["target_reference"]["xyxy"]})
+def overlap(a,b):
+    inter=max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))
+    return inter/max((a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-inter,1e-9)
+results=[]
+for size,border in [(512,0),(640,0),(768,0),(640,4),(640,8)]:
+    backend=ObjectDetector(PerceptionConfig(model_name=str(root/"yolo26n.pt"),image_size=size))
+    try:
+        for item in items:
+            image=np.load(item["path"])
+            if border:image=image[border:-border,border:-border].copy()
+            predictions=backend.detect(image);mapped=[]
+            for pred in predictions:
+                if pred.class_name!="car":continue
+                b=pred.bounding_box;box=[b.x_min+border,b.y_min+border,b.x_max+border,b.y_max+border]
+                mapped.append({"box":box,"confidence":pred.confidence,"reference_iou":overlap(box,item["reference"])})
+            mapped.sort(key=lambda x:x["reference_iou"],reverse=True)
+            results.append({**item,"image_size":size,"border_crop_px":border,"best_overlapping_car":mapped[0] if mapped and mapped[0]["reference_iou"]>0 else None})
+    finally:backend.close()
+summary=[]
+for size,border in [(512,0),(640,0),(768,0),(640,4),(640,8)]:
+    subset=[r for r in results if r["image_size"]==size and r["border_crop_px"]==border]
+    false=[r for r in subset if r["kind"]=="recovery_false_region" and r["best_overlapping_car"] and r["best_overlapping_car"]["reference_iou"]>.5]
+    positives=[r for r in subset if r["kind"]=="accepted_genuine_target"]
+    summary.append({"image_size":size,"border_crop_px":border,"false_region_car_outputs":len(false),"false_region_max_confidence":max((r["best_overlapping_car"]["confidence"] for r in false),default=None),"accepted_positive_inputs":len(positives),"positive_car_matches_at_iou_0_5":sum(r["best_overlapping_car"] is not None and r["best_overlapping_car"]["reference_iou"]>.5 for r in positives)})
+(out/"scale-probe.json").write_text(json.dumps({"diagnostic_grid_only":True,"production_settings_unchanged":True,"matching_iou_0_5":"Evaluation association, not a production filter","summary":summary,"rows":results},indent=2)+"\n")
+print(json.dumps(summary,indent=2))
