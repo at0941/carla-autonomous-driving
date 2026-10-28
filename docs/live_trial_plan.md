@@ -7,6 +7,21 @@ Nothing here changes a frozen threshold; every result goes to
 `runs/<set>/<id>` and is attached to the issue as evidence (copy curated files
 into `docs/evidence/` in the PR that closes the issue).
 
+## Evidence continuity and resume qualification
+
+The scenario evaluator requires consecutive HOLD timestamps to increase by no
+more than 0.15 s. This is a recording-evidence bound for the 20 Hz baseline (and
+10 Hz retained fixtures), not a change to frozen behaviour thresholds. Invalid,
+repeated, reversed or more widely separated timestamps break the HOLD interval;
+two distant endpoints cannot establish 60 seconds of continuous HOLD. Every
+stopped HOLD sample must carry a finite evaluation-truth `bumper_gap_m`.
+
+Resume timing requires a spawned/confirmed obstacle and a stopped `phase=hold`
+sample immediately before removal, within the same 0.15 s recording bound.
+Startup stops and older fault/obstacle stops do not establish a resume. Preserve
+all samples and events; missing evidence must never be replaced with interpolated
+measurements or default gaps.
+
 ## 0. Session setup (once per CARLA session)
 
 ```powershell

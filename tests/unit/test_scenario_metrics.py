@@ -210,3 +210,46 @@ def test_script_recomputes_from_persisted_folders(tmp_path, capsys):
     with pytest.raises(SystemExit):
         evaluate_main(["S3", *folders, "--matched-s0", str(s0), "--output", str(output)])
     capsys.readouterr()
+
+
+@pytest.mark.parametrize("missing", [None, float("nan"), ""])
+def test_partial_stopped_gap_evidence_cannot_pass(missing):
+    samples, _ = hold_run(61.0)
+    samples[-2]["bumper_gap_m"] = missing
+    result = evaluate_scenario_run("S4", samples, streams(), completed=False)
+    for name in ("stop_margin_min_m", "stop_margin_max_m"):
+        assert result["metrics"][name]["status"] == "INSUFFICIENT_EVIDENCE"
+    assert result["status"] != "PASS"
+
+
+def test_sparse_hold_endpoints_do_not_prove_continuous_hold():
+    samples, _ = hold_run(61.0)
+    sparse = samples[:31] + samples[-1:]
+    result = evaluate_scenario_run("S4", sparse, streams(), completed=False)
+    assert result["metrics"]["hold_duration_s"]["value"] == 0
+    assert result["metrics"]["hold_duration_s"]["status"] != "PASS"
+
+
+@pytest.mark.parametrize("earlier_phase", ["cruise", "hold", "fault"])
+def test_startup_or_earlier_stop_does_not_establish_resume(earlier_phase):
+    samples = s0_samples()
+    samples[0].update(speed_mps=0, phase=earlier_phase)
+    events = streams() + [
+        {"kind": "obstacle_spawned", "simulation_time_s": 0.5},
+        {"kind": "obstacle_removed", "simulation_time_s": 2.0},
+    ]
+    result = evaluate_scenario_run("S5", samples, events, completed=True)
+    assert result["metrics"]["resume_delay_median_s"]["value"] is None
+    assert result["metrics"]["resume_delay_median_s"]["status"] == "INSUFFICIENT_EVIDENCE"
+
+
+def test_old_hold_separated_from_removal_by_recording_gap_is_not_resume():
+    samples, _ = hold_run(5.0)
+    removed = samples[-1]["simulation_time_s"] + 10
+    events = streams() + [
+        {"kind": "obstacle_spawned", "simulation_time_s": 0},
+        {"kind": "obstacle_removed", "simulation_time_s": removed},
+    ]
+    samples.append(cruise_sample(200))
+    result = evaluate_scenario_run("S5", samples, events, completed=True)
+    assert result["metrics"]["resume_delay_median_s"]["value"] is None

@@ -147,6 +147,9 @@ def stable_cruise_mean_speed(samples):
     return (statistics.mean(speeds), len(speeds)) if speeds else (None, 0)
 
 
+MAX_RECORDING_GAP_S = 0.15
+
+
 def _hold_windows(samples):
     """Continuous ``phase == hold`` intervals as (start_s, end_s, [samples])."""
     windows = []
@@ -154,7 +157,13 @@ def _hold_windows(samples):
     for sample in samples:
         timestamp = sample.get("simulation_time_s")
         if not _finite(timestamp, minimum=0):
+            if current is not None:
+                windows.append(tuple(current))
+                current = None
             continue
+        if current is not None and not 0 < timestamp - current[1] <= MAX_RECORDING_GAP_S:
+            windows.append(tuple(current))
+            current = None
         if sample.get("phase") == "hold":
             if current is None:
                 current = [timestamp, timestamp, []]
@@ -187,8 +196,8 @@ def _hold_metrics(samples, limits):
         gap = sample.get("bumper_gap_m")
         if _finite(gap):
             gaps.append(gap)
-    if stopped and not gaps:
-        gap_issues.append("Stopped hold samples carry no evaluation-truth bumper_gap_m")
+    if len(gaps) != len(stopped):
+        gap_issues.append("A stopped hold sample has no valid evaluation-truth bumper_gap_m")
     return {
         "hold_duration_s": _judge("hold_duration_s", longest, limits, len(hold_samples), issues),
         "hold_max_speed_mps": _judge(
@@ -216,16 +225,25 @@ def _resume_delay(samples, events, limits):
     issues = [] if removals else ["No obstacle_removed event was recorded"]
     delays = []
     for removed in removals:
-        # A resume needs a stop first: a car that cruised through the removal has no delay.
-        stopped = any(
-            _finite(s.get("simulation_time_s"), minimum=0)
-            and s["simulation_time_s"] <= removed
-            and _finite(s.get("speed_mps"), minimum=0)
-            and s["speed_mps"] <= 0.1
-            for s in samples
+        # Only an obstacle HOLD immediately preceding removal establishes a resume.
+        before = [s for s in samples if _finite(s.get("simulation_time_s"), minimum=0)
+                  and s["simulation_time_s"] < removed]
+        latest = max(before, key=lambda s: s["simulation_time_s"], default=None)
+        obstacle_seen = any(
+            e.get("kind") in {"obstacle_spawned", "obstacle_confirmed"}
+            and _finite(e.get("simulation_time_s"), minimum=0)
+            and latest is not None
+            and e["simulation_time_s"] <= latest["simulation_time_s"]
+            for e in events
+        )
+        stopped = (
+            latest is not None and obstacle_seen and latest.get("phase") == "hold"
+            and removed - latest["simulation_time_s"] <= MAX_RECORDING_GAP_S
+            and _finite(latest.get("speed_mps"), minimum=0)
+            and latest["speed_mps"] <= 0.1
         )
         if not stopped:
-            issues.append(f"No stopped sample before removal at {removed:g} s")
+            issues.append(f"No immediately preceding obstacle HOLD before removal at {removed:g} s")
             continue
         moving = [
             s["simulation_time_s"]
