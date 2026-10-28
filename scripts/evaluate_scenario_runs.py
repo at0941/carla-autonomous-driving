@@ -60,7 +60,10 @@ def main(argv=None):
                         help="Frozen mission; supplies deceleration/stop margin for the S5 envelope")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
-    matched_samples = load_run(args.matched_s0)[0] if args.matched_s0 else None
+    if len({folder.resolve() for folder in args.runs}) != len(args.runs):
+        parser.error("Each trial must use a distinct retained run folder")
+    matched_run = load_run(args.matched_s0) if args.matched_s0 else None
+    matched_samples = matched_run[0] if matched_run else None
     deceleration = stop_margin = None
     if args.mission.is_file():
         freeze = json.loads(args.mission.read_text(encoding="utf-8")).get("baseline_threshold_freeze", {})
@@ -77,18 +80,33 @@ def main(argv=None):
                 ("cleanup_errors" in manifest, "manifest.json lacks 'cleanup_errors'"),
             ) if not present
         ]
+        if type(previous.get("completed")) is not bool:
+            missing.append("completed must be an explicit boolean")
+        if (not isinstance(manifest.get("cleanup_errors"), list)
+                or any(not isinstance(error,str) for error in manifest.get("cleanup_errors", []))):
+            missing.append("cleanup_errors must be an explicit list of errors")
+        if type(manifest.get("route_install_count")) is not int:
+            missing.append("route_install_count must be explicitly recorded")
+        if "failure_reason" not in manifest:
+            missing.append("failure_reason must be explicitly recorded")
+        for key in ("route_sha256", "config_sha256"):
+            value = manifest.get(key)
+            if not isinstance(value,str) or len(value)!=64 or any(c not in "0123456789abcdef" for c in value):
+                missing.append(f"{key} must be an explicit SHA-256 identity")
+            if matched_run and value != matched_run[2].get(key):
+                missing.append(f"Matched S0 {key} differs")
         if missing:
             parser.error(f"{folder}: " + "; ".join(missing))
         summary = evaluate_scenario_run(
             args.scenario,
             samples,
             events,
-            completed=bool(previous["completed"]),
+            completed=previous["completed"],
             matched_s0_samples=matched_samples,
             deceleration_mps2=deceleration,
             stop_margin_m=stop_margin,
             failure_reason=manifest.get("failure_reason"),
-            route_install_count=manifest.get("route_install_count", 1),
+            route_install_count=manifest["route_install_count"],
             cleanup_ok=not manifest["cleanup_errors"],
         )
         summary.update(

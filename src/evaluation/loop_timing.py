@@ -240,7 +240,9 @@ def profile_rows(rows, *, label="run", budget_ms=DEFAULT_BUDGET_MS, min_samples=
         raise ValueError("budget_ms must be positive")
     if type(min_samples) is not int or min_samples < 1:
         raise ValueError("min_samples must be a positive integer")
-    rows = [row for row in rows if isinstance(row, dict)]
+    rows = list(rows)
+    if any(not isinstance(row, dict) for row in rows):
+        raise ValueError("Every timing sample must be an explicit row dictionary")
     end_key = end_scale = definition = None
     for key, scale, text in END_TO_END_KEYS:
         if any(_finite(row.get(key), minimum=0) for row in rows):
@@ -257,6 +259,8 @@ def profile_rows(rows, *, label="run", budget_ms=DEFAULT_BUDGET_MS, min_samples=
         issues.append("No end-to-end latency samples were recorded")
     elif len(end_values) < min_samples:
         issues.append(f"Only {len(end_values)} end-to-end samples; {min_samples} required")
+    if len(end_values) != len(rows):
+        issues.append(f"Missing/invalid {end_key or 'end-to-end latency'} in {len(rows)-len(end_values)} recorded rows")
     if end_values and end_key != END_TO_END_KEYS[0][0]:
         # Only the capture-to-apply definition reaches the actuator; a decision-time
         # latency ends before the command is applied and cannot admit against the

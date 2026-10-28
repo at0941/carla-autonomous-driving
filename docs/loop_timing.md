@@ -71,3 +71,8 @@ bars). The exit code is 0 only when the final configuration passes.
   therefore varies server rendering (`-RenderOffScreen` versus windowed) and the
   RGB pipeline (`--navigation-only` versus RGB-enabled); a HUD rendering cost in
   the loop must be logged as `hud_s` once the E3 HUD consumer exists.
+
+Timing admission requires a valid capture-to-apply value in every retained row.
+Missing/invalid/negative latency rows cannot be discarded to obtain a passing
+percentile. Malformed sample objects are rejected. Measured over-budget rows
+remain FAIL; incomplete data cannot become PASS even when 20 good rows remain.

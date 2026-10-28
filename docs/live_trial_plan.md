@@ -316,3 +316,10 @@ current — `tests/unit/test_cadence.py`). LiDAR is not implemented; its row sta
 
 evidence/phase-j-101/README
 ```
+
+## Retained-record schema checks
+
+Scenario evaluation rejects string completion flags, null cleanup status,
+missing route-install counts or configuration/route identities, duplicate run
+folders and mismatched S0 comparison settings. Missing provenance is not clean
+completion. Timing evaluation requires latency data in every recorded row.

@@ -29,3 +29,28 @@ FAILED tests/unit/test_operational_freshness.py::test_frozen_baseline_entry_poin
 6 failed, 949 passed, 1 deselected, 3 subtests passed in 18.20s
 
 ```
+
+## Continuation: applied source rebind and evidence hardening
+
+Canonical PR100/108/107 main merged normally. Existing modified conversion, lane,
+segmentation and package modules are executable-AST-identical to canonical main;
+only docstrings/formatting changed. Five observer/evaluator modules are additional
+optional functionality. Complete production diff reviewed under explicit owner
+delegation; loader-only source binding updated without changing frozen values,
+mission identity, model/sensor settings or historical #41 runner binding.
+
+In addition to the three prior review fixes, incomplete latency rows now block
+timing admission; malformed/string completion, null cleanup, missing identities/
+route-install count, duplicate trial folders and mismatched S0 config are refused.
+The S5 envelope no longer uses arbitrarily distant speed samples. All frozen
+thresholds and retained-failure semantics remain unchanged.
+
+**41 focused tests and 1041 full-suite tests pass** (1 CARLA deselected, 3 subtests),
+along with production admission, 19 negative probes, Ruff, boundary (95 modules),
+strict Sphinx and diff checks. Source/config/model/record identities and logs are
+adjacent. No new human sign-off is fabricated; substantive old review requests
+are addressed in code.
+
+Live recorded-curve overlays, final workload latency and S3/S4/S5 evidence remain
+NOT_RUN, with final runner dependencies recorded separately. This rebind is not
+complete #42/#45 acceptance or general driving admission.

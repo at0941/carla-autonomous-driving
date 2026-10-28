@@ -268,6 +268,10 @@ def _resume_delay(samples, events, limits):
 
 def _speed_envelope(samples, events, *, deceleration_mps2, stop_margin_m):
     """Report-only visibility/speed envelope at first obstacle confirmation."""
+    if not _finite(deceleration_mps2, minimum=0) or deceleration_mps2 <= 0:
+        raise ValueError("Positive finite deceleration required")
+    if not _finite(stop_margin_m, minimum=0):
+        raise ValueError("Finite nonnegative stop margin required")
     confirmations = [
         e
         for e in events
@@ -287,6 +291,8 @@ def _speed_envelope(samples, events, *, deceleration_mps2, stop_margin_m):
     if gap is None and nearest is not None:
         gap = nearest.get("bumper_gap_m")
     issues = []
+    if nearest is not None and abs(nearest["simulation_time_s"] - at) > MAX_RECORDING_GAP_S:
+        issues.append("No current speed sample within recording bound at confirmation")
     if not _finite(speed, minimum=0):
         issues.append("No ego speed sample near confirmation")
     if not _finite(gap):

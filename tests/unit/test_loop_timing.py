@@ -187,3 +187,18 @@ def test_script_writes_profile_and_plot(tmp_path):
     assert (output / "latency_profile.png").stat().st_size > 0
     with pytest.raises(SystemExit):
         profile_main(["--run", "a=x", "--run", "a=y", "--output", str(tmp_path / "dup")])
+
+
+
+def test_missing_or_invalid_latency_rows_cannot_be_silently_discarded_for_admission():
+    for missing in ({}, {"capture_to_apply_ms":None}, {"capture_to_apply_ms":float("nan")},
+                    {"capture_to_apply_ms":-1}):
+        rows = [{"capture_to_apply_ms":20.} for _ in range(20)] + [missing]
+        report = profile_rows(rows)
+        assert report["end_to_end"]["status"] == "INSUFFICIENT_EVIDENCE"
+        assert any("Missing/invalid" in text for text in report["end_to_end"]["evidence_issues"])
+
+
+def test_malformed_timing_sample_is_rejected_instead_of_dropped():
+    with pytest.raises(ValueError,match="explicit row"):
+        profile_rows([{"capture_to_apply_ms":20.},None])

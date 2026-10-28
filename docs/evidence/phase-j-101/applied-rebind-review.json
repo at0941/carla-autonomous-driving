@@ -1,0 +1,90 @@
+{
+  "scope": "Offline-reviewed observer/evaluation tooling; recorded curves and live final sensor/timing/scenario evidence remain incomplete",
+  "classification": {
+    "src/carla_adapter/conversions.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/perception/lane_inference.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/perception/lane_path.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/segmentation/preprocessing.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/segmentation/segmentation.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/visualisation/__init__.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/evaluation/loop_timing.py": {
+      "category": "additional validated functionality",
+      "reason": "Read-only timing/report gate; incomplete or non-apply latency cannot PASS; threshold remains100ms"
+    },
+    "src/evaluation/scenario_metrics.py": {
+      "category": "additional validated functionality",
+      "reason": "Read-only scenario metrics with complete gap evidence, continuous HOLD, qualified preceding stop, fresh confirmation sample and fixed fixture thresholds"
+    },
+    "src/perception/cadence.py": {
+      "category": "additional validated functionality",
+      "reason": "Optional diagnostic workload cadence with explicit invalid stale results; no control path wiring"
+    },
+    "src/visualisation/hud.py": {
+      "category": "additional validated functionality",
+      "reason": "Display-only overlay on copied images; no commands/routes/control hooks"
+    },
+    "src/visualisation/lane_departure.py": {
+      "category": "additional validated functionality",
+      "reason": "Image/map signed CTE observer with validity/freshness/confidence flags; no controller-route mutation"
+    }
+  },
+  "other_diff_review": [
+    "all three prior requested evidence changes fixed with regression tests",
+    "missing latency rows now block timing admission",
+    "CLI rejects malformed completion/cleanup/defaulted install count, missing/mixed identities and duplicate trial folders",
+    "recorded-curve data unavailable locally; no synthetic screenshot is represented as real recorded accuracy"
+  ],
+  "existing_baseline_safety_contract_change": false,
+  "status": "REVIEWED_LOADER_ONLY_REBIND_APPLIED",
+  "pr": 101,
+  "review_authority": "Explicit owner delegation in continuation request; Codex review, not a new human approval",
+  "reviewed_head": "6cfbaef593d3b16ee3aaae67bfa8567690ad48cf",
+  "canonical_base": "d0ceb4f2134b8b3a2eca4e422c1e42e532a29113",
+  "inventory_delta": {
+    "added": [
+      "src/evaluation/loop_timing.py",
+      "src/evaluation/scenario_metrics.py",
+      "src/perception/cadence.py",
+      "src/visualisation/hud.py",
+      "src/visualisation/lane_departure.py"
+    ],
+    "removed": [],
+    "changed": [
+      "src/carla_adapter/conversions.py",
+      "src/perception/lane_inference.py",
+      "src/perception/lane_path.py",
+      "src/segmentation/preprocessing.py",
+      "src/segmentation/segmentation.py",
+      "src/visualisation/__init__.py"
+    ]
+  },
+  "old_source_fingerprint": "664c4d019ad385f1a6a6b360bf8a776ed4fa47c157230da3c751853f21984f5c",
+  "new_source_fingerprint": "b6967c2a16de3fd3b3f5b2d7ffecd2bd601992d5b3f8f6b88bf3cb5a2a4cc47e",
+  "old_record_sha256": "d0668d09bdf5f5a7c90feec50e98d51b4971824944d1ed8b60bccf95bf7211eb",
+  "new_record_sha256": "d8eb385e238d94d3394ee6157165c7cf5297bcb510bce39c8c632dddc4122429",
+  "configuration_semantic_sha256": "2903124878485c8030e160f3598c381bf0197329f79d74773d84048a96c2e9ef",
+  "configuration_file_sha256": "a4b5e669f9426db24d42d9a1d20114981c95bb15302af006b1196044696fe187",
+  "actual_model_asset_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "camera_rig_sha256": "05a325d4a957d938e02cced63f4968b376ca82cb0aa2d362a8da781c87b16677",
+  "depth_policy_sha256": "052aa8a5890ed0d17fb902f14616d9158c32851bbd9971826aa843d85ac79dc6",
+  "frozen_values_scope_model_sensor_and_runner_unchanged": true,
+  "live_or_extension_operation_admitted": false
+}

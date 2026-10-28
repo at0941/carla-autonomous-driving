@@ -253,3 +253,47 @@ def test_old_hold_separated_from_removal_by_recording_gap_is_not_resume():
     samples.append(cruise_sample(200))
     result = evaluate_scenario_run("S5", samples, events, completed=True)
     assert result["metrics"]["resume_delay_median_s"]["value"] is None
+
+
+
+@pytest.mark.parametrize("defect", ["completed_string", "cleanup_null", "missing_install_count", "missing_hash"])
+def test_script_refuses_malformed_or_defaulted_provenance(tmp_path, defect):
+    run = tmp_path / "trial"
+    write_run(run,s0_samples(),streams(),True)
+    if defect == "completed_string":
+        (run/"summary.json").write_text(json.dumps({"completed":"false"}))
+    else:
+        doc = json.loads((run/"manifest.json").read_text())
+        if defect == "cleanup_null":
+            doc["cleanup_errors"] = None
+        elif defect == "missing_install_count":
+            del doc["route_install_count"]
+        else:
+            del doc["config_sha256"]
+        (run/"manifest.json").write_text(json.dumps(doc))
+    with pytest.raises(SystemExit):
+        evaluate_main(["S3",str(run)])
+
+
+def test_script_rejects_duplicate_trials_and_mismatched_s0_configuration(tmp_path):
+    run = tmp_path/"trial"
+    reference = tmp_path/"reference"
+    write_run(run,s0_samples(),streams(),True)
+    write_run(reference,s0_samples(),streams(),True)
+    with pytest.raises(SystemExit):
+        evaluate_main(["S3",str(run),str(run)])
+    doc=json.loads((reference/"manifest.json").read_text())
+    doc["config_sha256"]="c"*64
+    (reference/"manifest.json").write_text(json.dumps(doc))
+    with pytest.raises(SystemExit):
+        evaluate_main(["S3",str(run),"--matched-s0",str(reference)])
+
+
+
+def test_confirmation_envelope_does_not_use_arbitrarily_distant_speed_sample():
+    events=streams()+[{"kind":"obstacle_confirmed","simulation_time_s":1000.,"gap_m":30.}]
+    result=evaluate_scenario_run("S5",s0_samples(),events,completed=True,
+                                 deceleration_mps2=1.497566177392398,stop_margin_m=6.)
+    envelope=result["report_only"]["speed_envelope"]
+    assert envelope["status"] == "INSUFFICIENT_EVIDENCE"
+    assert envelope["envelope_ok"] is None
