@@ -310,3 +310,9 @@ current — `tests/unit/test_cadence.py`). LiDAR is not implemented; its row sta
 | #45 | RV-08 | none (docs) | Sphinx build log; `docs/sensor_rig.md` |
 | #45 | TEST-05 | section 4 (blocked) | `runs/S3/<id>/summary.json`, `runs/S4/<id>/summary.json` |
 | #45 | TEST-17 | section 6 | `runs/TEST-17/profile/latency_profile.json`, `optional-workloads.json` |
+
+```{toctree}
+:hidden:
+
+evidence/phase-j-101/README
+```
