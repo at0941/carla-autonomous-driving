@@ -1,0 +1,320 @@
+s....................................................................... [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+............................F........F...FF.F........................... [ 28%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+..................................................................... [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 66%]
+........................................................................ [ 71%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 85%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+......................................................................   [100%]
+=================================== FAILURES ===================================
+_______________ test_saved_review_reproduces_from_hashed_sources _______________
+
+audited = {'date': '2026-10-20', 'status': 'BLOCKED_RANGE_LATENCY_COMPOSITION', 'sources': {'benchmark.json': {'source_commit': ...7392398, 'vehicle_response_s': 0.3500000052154064, 'worst_capture_to_confirmed_result_s': 4.802199796118202, ...}, ...}
+
+    def test_saved_review_reproduces_from_hashed_sources(audited):
+>       assert review(EVIDENCE) == json.loads((EVIDENCE / "review.json").read_text())
+               ^^^^^^^^^^^^^^^^
+
+tests/unit/test_baseline_freeze_review.py:43:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts/review_baseline_freeze.py:271: in review
+    return review_fresh_range(result, evidence_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'date': '2026-10-20', 'status': 'BLOCKED_PENDING_FRESH_BL_C_CAPTURE', 'dependency_review': {'bl_c_timing_status': 'BL...cal_screening_used_in_operational_budget': False, ...}, 'cold_review_status': 'HISTORICAL_SUPERSEDED_BL_C_TIMING', ...}
+evidence_root = PosixPath('/home/alan/issue40-regional/docs/evidence/BL-D-06')
+
+    def review_fresh_range(result, evidence_root):
+        """Replace the missing-capture diagnosis only after checking fresh evidence."""
+        evidence_root = Path(evidence_root)
+        root = evidence_root.resolve().parents[2]
+        fresh = root / "docs/evidence/BL-C-05-refresh"
+        capture_path = fresh / "sequences.json"
+        audit_path = evidence_root / "operational-range-review.json"
+        if not audit_path.exists():
+            return result
+        capture = json.loads(capture_path.read_text())
+        benchmark = json.loads((fresh / "benchmark.json").read_text())
+        summary = json.loads((fresh / "capture-summary.json").read_text())
+        audit = json.loads(audit_path.read_text())
+        capture_hash = hashlib.sha256(capture_path.read_bytes()).hexdigest()
+        if audit["capture_sha256"] != capture_hash or benchmark["input_sha256"] != capture_hash:
+            raise ValueError("Fresh capture/audit hash mismatch")
+        current_hash = hashlib.sha256(
+            (root / "scripts/review_operational_range.py").read_bytes()
+        ).hexdigest()
+        retained_script = evidence_root / "history/review-operational-range-before-sameframe.py.txt"
+        if audit["audit_script_sha256"] != current_hash and (
+            not retained_script.exists()
+            or hashlib.sha256(retained_script.read_bytes()).hexdigest() != audit["audit_script_sha256"]
+        ):
+            raise ValueError("Operational audit script changed without retained source")
+        for name, record in audit["runtime_source_comparison"].items():
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != record["current_sha256"]:
+>               raise ValueError("Audited operational runtime changed")
+E               ValueError: Audited operational runtime changed
+
+scripts/review_baseline_freeze.py:301: ValueError
+_ test_warm_freeze_covers_the_full_admitted_age_not_only_the_observed_maximum __
+
+    def test_warm_freeze_covers_the_full_admitted_age_not_only_the_observed_maximum():
+        from autonomy.baseline_operation import frozen_governor_config
+
+>       result = review(EVIDENCE)
+                 ^^^^^^^^^^^^^^^^
+
+tests/unit/test_baseline_freeze_review.py:151:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts/review_baseline_freeze.py:271: in review
+    return review_fresh_range(result, evidence_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'date': '2026-10-20', 'status': 'BLOCKED_PENDING_FRESH_BL_C_CAPTURE', 'dependency_review': {'bl_c_timing_status': 'BL...cal_screening_used_in_operational_budget': False, ...}, 'cold_review_status': 'HISTORICAL_SUPERSEDED_BL_C_TIMING', ...}
+evidence_root = PosixPath('/home/alan/issue40-regional/docs/evidence/BL-D-06')
+
+    def review_fresh_range(result, evidence_root):
+        """Replace the missing-capture diagnosis only after checking fresh evidence."""
+        evidence_root = Path(evidence_root)
+        root = evidence_root.resolve().parents[2]
+        fresh = root / "docs/evidence/BL-C-05-refresh"
+        capture_path = fresh / "sequences.json"
+        audit_path = evidence_root / "operational-range-review.json"
+        if not audit_path.exists():
+            return result
+        capture = json.loads(capture_path.read_text())
+        benchmark = json.loads((fresh / "benchmark.json").read_text())
+        summary = json.loads((fresh / "capture-summary.json").read_text())
+        audit = json.loads(audit_path.read_text())
+        capture_hash = hashlib.sha256(capture_path.read_bytes()).hexdigest()
+        if audit["capture_sha256"] != capture_hash or benchmark["input_sha256"] != capture_hash:
+            raise ValueError("Fresh capture/audit hash mismatch")
+        current_hash = hashlib.sha256(
+            (root / "scripts/review_operational_range.py").read_bytes()
+        ).hexdigest()
+        retained_script = evidence_root / "history/review-operational-range-before-sameframe.py.txt"
+        if audit["audit_script_sha256"] != current_hash and (
+            not retained_script.exists()
+            or hashlib.sha256(retained_script.read_bytes()).hexdigest() != audit["audit_script_sha256"]
+        ):
+            raise ValueError("Operational audit script changed without retained source")
+        for name, record in audit["runtime_source_comparison"].items():
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != record["current_sha256"]:
+>               raise ValueError("Audited operational runtime changed")
+E               ValueError: Audited operational runtime changed
+
+scripts/review_baseline_freeze.py:301: ValueError
+_________ test_current_review_does_not_promote_historical_bl_c_screen __________
+
+    def test_current_review_does_not_promote_historical_bl_c_screen():
+>       result = review(EVIDENCE)
+                 ^^^^^^^^^^^^^^^^
+
+tests/unit/test_baseline_freeze_review.py:211:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts/review_baseline_freeze.py:271: in review
+    return review_fresh_range(result, evidence_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'date': '2026-10-20', 'status': 'BLOCKED_PENDING_FRESH_BL_C_CAPTURE', 'dependency_review': {'bl_c_timing_status': 'BL...cal_screening_used_in_operational_budget': False, ...}, 'cold_review_status': 'HISTORICAL_SUPERSEDED_BL_C_TIMING', ...}
+evidence_root = PosixPath('/home/alan/issue40-regional/docs/evidence/BL-D-06')
+
+    def review_fresh_range(result, evidence_root):
+        """Replace the missing-capture diagnosis only after checking fresh evidence."""
+        evidence_root = Path(evidence_root)
+        root = evidence_root.resolve().parents[2]
+        fresh = root / "docs/evidence/BL-C-05-refresh"
+        capture_path = fresh / "sequences.json"
+        audit_path = evidence_root / "operational-range-review.json"
+        if not audit_path.exists():
+            return result
+        capture = json.loads(capture_path.read_text())
+        benchmark = json.loads((fresh / "benchmark.json").read_text())
+        summary = json.loads((fresh / "capture-summary.json").read_text())
+        audit = json.loads(audit_path.read_text())
+        capture_hash = hashlib.sha256(capture_path.read_bytes()).hexdigest()
+        if audit["capture_sha256"] != capture_hash or benchmark["input_sha256"] != capture_hash:
+            raise ValueError("Fresh capture/audit hash mismatch")
+        current_hash = hashlib.sha256(
+            (root / "scripts/review_operational_range.py").read_bytes()
+        ).hexdigest()
+        retained_script = evidence_root / "history/review-operational-range-before-sameframe.py.txt"
+        if audit["audit_script_sha256"] != current_hash and (
+            not retained_script.exists()
+            or hashlib.sha256(retained_script.read_bytes()).hexdigest() != audit["audit_script_sha256"]
+        ):
+            raise ValueError("Operational audit script changed without retained source")
+        for name, record in audit["runtime_source_comparison"].items():
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != record["current_sha256"]:
+>               raise ValueError("Audited operational runtime changed")
+E               ValueError: Audited operational runtime changed
+
+scripts/review_baseline_freeze.py:301: ValueError
+__ test_distinct_operational_capture_resolves_the_old_bl_c_admission_blocker ___
+
+    def test_distinct_operational_capture_resolves_the_old_bl_c_admission_blocker():
+>       result = review(EVIDENCE)
+                 ^^^^^^^^^^^^^^^^
+
+tests/unit/test_baseline_freeze_review.py:219:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts/review_baseline_freeze.py:271: in review
+    return review_fresh_range(result, evidence_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'date': '2026-10-20', 'status': 'BLOCKED_PENDING_FRESH_BL_C_CAPTURE', 'dependency_review': {'bl_c_timing_status': 'BL...cal_screening_used_in_operational_budget': False, ...}, 'cold_review_status': 'HISTORICAL_SUPERSEDED_BL_C_TIMING', ...}
+evidence_root = PosixPath('/home/alan/issue40-regional/docs/evidence/BL-D-06')
+
+    def review_fresh_range(result, evidence_root):
+        """Replace the missing-capture diagnosis only after checking fresh evidence."""
+        evidence_root = Path(evidence_root)
+        root = evidence_root.resolve().parents[2]
+        fresh = root / "docs/evidence/BL-C-05-refresh"
+        capture_path = fresh / "sequences.json"
+        audit_path = evidence_root / "operational-range-review.json"
+        if not audit_path.exists():
+            return result
+        capture = json.loads(capture_path.read_text())
+        benchmark = json.loads((fresh / "benchmark.json").read_text())
+        summary = json.loads((fresh / "capture-summary.json").read_text())
+        audit = json.loads(audit_path.read_text())
+        capture_hash = hashlib.sha256(capture_path.read_bytes()).hexdigest()
+        if audit["capture_sha256"] != capture_hash or benchmark["input_sha256"] != capture_hash:
+            raise ValueError("Fresh capture/audit hash mismatch")
+        current_hash = hashlib.sha256(
+            (root / "scripts/review_operational_range.py").read_bytes()
+        ).hexdigest()
+        retained_script = evidence_root / "history/review-operational-range-before-sameframe.py.txt"
+        if audit["audit_script_sha256"] != current_hash and (
+            not retained_script.exists()
+            or hashlib.sha256(retained_script.read_bytes()).hexdigest() != audit["audit_script_sha256"]
+        ):
+            raise ValueError("Operational audit script changed without retained source")
+        for name, record in audit["runtime_source_comparison"].items():
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != record["current_sha256"]:
+>               raise ValueError("Audited operational runtime changed")
+E               ValueError: Audited operational runtime changed
+
+scripts/review_baseline_freeze.py:301: ValueError
+________________ test_documented_repository_root_review_command ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-alan/pytest-3/test_documented_repository_roo0')
+
+    def test_documented_repository_root_review_command(tmp_path):
+        import os
+        import subprocess
+        import sys
+
+        output = tmp_path / "review.json"
+        environment = dict(os.environ, PYTHONPATH="src")
+>       subprocess.run(
+            [sys.executable, "-m", "scripts.review_baseline_freeze", "--output", str(output)],
+            cwd=ROOT, env=environment, check=True, capture_output=True,
+        )
+
+tests/unit/test_baseline_freeze_review.py:249:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['/home/alan/issue40-runtime312/bin/python', '-m', 'scripts.review_baseline_freeze', '--output', '/tmp/pytest-of-alan/pytest-3/test_documented_repository_roo0/review.json'],)
+kwargs = {'cwd': PosixPath('/home/alan/issue40-regional'), 'env': {'PYTHONPATH': 'src', 'SHELL': '/bin/bash', 'WSL2_GUI_APPS_ENABLED': '1', 'WSL_DISTRO_NAME': 'Ubuntu', ...}, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/home/alan/issue40-runtime312/bin/python', '-m', 'scripts.review_baseline_freeze', '--output', '/tmp/pytest-of-alan/pytest-3/test_documented_repository_roo0/review.json']' returned non-zero exit status 1.
+
+../.pyenv/versions/3.12.11/lib/python3.12/subprocess.py:571: CalledProcessError
+=============================== warnings summary ===============================
+tests/unit/test_inference_server.py::test_fastapi_auth_health_reset_and_bounded_body
+  /home/alan/issue40-runtime312/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_baseline_freeze_review.py::test_saved_review_reproduces_from_hashed_sources
+FAILED tests/unit/test_baseline_freeze_review.py::test_warm_freeze_covers_the_full_admitted_age_not_only_the_observed_maximum
+FAILED tests/unit/test_baseline_freeze_review.py::test_current_review_does_not_promote_historical_bl_c_screen
+FAILED tests/unit/test_baseline_freeze_review.py::test_distinct_operational_capture_resolves_the_old_bl_c_admission_blocker
+FAILED tests/unit/test_baseline_freeze_review.py::test_documented_repository_root_review_command
+5 failed, 1501 passed, 1 skipped, 1 warning, 3 subtests passed in 44.30s

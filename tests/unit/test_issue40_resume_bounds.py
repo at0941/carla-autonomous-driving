@@ -8,7 +8,6 @@ from autonomy.interfaces import CameraCalibration
 from geometry.camera import ego_point_to_pixel
 from scripts.review_issue40_resume_bounds import review, supported_speed_cap
 
-
 ROOT = Path(__file__).resolve().parents[2]
 
 

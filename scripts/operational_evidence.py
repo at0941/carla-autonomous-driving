@@ -24,3 +24,18 @@ def read_archived_evidence(folder, member="capture.json"):
     if payload is None:
         raise ValueError("Missing operational evidence member")
     return payload
+
+
+def verify_historical_runtime(root, name, expected, measured_payload):
+    """Keep measured bytes authoritative; current drift needs full G1 review.
+
+    A historical measurement is not new runtime timing/acceptance evidence.
+    Reproduction may use its retained exact source while the current, separately
+    reviewed loader variant evolves. Unreviewed current drift still fails closed.
+    """
+    if hashlib.sha256(measured_payload).hexdigest() != expected:
+        raise ValueError("Historical measured runtime source mismatch")
+    if hashlib.sha256((root / name).read_bytes()).hexdigest() == expected:
+        return
+    from autonomy.admission import load_admitted_baseline
+    load_admitted_baseline(root / "configs/mission_baseline.json")

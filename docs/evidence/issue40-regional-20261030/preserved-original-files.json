@@ -1,0 +1,130 @@
+[
+  {
+    "path": "docs/behaviour.md",
+    "sha256": "4c34a04ee7f3f889e235ccfcb45e8fa1be9932e4d001070136bb5a22337dda44"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/clearance-design-review.md",
+    "sha256": "4e9b11494c6e273e7e693329ab8b8617bab14c5993cf2ea1492d3a1d69c80e13"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/coverage-followup/live-matrix-plan.json",
+    "sha256": "e609763710035a42ffc43a3878f6e68aad1dacb5d01dece9ba97bb51041ef598"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/coverage-followup/manifest.json",
+    "sha256": "2bd198f270b1b35301017fa1fe73097240518deea1112e04a1907451da04110e"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/coverage-followup/reproduce-synthetic-trace.py.txt",
+    "sha256": "3e490108fc49f73e020851eb5d8f1df064aee7a0c460a376a6f0b8ddc2c6285b"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/coverage-followup/review.json",
+    "sha256": "f3336c6763d53157d7d3c9cd4a32cb7e2cc245f42fda641f0972adb8124b8642"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/coverage-followup/source-inventory.json",
+    "sha256": "57f52d642e1b00054db8f733880a8b2a8094b3f19f39ef88a0ce056593c51c39"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/coverage-followup/synthetic-state-trace.json",
+    "sha256": "655fa9ec7d04cd8de5911d013246f64491f3dd9c5a1dfdf0931d466268c99600"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/coverage-followup/validation-logs.zip",
+    "sha256": "4edcad649d797ffd8a01ccc4a6ef99eaaf158821affbda787744bb282e17772c"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/coverage-implementation.md",
+    "sha256": "acae5a5d3c7b88324a4147a82996663b765e1f950627f51b84bc85587bf2bd6b"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/depth-audit-20261027/README.md",
+    "sha256": "160a0eca07adf532887ba673c2d8325dcd7688109542a13bbf6e073311a35138"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/depth-audit-20261027/audit.json",
+    "sha256": "f20c8347a9416a470a06f1d6e0bbedbd6cc11a6f74b0499a5a45f354811a1bcb"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/depth-audit-20261027/manifest.json",
+    "sha256": "509ea10acd7a1f222fa272903f75455b6cd8ff06bc6d16cd799cc5dede76724a"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/depth-audit-20261027/validation-logs.zip",
+    "sha256": "5885a92048e8881d3fa04e8eaa937e70eb624574fa88a003361620158e100e51"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/depth-audit-20261027/validation.json",
+    "sha256": "9dcec48b77e7a0600ccae6cd3c22869a57727e45dc6bdc92a6ae2d6199ccc368"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/offline-review.json",
+    "sha256": "0bfe7ead395ae9b64625c7cbfcc670de2ea6ca62893642c21d066ca46d7e2bce"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/offline-validation.zip",
+    "sha256": "e4644cf7d2217fb4984e03446e72a0c18639aa3258e168b900baed1becb65ae4"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/staged-resume-review/README.md",
+    "sha256": "65569ce03f26a3ebd7c1ea10bb64098aaa1ea2073ce58c0e6427eaa67baac8ab"
+  },
+  {
+    "path": "docs/evidence/BL-D-08-09/staged-resume-review/review.json",
+    "sha256": "5f1874f84ac67e66cd99f3b7078573ba1799644e9948fa73477bca58f48f8591"
+  },
+  {
+    "path": "pyproject.toml",
+    "sha256": "2f0095bbfb72ec8ea84d7f1099abbbd763370b43dab45042c1ecb4eb7c443bb8"
+  },
+  {
+    "path": "scripts/audit_issue40_depth.py",
+    "sha256": "395a8fd13be2e1f6a8a1facf5ffe5adc6ef6af0d10ab161ef6c7aeb1bcfa00ce"
+  },
+  {
+    "path": "scripts/prepare_issue40_matrix.py",
+    "sha256": "807331b6d4f1d7918ebc3430badfa9464f05f48bdd5e88fdfea9c5260e3d7dc2"
+  },
+  {
+    "path": "scripts/review_issue40_resume_bounds.py",
+    "sha256": "cf93dd583bf1547da2c8129876c57924ea39a36965c1d88a211dbea9b6f6260e"
+  },
+  {
+    "path": "src/autonomy/clearance.py",
+    "sha256": "c7e6a3dd33e3f740ea3fab1dcb649a2f8c7560e1e3a47063d9e6bb17243c57da"
+  },
+  {
+    "path": "src/autonomy/obstacle_policy.py",
+    "sha256": "e97f8146dadc83123c25a6afbc7944f689a030890cb57ce4a29a2f27d4fa3089"
+  },
+  {
+    "path": "src/carla_adapter/stop_resume_trial.py",
+    "sha256": "c072b1a442fbe4b2ba9971b43f79925970d6b91fa3c2b11adf97f8fcf9824d07"
+  },
+  {
+    "path": "src/planning/behaviour.py",
+    "sha256": "0c53972a68de06f8f528c828add69bd2f11836967a9346800adf23a59fc2d893"
+  },
+  {
+    "path": "tests/unit/test_clearance_coverage.py",
+    "sha256": "aeed3781cc8ad99495f2e5d8f86a89584cc1f17d54488c723614729ad3b6a4a7"
+  },
+  {
+    "path": "tests/unit/test_issue40_depth_audit.py",
+    "sha256": "34d627f98e4ffb3440e6e90a9d99e3b9a6f5663cc7ce61e4732960fce4291d59"
+  },
+  {
+    "path": "tests/unit/test_issue40_resume_bounds.py",
+    "sha256": "d641640ca623f5f7f47da1c54944d97278b3a9233809654e1c496cc9b0d75c0f"
+  },
+  {
+    "path": "tests/unit/test_stop_hold_resume.py",
+    "sha256": "179e6abf46abeff95a168e4964ca02c693e052a19598d80ba0bf6655c6d27306"
+  },
+  {
+    "path": "tests/unit/test_stop_resume_trial.py",
+    "sha256": "a272980058e4864f457cc637ca00b98c438e08c618bed2956657b55494682894"
+  }
+]

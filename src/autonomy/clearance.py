@@ -13,7 +13,7 @@ import numpy as np
 from autonomy.obstacle_policy import CorridorObservation
 from geometry.camera import ego_point_to_pixel
 from geometry.transforms import ego_to_world_matrix, inverse_rigid
-from planning.speed_governor import stopping_distance
+from planning.restart_envelope import RestartEnvelope
 
 
 @dataclass(frozen=True)
@@ -49,22 +49,26 @@ class RestartGeometry:
                 raise ValueError("Invalid protected height interval")
 
 
-def restart_boxes(route, frame, geometry, governor, dt_s):
+def restart_boxes(route, frame, geometry, governor, dt_s, *, physical_acceleration_bound_mps2=None):
     """World AABBs conservatively enclosing the forward swept polyline.
 
     Full lateral expansion at BOTH segment ends covers outer bend joins.
     AABBs over-cover bends intentionally. Partial route/end coverage is unknown.
-    Horizon includes margin, response and braking for the next possible command.
+    Horizon includes physical acceleration during response, braking and margin.
+    The governor target ramp is not a physical bound; absent a supported bound
+    this older sufficient volume criterion cannot authorize release.
     """
-    if geometry.z_bounds_world_m is None:
+    if geometry.z_bounds_world_m is None or physical_acceleration_bound_mps2 is None:
         return (), None
     state = frame.ego.state
     start = route.project(state.x_m, state.y_m).s_m + geometry.front_from_rear_m
-    next_speed = min(governor.config.cruise_mps,
-                     max(state.speed_mps, governor.previous_target_mps)
-                     + governor.config.acceleration_mps2 * dt_s)
-    distance = governor.config.stop_margin_m + stopping_distance(
-        next_speed, governor.config.deceleration_mps2, governor.config.response_budget_s)
+    envelope = RestartEnvelope(
+        stopped_speed_mps=max(.1, state.speed_mps), dt_s=dt_s,
+        response_s=governor.config.response_budget_s,
+        deceleration_mps2=governor.config.deceleration_mps2,
+        margin_m=governor.config.stop_margin_m,
+        physical_acceleration_bound_mps2=physical_acceleration_bound_mps2)
+    distance = envelope.required_clearance_m
     end = start + distance
     if end > route.length_m:
         return (), None
@@ -171,9 +175,12 @@ class ClearanceCoverageProvider:
     existing stack gate before AND after this call, not relabelled by coverage.
     """
 
-    def __init__(self, obstacle_provider, route, geometry, governor, coverage, *, dt_s):
+    def __init__(self, obstacle_provider, route, geometry, governor, coverage, *, dt_s,
+                 physical_acceleration_bound_mps2=None):
         if not math.isfinite(dt_s) or dt_s <= 0:
             raise ValueError("Timestep must be finite positive seconds")
+        RestartEnvelope(physical_acceleration_bound_mps2=physical_acceleration_bound_mps2)
+        self.physical_acceleration_bound_mps2 = physical_acceleration_bound_mps2
         self.obstacle_provider, self.route, self.geometry = obstacle_provider, route, geometry
         self.governor, self.coverage, self.dt_s = governor, coverage, dt_s
         self.last_coverage = CoverageResult(False, "not_observed")
@@ -199,7 +206,11 @@ class ClearanceCoverageProvider:
         # A nonempty unsupported observation cannot become clear by this wrapper.
         if batch.detections and not observation.valid:
             return observation
-        boxes, horizon = restart_boxes(self.route, frame, self.geometry, self.governor, self.dt_s)
+        if self.physical_acceleration_bound_mps2 is None:
+            self.last_coverage = CoverageResult(False, "unsupported_restart_envelope")
+            return CorridorObservation(batch.metadata, False, None, None)
+        boxes, horizon = restart_boxes(self.route, frame, self.geometry, self.governor, self.dt_s,
+            physical_acceleration_bound_mps2=self.physical_acceleration_bound_mps2)
         self.last_coverage = self.coverage.evaluate(frame, batch.metadata, boxes)
         return CorridorObservation(batch.metadata, self.last_coverage.valid_clear, None,
                                    horizon if self.last_coverage.valid_clear else None,

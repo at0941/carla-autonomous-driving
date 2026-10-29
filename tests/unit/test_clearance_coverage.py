@@ -85,14 +85,16 @@ def test_ground_only_or_missing_geometry_never_proves_clearance():
     assert DepthCoverage(axial_error_bound_m=.1).evaluate(f, m, ()).reason == "unsupported_geometry"
 
 
-def test_restart_region_derived_from_governed_next_command_and_margin():
+def test_restart_region_requires_physical_acceleration_premise_and_margin():
     f, _ = scene()
     governor = SpeedGovernor(GovernorConfig(4, 1.497566177392398, 1.5,
                                            .9500000052154064, 6, 1, 2))
     route = RouteGeometry(((0, 0), (20, 0), (20, 20)))
     geometry = RestartGeometry(2, 1, .2, (-1, 1))
-    boxes, horizon = restart_boxes(route, f, geometry, governor, .05)
-    assert horizon == pytest.approx(6 + .05 * .9500000052154064 + .05**2/(2*1.497566177392398))
+    boxes, horizon = restart_boxes(route, f, geometry, governor, .05, physical_acceleration_bound_mps2=1.)
+    from planning.restart_envelope import RestartEnvelope
+    assert horizon == pytest.approx(RestartEnvelope(physical_acceleration_bound_mps2=1.).required_clearance_m)
+    assert restart_boxes(route, f, geometry, governor, .05) == ((), None)
     assert boxes[0][0][1] == pytest.approx(-1.2)
     assert restart_boxes(route, f, RestartGeometry(2, 1, .2, None), governor, .05) == ((), None)
 
@@ -104,7 +106,8 @@ def test_empty_detection_needs_independent_coverage_and_expiry_still_invalid():
     provider = ClearanceCoverageProvider(
         lambda f, b, t: CorridorObservation(b.metadata, False, None, None),
         RouteGeometry(((0, 0), (30, 0))), RestartGeometry(5, .2, 0, (-.2, .2)),
-        gov, DepthCoverage(axial_error_bound_m=.1), dt_s=.05)
+        gov, DepthCoverage(axial_error_bound_m=.1), dt_s=.05,
+        physical_acceleration_bound_mps2=1.)  # synthetic premise only
     batch = NS(metadata=m, valid=True, detections=())
     tracks = NS(tracks=(), expired=(), untracked=())
     assert provider(f, batch, tracks).clearance_valid
@@ -145,7 +148,8 @@ def test_real_filter_expiry_needs_new_depth_coverage_then_full_hysteresis():
     provider = ClearanceCoverageProvider(
         obstacle_provider, RouteGeometry(((0, 0), (30, 0))),
         RestartGeometry(1, .2, 0, (-.2, .2)), gov,
-        DepthCoverage(axial_error_bound_m=.1), dt_s=.05)
+        DepthCoverage(axial_error_bound_m=.1), dt_s=.05,
+        physical_acceleration_bound_mps2=1.)  # synthetic premise only
     policy = TrackedGovernancePolicy(
         TrackDepthFilter(source_id="rgb", model_version="m", depth_policy=DepthPolicy(max_depth_m=25)),
         gov, provider, lambda f, v, dt: ControlCommand(0, .5 if v > 0 else 0, 0), dt_s=.05)
@@ -178,6 +182,19 @@ def test_restart_volume_includes_outer_turn_sweep():
     f = replace(f, ego=EgoPose(VehicleState(14, 0, 0, 0)))
     governor = SpeedGovernor(GovernorConfig(4, 1.497566177392398, 1.5, .95, 6, 1, 2))
     boxes, _ = restart_boxes(RouteGeometry(((0, 0), (20, 0), (20, 30))), f,
-                             RestartGeometry(2, 1, 0, (-1, 1)), governor, .05)
+                             RestartGeometry(2, 1, 0, (-1, 1)), governor, .05, physical_acceleration_bound_mps2=1.)
     assert any(np.all(np.array(lo) <= (20.2, -.2, 0))
                and np.all(np.array(hi) >= (20.2, -.2, 0)) for lo, hi in boxes)
+
+
+def test_provider_cannot_release_on_depth_coverage_without_physical_envelope():
+    f, m = scene()
+    gov = SpeedGovernor(GovernorConfig(4, 1.497566177392398, 1.5, .95, 6, 1, 2))
+    provider = ClearanceCoverageProvider(
+        lambda f,b,t: CorridorObservation(b.metadata, False, None, None),
+        RouteGeometry(((0,0),(30,0))), RestartGeometry(5,.2,0,(-.2,.2)),
+        gov, DepthCoverage(axial_error_bound_m=.1), dt_s=.05)
+    result = provider(f, NS(metadata=m, valid=True, detections=()),
+                      NS(tracks=(), expired=(), untracked=()))
+    assert not result.clearance_valid
+    assert provider.last_coverage.reason == "unsupported_restart_envelope"

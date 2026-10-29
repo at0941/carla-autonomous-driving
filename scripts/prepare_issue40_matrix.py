@@ -18,9 +18,9 @@ def plan(root):
                              output=f"runs/issue40/{scenario}/trial-{index:02d}"))
     return dict(status="PLAN_ONLY_NOT_AUTHORIZED_TO_EXECUTE", trials=rows,
                 pedestrian="S2 deferred, no pedestrian operational admission",
-                blockers=["Validated dense-depth error/coverage support not supplied",
-                          "Protected swept-volume geometry support not supplied",
-                          "Current admission scope excludes removal/resume"],
+                blockers=["#115 validates road sampling, not a regional positive-free producer",
+                          "Physical actuator/vehicle acceleration bound is unsupported",
+                          "No admitted executable removal/resume integration on these premises"],
                 retain_failed_runs=True)
 
 

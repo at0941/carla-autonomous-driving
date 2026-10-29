@@ -1,0 +1,31 @@
+{
+  "canonical_base": "cf970f9e3192c5f77c17db8c4e66b5f1d562bc5a",
+  "pr115_merged": true,
+  "old_source_fingerprint": "ed42f70670961ea0792e8c637225ffa33dd15f15bbc6d7c0ba7484125ecf43fb",
+  "new_source_fingerprint": "b6fe5f29d4bb8e6062af53db03ecb137f1df9fb927738bd8f35a435df8089a98",
+  "classification": {
+    "src/autonomy/clearance.py": "Preserved RGB-D sufficient coverage scaffold; corrected restart horizon to require physical acceleration bound; defaults fail closed",
+    "src/autonomy/obstacle_policy.py": "Preserved STOP/HOLD/RESUME latch and emergency semantics; offline tested only",
+    "src/autonomy/regional_clearance.py": "Regional source/frame/grid algebra plus LiDAR OCCUPIED/UNKNOWN assessment; no positive-clear LiDAR producer enabled",
+    "src/carla_adapter/stop_resume_trial.py": "Preserved qualified removal recorder; no execution authority, not an integrated runner",
+    "src/planning/behaviour.py": "Preserved clearance hysteresis diagnostics, unchanged five observations AND 0.4s",
+    "src/planning/restart_envelope.py": "Conditional physical equations; no assumed actual acceleration bound or permission to move"
+  },
+  "configuration_semantic_sha256": "2903124878485c8030e160f3598c381bf0197329f79d74773d84048a96c2e9ef",
+  "configuration_file_sha256": "a4b5e669f9426db24d42d9a1d20114981c95bb15302af006b1196044696fe187",
+  "actual_model_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "lidar_adapter_sha256": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
+  "lidar_config_sha256": "5e7dd673b6d279bfb8307dd75975c9e86f68a4e68fbba0dec164768aedd7cd8e",
+  "original_runner_scope_sha256": "cac8bc9c4f131b16b871191f69562d87517d3f1b956849b9950543e582ff400a",
+  "loader_only": true,
+  "live_runner_admitted": false,
+  "matrix_ready": false,
+  "issue40_pass": false,
+  "review_authority": "Explicit user delegation; Codex review; no human signoff claimed",
+  "review_tooling_changes": {
+    "scripts/operational_evidence.py": "e62e3ed9042fbdcfc093cf17028b22e624e83f6606bdaa9823f2ab832c54cef6",
+    "scripts/review_baseline_freeze.py": "d9cbe4a9807cad83d2a188bf0d6bc8c21be1375b86e9df2eea9ed72a77b2f2f7",
+    "scripts/review_current_operation.py": "1bcea87b9570a71c74a1204e5e287db25f52c1c0224f236601d08292b749ca6d"
+  },
+  "historical_reproduction_not_current_runtime_qualification": true
+}

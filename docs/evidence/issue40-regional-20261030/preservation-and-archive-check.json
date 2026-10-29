@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "original_dirty_files_unchanged": 32,
+  "original_status_unchanged": true,
+  "preserved_archive_members_verified": 32,
+  "historical_crc_checked_archives": [
+    "docs/evidence/BL-D-08-09/coverage-followup/validation-logs.zip",
+    "docs/evidence/BL-D-08-09/depth-audit-20261027/validation-logs.zip",
+    "docs/evidence/BL-D-08-09/offline-validation.zip"
+  ],
+  "retained_audited_runtime_hashes_verified": true,
+  "pr115_five_archives_all_member_hashes_verified": true,
+  "carla_started": false,
+  "carla_connected": false
+}

@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 
 from planning.speed_governor import speed_for_distance, stopping_distance
+from scripts.operational_evidence import verify_historical_runtime
 
 
 def review_cold(evidence_root):
@@ -297,8 +298,13 @@ def review_fresh_range(result, evidence_root):
     ):
         raise ValueError("Operational audit script changed without retained source")
     for name, record in audit["runtime_source_comparison"].items():
-        if hashlib.sha256((root / name).read_bytes()).hexdigest() != record["current_sha256"]:
-            raise ValueError("Audited operational runtime changed")
+        expected = record["current_sha256"]
+        if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+            retained = evidence_root / "history/runtime-before-issue40-regional.zip"
+            if not retained.is_file():
+                raise ValueError("Audited operational runtime changed without retained source")
+            with zipfile.ZipFile(retained) as archive:
+                verify_historical_runtime(root, name, expected, archive.read(name))
     profile = json.loads((root / "configs/mission_baseline.json").read_text())[
         "baseline_threshold_freeze"
     ]

@@ -5,7 +5,7 @@ import json
 import zipfile
 
 from planning.speed_governor import speed_for_distance, stopping_distance
-from scripts.operational_evidence import read_archived_evidence
+from scripts.operational_evidence import read_archived_evidence, verify_historical_runtime
 from scripts.review_same_frame_capture import validate_decision_clocks
 
 
@@ -35,8 +35,8 @@ def review_current_operation(result, root, evidence_root):
         for name, expected in capture["source_hashes"].items():
             if hashlib.sha256(archive.read(name)).hexdigest() != expected:
                 raise ValueError("Operational source archive mismatch")
-            if name.startswith("src/") and sha(root / name) != expected:
-                raise ValueError("Measured operational runtime changed")
+            if name.startswith("src/"):
+                verify_historical_runtime(root, name, expected, archive.read(name))
     if (
         capture["status"] != "COMPLETE"
         or not capture["settings_restored"]
