@@ -11,6 +11,10 @@ demonstration for the autonomous perception and navigation library.
    :caption: Contents
 
    getting_started
+   reproduction
+   module_notes
+   report_outline
+   evidence_index
    api
    examples
    carla_demo
@@ -31,6 +35,7 @@ demonstration for the autonomous perception and navigation library.
    geometry
    lane-topology
    baseline_route
+   wayfinder
    behaviour
    baseline_threshold_freeze
 
@@ -71,10 +76,29 @@ demonstration for the autonomous perception and navigation library.
    lane_departure_monitor
    loop_timing
    live_trial_plan
+   evidence/E3-wayfinder/README
+   remote_inference
    evidence/TEST-08/README
    evidence/TEST-08/current/baseline_table
 
 .. toctree::
    :maxdepth: 1
 
+   phase_j_execution
+   inference_service
    weather_experiment
+
+.. toctree::
+   :hidden:
+
+   evidence/phase-j-88/README
+
+.. toctree::
+   :hidden:
+
+   evidence/E3-wayfinder/recorded-test02/README
+
+.. toctree::
+   :hidden:
+
+   evidence/E3-wayfinder/phase-j-20261028/README
