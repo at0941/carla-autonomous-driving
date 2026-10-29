@@ -537,6 +537,17 @@ Why: Keep recorded observations and metric analysis separate from controller inp
 
 Declared public classes/functions: ``braking_summary``.
 
+evaluation/loop_timing.py
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Loop-timing profiles from retained run diagnostics (TEST-22, TEST-17).
+
+Why: Keep recorded observations and metric analysis separate from controller inputs.
+
+Declared public classes/functions: ``load_timing_rows``, ``rows_from_diagnostics``, ``profile_rows``, ``compare_profiles``.
+
 evaluation/masking.py
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -591,6 +602,17 @@ Role (source summary)::
 Why: Keep recorded observations and metric analysis separate from controller inputs.
 
 Declared public classes/functions: ``CollisionContacts``, ``collision_record``, ``lane_invasion_record``, ``validate_exclusions``, ``legal_exclusion``, ``count_contacts``, ``count_unplanned_invasions``.
+
+evaluation/scenario_metrics.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    S3/S4/S5 reporting on top of the frozen S0 evaluation (TEST-05, TEST-07).
+
+Why: Keep recorded observations and metric analysis separate from controller inputs.
+
+Declared public classes/functions: ``load_scenario_limits``, ``stable_cruise_mean_speed``, ``evaluate_scenario_run``, ``aggregate_scenario_runs``.
 
 evaluation/scenarios.py
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -877,6 +899,17 @@ Role (source summary)::
 Why: Expose RGB perception and deterministic fixtures through simulator-independent APIs.
 
 Declared public classes/functions: ``positive``, ``matches``, ``Work``, ``AsyncDetector``.
+
+perception/cadence.py
+~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Rate-limited optional workloads with explicit stale-result handling (TEST-17).
+
+Why: Expose RGB perception and deterministic fixtures through simulator-independent APIs.
+
+Declared public classes/functions: ``CadenceResult``, ``RateLimitedWorkload``.
 
 perception/frame_detector.py
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1224,7 +1257,7 @@ segmentation/segmentation.py
 
 Role (source summary)::
 
-    Simulator-agnostic semantic segmentation: Combines the preprocessing, bisenetv2 as well as postprocessing scripts along with a path to the trained weights to produce the coloured overlay of the semantic segmenter
+    Simulator-agnostic semantic segmentation (BiSeNetV2, Cityscapes 19 classes).
 
 Why: Separate preprocessing, learned architecture, inference and display postprocessing.
 
@@ -1383,3 +1416,25 @@ Role (source summary)::
 Why: Reserve the visualisation namespace; existing overlays still live in legacy helper modules.
 
 No public top-level classes/functions declared; see exports/source.
+
+visualisation/hud.py
+~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    HUD overlay hook for the lane-departure monitor (RV-06, E3).
+
+Why: Reserve the visualisation namespace; existing overlays still live in legacy helper modules.
+
+Declared public classes/functions: ``departure_hud_lines``, ``draw_departure_overlay``.
+
+visualisation/lane_departure.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Lane-departure monitor: image-derived lateral offset versus map-based CTE (RV-06).
+
+Why: Reserve the visualisation namespace; existing overlays still live in legacy helper modules.
+
+Declared public classes/functions: ``LaneEstimate``, ``MonitorConfig``, ``DepartureReport``, ``lane_estimate_from_centerline``, ``LaneDepartureMonitor``.
