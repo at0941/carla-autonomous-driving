@@ -1,0 +1,72 @@
+[
+  {
+    "file": "console.log",
+    "bytes": 977,
+    "sha256": "bc53009a12775b24e828dc5488649a4782f73005ebc3b105ecbbbac0df405974"
+  },
+  {
+    "file": "report.json",
+    "bytes": 295585,
+    "sha256": "7f39503be3f3ea8bf5197fa63f9e141f4069a1d6013bd0c9945b943036c8ad3f"
+  },
+  {
+    "file": "source/src/autonomy/freshness.py",
+    "bytes": 2211,
+    "sha256": "fd11d2ceda67eb9675031569a90c6abc1ed3f3e1f0e9ae78fe3f48394c2977f8"
+  },
+  {
+    "file": "source/src/autonomy/interfaces.py",
+    "bytes": 11191,
+    "sha256": "bb56919b50bee998fd3b39a451c857d8f5c9d333595c7633d8e14be483a14dd3"
+  },
+  {
+    "file": "source/src/autonomy/obstacle_policy.py",
+    "bytes": 5080,
+    "sha256": "03de571deee9fb1a73a18e534b9f9a65b8824050c49e22e8caafd5f0f8076012"
+  },
+  {
+    "file": "source/src/autonomy/operational.py",
+    "bytes": 1211,
+    "sha256": "5baaa7c347aa2ca3c0b63c5055d3ed71371f72218a8043abbe60f01b24a08877"
+  },
+  {
+    "file": "source/src/autonomy/stack.py",
+    "bytes": 11689,
+    "sha256": "73225409d124e10c60fddadb95568fd945d52834b939ffbfad02b2bb19026b95"
+  },
+  {
+    "file": "source/src/carla_adapter/sensors.py",
+    "bytes": 10502,
+    "sha256": "71ea20ad14f736e3606acb92b9a433b85dd86631c7d9a51cd7ae133b6e6d0a6a"
+  },
+  {
+    "file": "source/src/carla_adapter/vehicle.py",
+    "bytes": 6334,
+    "sha256": "1580fb5124b3bf7fa2d0e46b788e757da6566f17a551bbd24d85a29a23203493"
+  },
+  {
+    "file": "source/src/obstacle_perception/tracking.py",
+    "bytes": 6147,
+    "sha256": "c0a2781e4b5fde3080c8b2d0d18e697be46cc4ea0e4b22c18d57e0a5b58cef61"
+  },
+  {
+    "file": "source/src/perception/frame_detector.py",
+    "bytes": 1671,
+    "sha256": "acef9fa4cc86bf40d7fb90fb8df6ded6879966929dd2ad9f9804e8ee3354f65b"
+  },
+  {
+    "file": "source/src/perception/object_detection.py",
+    "bytes": 7500,
+    "sha256": "130b2fef40353c2ef36b58e1015e2b9cd2fbe5340df6d008049bada79c07b889"
+  },
+  {
+    "file": "source/src/planning/speed_governor.py",
+    "bytes": 7012,
+    "sha256": "41a1f518de445eb6c388fff8576e6d1bb4810fdf8a2c3c634717757254a258e2"
+  },
+  {
+    "file": "timing.jsonl",
+    "bytes": 229390,
+    "sha256": "130e97f5cde131366e8cb159d60f2cfaf19d3953b22d8c7956757ef637ab1d99"
+  }
+]

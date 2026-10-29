@@ -49,8 +49,12 @@ def main(argv=None):
     parser.add_argument("--mission", type=Path, default=Path("configs/mission_baseline.json"))
     parser.add_argument("--overlay", type=Path)
     parser.add_argument("--verify-map", action="store_true")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=2000)
     parser.add_argument("--xodr", type=Path)
     args = parser.parse_args(argv)
+    if not 1 <= args.port <= 65535:
+        parser.error("port must lie in1..65535")
     mission = load_frozen_mission(args.mission)
     topology = LaneTopology.load(args.mission.resolve().parent / mission.config["topology_file"])
     map_report = None
@@ -65,7 +69,7 @@ def main(argv=None):
             map_ = load_opendrive(args.xodr, mission.map_name)
         else:
             map_, _ = connect_map(
-                "127.0.0.1", 2000, 30, mission.map_name,
+                args.host, args.port, 30, mission.map_name,
                 expected_opendrive_sha256=mission.opendrive_sha256,
             )
         map_report = validate_lane_topology_on_map(map_, topology)

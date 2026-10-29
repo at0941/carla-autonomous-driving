@@ -1,0 +1,17 @@
+[
+  {
+    "file": "console.log",
+    "bytes": 164,
+    "sha256": "4f9aa9677d00122e370fddd532e955c43935b779d696ff6d12d022583168a9bf"
+  },
+  {
+    "file": "latency_profile.json",
+    "bytes": 3290,
+    "sha256": "d8fb379a9ef6e204c93eba23be3c6a2cf00ebd05a579b530773784d596121bf3"
+  },
+  {
+    "file": "latency_profile.png",
+    "bytes": 82215,
+    "sha256": "700c0d364a70aa3a8df357c7f34d3a3edfc62fbae01ce4d31e36e4916640c02f"
+  }
+]

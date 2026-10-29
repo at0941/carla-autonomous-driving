@@ -109,3 +109,8 @@ demonstration for the autonomous perception and navigation library.
    :hidden:
 
    evidence/E2-01-04/live-20261029/README
+
+.. toctree::
+   :hidden:
+
+   evidence/RV-06-08-TEST-22/live-20261029/README

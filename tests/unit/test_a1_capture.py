@@ -93,9 +93,10 @@ def test_no_changes_to_driving_demo_in_bundle():
     )
 
 
+@pytest.mark.parametrize("no_display", [False, True])
 @pytest.mark.parametrize("fail_after_frame", [False, True])
 def test_capture_pipeline_and_exception_cleanup(
-    tmp_path, monkeypatch, fail_after_frame
+    tmp_path, monkeypatch, fail_after_frame, no_display
 ):
     import importlib.util
     import json
@@ -119,9 +120,7 @@ def test_capture_pipeline_and_exception_cleanup(
         name="Carla/Maps/Town10HD_Opt",
         to_opendrive=lambda: "fake map",
         get_waypoint=lambda *a, **k: SimpleNamespace(
-            transform=SimpleNamespace(
-                location=SimpleNamespace(x=0, y=0), rotation=rotation
-            ),
+            transform=SimpleNamespace(location=SimpleNamespace(x=0, y=0), rotation=rotation),
             road_id=1,
             lane_id=-1,
         ),
@@ -174,7 +173,8 @@ def test_capture_pipeline_and_exception_cleanup(
     fake_carla.LaneType = SimpleNamespace(Driving=1)
     fake_carla.VehicleControl = lambda **kwargs: SimpleNamespace(**kwargs)
     fake_cv = ModuleType("cv2")
-    fake_cv.imshow = lambda *args: None
+    display_calls = []
+    fake_cv.imshow = lambda *args: display_calls.append(args)
     fake_cv.waitKey = lambda delay: -1
     fake_cv.VideoWriter_fourcc = lambda *args: 0
     fake_cv.VideoWriter = lambda path, *args: SimpleNamespace(
@@ -240,9 +240,7 @@ def test_capture_pipeline_and_exception_cleanup(
         lane_path = None
         should_stop_for_light = False
         result = SimpleNamespace(
-            diagnostics=SimpleNamespace(
-                cross_track_error_m=0.25, internal_target_speed_mps=3
-            )
+            diagnostics=SimpleNamespace(cross_track_error_m=0.25, internal_target_speed_mps=3)
         )
         # The recorder deliberately reads this inherited call frame's locals.
         assert all(
@@ -269,9 +267,7 @@ def test_capture_pipeline_and_exception_cleanup(
         "spec_from_file_location",
         lambda *a: SimpleNamespace(loader=SimpleNamespace(exec_module=lambda m: None)),
     )
-    monkeypatch.setattr(
-        runner.importlib.util, "module_from_spec", lambda spec: fake_demo
-    )
+    monkeypatch.setattr(runner.importlib.util, "module_from_spec", lambda spec: fake_demo)
     output = tmp_path / "capture"
     monkeypatch.setattr(
         sys,
@@ -284,6 +280,9 @@ def test_capture_pipeline_and_exception_cleanup(
             str(tmp_path / "yolo26n.pt"),
             "--output",
             str(output),
+            "--host",
+            "172.28.176.1",
+            *(["--no-display"] if no_display else []),
         ],
     )
     if fail_after_frame:
@@ -292,13 +291,15 @@ def test_capture_pipeline_and_exception_cleanup(
     else:
         runner.main()
     summary = json.loads((output / "summary.json").read_text())
+    assert len(display_calls) == (0 if no_display else 1)
+    saved_manifest = json.loads((output / "manifest.json").read_text())
+    assert saved_manifest["endpoint"]["host"] == "172.28.176.1"
+    assert saved_manifest["display_enabled"] is not no_display
     assert summary["samples"] == 1
     assert summary["video_frames"] == 1
     assert summary["nearest_lane_absolute_cte_m"]["mean"] == 1
     assert summary["controller_cte_m_current_updates_only"]["mean"] == 0.25
-    assert summary["capture_status"] == (
-        "INCOMPLETE" if fail_after_frame else "CAPTURED"
-    )
+    assert summary["capture_status"] == ("INCOMPLETE" if fail_after_frame else "CAPTURED")
     assert not actors[0].is_alive
     assert controls[-1].brake == 1
     assert (output / "source_snapshot.zip").is_file()

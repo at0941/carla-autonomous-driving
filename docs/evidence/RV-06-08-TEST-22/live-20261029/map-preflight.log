@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "frozen route geometry and identity; not driving acceptance",
+  "length_m": 169.80567219601733,
+  "route_sha256": "78b0235ad8788d03101bc027dfefa0f6bc6b89e309e4192ed3121742e14df06a",
+  "config_sha256": "db4603159786627df63f7ea1c065e1e60cfdef5d8580af1e340cf447a1188562",
+  "segment_ids": [
+    "20:0:-1",
+    "875:0:-1",
+    "21:0:-1",
+    "637:0:-1",
+    "3:0:-1",
+    "0:0:-1"
+  ],
+  "map_validation": {
+    "map": "Town10HD",
+    "graph_sha256": "300b5fba3c6119c4f2d606e0f7c8562560850a59878399ceb1864f074ae3e7be",
+    "lanes_checked": 168,
+    "points_checked": 3234,
+    "successors_checked": 200,
+    "max_point_error_m": 1.5472547931622767e-05
+  },
+  "spawn_yaw_deg": -0.15921200808173844
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "Reviewed lane observers/evidence tooling plus endpoint-selectable diagnostic A1 recorder; live recorded model disagreement and S3/S4/S5/full-workload gaps remain explicit",
+  "classification": {
+    "src/carla_adapter/conversions.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/perception/lane_inference.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/perception/lane_path.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/segmentation/preprocessing.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/segmentation/segmentation.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/visualisation/__init__.py": {
+      "category": "documentation/evidence only",
+      "reason": "AST excluding docstrings is identical to admitted canonical source; no executable change"
+    },
+    "src/evaluation/loop_timing.py": {
+      "category": "additional validated functionality",
+      "reason": "Read-only timing/report gate; incomplete or non-apply latency cannot PASS; threshold remains100ms"
+    },
+    "src/evaluation/scenario_metrics.py": {
+      "category": "additional validated functionality",
+      "reason": "Read-only scenario metrics with complete gap evidence, continuous HOLD, qualified preceding stop, fresh confirmation sample and fixed fixture thresholds"
+    },
+    "src/perception/cadence.py": {
+      "category": "additional validated functionality",
+      "reason": "Optional diagnostic workload cadence with explicit invalid stale results; no control path wiring"
+    },
+    "src/visualisation/hud.py": {
+      "category": "additional validated functionality",
+      "reason": "Display-only overlay on copied images; no commands/routes/control hooks"
+    },
+    "src/visualisation/lane_departure.py": {
+      "category": "additional validated functionality",
+      "reason": "Image/map signed CTE observer with validity/freshness/confidence flags; no controller-route mutation"
+    },
+    "src/carla_adapter/a1_capture.py": {
+      "category": "behaviour-preserving integration",
+      "reason": "Same pinned inherited demo/control source; explicit endpoint forwarded consistently for WSL/native server and optional no-display recording. Default behavior unchanged,video/poses preserved; smoke/current-model/approximate display timing never promoted to baseline acceptance."
+    }
+  },
+  "other_diff_review": [
+    "Historical source pin unchanged: actual c6fb4bc checkout matches all62 source identities",
+    "Recorder13 tests include no-display/delegation/cleanup faults",
+    "New offline replay uses actual800x600 recorded display dimensions,camera2.4m mount and measured Audi rear axle1.256668m,not a guessed Model3/A2 rig",
+    "Lane-model divider miss/sign disagreements remain visible; no ad hoc confidence or width threshold tuned to erase them",
+    "Read-only map preflight now accepts explicit host/port; control/mission constraints unchanged"
+  ],
+  "existing_baseline_safety_contract_change": false,
+  "status": "REVIEWED_LOADER_ONLY_REBIND_APPLIED",
+  "pr": 101,
+  "review_authority": "Explicit user delegation; Codex review, no new human approval",
+  "reviewed_head": "6cfbaef593d3b16ee3aaae67bfa8567690ad48cf",
+  "canonical_base": "511120957efa67707549cfc81c800472bd4f4c96",
+  "inventory_delta": {
+    "added": [
+      "src/evaluation/loop_timing.py",
+      "src/evaluation/scenario_metrics.py",
+      "src/perception/cadence.py",
+      "src/visualisation/hud.py",
+      "src/visualisation/lane_departure.py"
+    ],
+    "removed": [],
+    "changed": [
+      "src/carla_adapter/conversions.py",
+      "src/perception/lane_inference.py",
+      "src/perception/lane_path.py",
+      "src/segmentation/preprocessing.py",
+      "src/segmentation/segmentation.py",
+      "src/visualisation/__init__.py"
+    ]
+  },
+  "old_source_fingerprint": "4bbcbe04975691ae8e98026611fd6be698426ba98729b3e3bfaf89aba2a566a9",
+  "new_source_fingerprint": "b300c2c1dcb2c36804d5dac47838b7c4d036ceb4f20af9ed5659f55b94de1497",
+  "old_record_sha256": "50261533fa0235080c799add8926a5ca2669b068776bb825fc1cb8da022fce3a",
+  "new_record_sha256": "ac71bddba187451ee5556024a93e60ab333bb831e10fe4b5aeb57afeadd87b2e",
+  "configuration_semantic_sha256": "2903124878485c8030e160f3598c381bf0197329f79d74773d84048a96c2e9ef",
+  "configuration_file_sha256": "a4b5e669f9426db24d42d9a1d20114981c95bb15302af006b1196044696fe187",
+  "actual_model_asset_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "camera_rig_sha256": "05a325d4a957d938e02cced63f4968b376ca82cb0aa2d362a8da781c87b16677",
+  "depth_policy_sha256": "052aa8a5890ed0d17fb902f14616d9158c32851bbd9971826aa843d85ac79dc6",
+  "frozen_values_scope_model_sensor_and_runner_unchanged": true,
+  "live_or_extension_operation_admitted": false,
+  "actual_model_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "live_acceptance": false
+}

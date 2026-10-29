@@ -1,0 +1,25 @@
+{
+  "status": "PREFLIGHT_PASS",
+  "server": "0.9.16",
+  "map": "Carla/Maps/Town10HD_Opt",
+  "torch": "2.6.0+cu124",
+  "cuda_available": true,
+  "assets": {
+    "lane": {
+      "path": "/tmp/phase-j/a1-reference/lane_unet_best.pth",
+      "size_bytes": 57385466,
+      "sha256": "10dca01621fb8e110f1d5b8419e81fb616a8ce1b75d6aface11f5793af88e8ff"
+    },
+    "segmentation": {
+      "path": "/tmp/phase-j/a1-reference/segmentation_model.pth",
+      "size_bytes": 9505431,
+      "sha256": "a631440d3fe2ccd2554631bb49b1352c0efbbaffc2316caa79c288757e8dde2a"
+    },
+    "detector": {
+      "path": "/home/alan/26-S2-Assignment2-Group7/yolo26n.pt",
+      "size_bytes": 5544453,
+      "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef"
+    }
+  },
+  "source_files_verified": 62
+}

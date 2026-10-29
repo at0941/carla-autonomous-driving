@@ -1,7 +1,7 @@
 # Live trial plan — issues #42 and #45
 
 Branch `feat/RV-06-08-TEST-22-lane-monitor-sensor-docs-timing` (base: team main
-`d1edba6`). Lab PC: Windows, CARLA 0.9.16 server + client, `Town10HD_Opt`,
+`511120957efa67707549cfc81c800472bd4f4c96`). Lab PC: Windows, CARLA 0.9.16 server + client, `Town10HD_Opt`,
 project `.venv`. Every command below is PowerShell from the repository root.
 Nothing here changes a frozen threshold; every result goes to
 `runs/<set>/<id>` and is attached to the issue as evidence (copy curated files
@@ -119,85 +119,28 @@ Remaining live gap: an in-loop HUD renderer does not exist yet (E3). When it
 does, log its wall cost per tick as `hud_s` in the run samples; the profiler
 picks the column up automatically.
 
-## 3. RV-06 — recorded-curve overlay check
+## 3. RV-06 — verified-source capture and actual-geometry replay
 
-**Runnable now, offline on the lab PC** (needs the LFS lane checkpoint). The S0
-runner does not persist images, and the only driving recorder on main that does
-is the A1 observational capture (`src/carla_adapter/a1_capture.py`): it writes
-`video.avi` (processed display frames, 320 x 180 unless the A1 settings differ),
-`video_frames.csv` (`video_frame`, `sim_time_s`, `latest_control_sample`) and
-`samples.csv` (`actor_x_m`, `actor_y_m`, `actor_yaw_rad`,
-`nearest_lane_cte_signed_m`). Its frames carry the A1 overlay, so this is a
-convention/overlay check, not a lane-model accuracy claim.
+See [actual session evidence](evidence/RV-06-08-TEST-22/live-20261029/README.md).
+Do not silently rebind historical A1 source. Recreate verified source:
 
-```powershell
-New-Item -ItemType Directory -Force runs/RV-06 | Out-Null
-& $py src/carla_adapter/a1_capture.py --repo . --detector-weights yolo26n.pt --output runs/RV-06/clip --smoke-seconds 120
-```
+    git worktree add --detach /tmp/phase-j/a1-reference c6fb4bc
 
-Then run the monitor over the clip. The map reference is the A1 definition
-already used by TEST-03 (`nearest_lane_cte_signed_m`, positive left, at the
-actor origin, 1.386 m ahead of the rear axle — a negligible lateral difference
-on the route's gentle bends); the frozen route CTE is also available through
-`carla_adapter.s0_runner.signed_cross_track` when the clip follows the
-baseline route.
+Use the current recorder with PYTHONPATH set to that historical src tree and
+--repo pointing to that checkout. Retain the actual recorder driver separately:
 
-```powershell
-@'
-import csv, json, math, cv2
-from pathlib import Path
-from autonomy.paths import model_path
-from evaluation.a1_comparison import REAR_AXLE_TO_ACTOR_ORIGIN_M, LaneCentrelines
-from geometry.camera import CameraIntrinsics
-from perception.lane_inference import LaneSegmenter
-from perception.lane_path import extract_ego_path
-from planning.lane_graph import LaneTopology
-from visualisation.hud import draw_departure_overlay
-from visualisation.lane_departure import LaneDepartureMonitor, lane_estimate_from_centerline
+    python src/carla_adapter/a1_capture.py --repo /tmp/phase-j/a1-reference --detector-weights yolo26n.pt --host 172.28.176.1 --no-display --smoke-seconds 120 --output runs/RV-06/new-clip
 
-clip = Path("runs/RV-06/clip"); out = Path("runs/RV-06/overlay"); out.mkdir(parents=True, exist_ok=True)
-samples = list(csv.DictReader((clip / "samples.csv").open()))
-index = list(csv.DictReader((clip / "video_frames.csv").open()))
-lanes = LaneCentrelines(LaneTopology.load(Path("docs/evidence/baseline-batch/junction-topology.json")))
-video = cv2.VideoCapture(str(clip / "video.avi"))
-ok, first = video.read(); height, width = first.shape[:2]; video.set(cv2.CAP_PROP_POS_FRAMES, 0)
-cal = CameraIntrinsics.from_horizontal_fov(width, height, math.radians(90)).calibration(
-    ((0, 0, 1, 1.5 + REAR_AXLE_TO_ACTOR_ORIGIN_M), (-1, 0, 0, 0), (0, -1, 0, 2.0), (0, 0, 0, 1)))
-segmenter, monitor, rows = LaneSegmenter(model_path("lane")), LaneDepartureMonitor(), []
-for record in index:
-    ok, bgr = video.read()
-    if not ok: break
-    sample = samples[int(record["latest_control_sample"])]
-    # A1 logged the signed nearest-lane offset (positive left) at the actor origin;
-    # TEST-03 reproduced it offline to ~1.3 cm. Junction frames have no single reference.
-    map_cte = float(sample["nearest_lane_cte_signed_m"])
-    in_junction = lanes.signed_offset(float(sample["actor_x_m"]), float(sample["actor_y_m"]))[2]
-    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-    path = extract_ego_path(segmenter.predict(rgb))
-    t = float(record["sim_time_s"]); frame = int(record["video_frame"])
-    estimate = None if path is None else lane_estimate_from_centerline(path["centerline"], cal, frame_id=frame, sim_time_s=t)
-    report = monitor.update(estimate, None if in_junction else map_cte, now_sim_time_s=t)
-    rows.append(dict(report.as_record(), in_junction=bool(in_junction)))
-    if frame % 5 == 0:
-        cv2.imwrite(str(out / f"{frame:06d}.png"), cv2.cvtColor(draw_departure_overlay(rgb, report), cv2.COLOR_RGB2BGR))
-(out / "monitor.json").write_text(json.dumps(rows, indent=2))
-valid = [r for r in rows if r["lane_monitor_valid"] and abs(r["lane_map_cte_m"]) > 0.1]
-agree = sum(math.copysign(1, r["lane_image_offset_m"]) == math.copysign(1, r["lane_map_cte_m"]) for r in valid)
-print(f"{len(rows)} frames, {len(valid)} valid with |CTE|>0.1 m, sign agreement {agree}/{len(valid)}, "
-      f"mean |difference| {sum(abs(r['lane_difference_m']) for r in valid) / max(1, len(valid)):.3f} m")
-'@ | Set-Content runs/RV-06/overlay_check.py
-& $py runs/RV-06/overlay_check.py
-```
+Restore current PYTHONPATH=src,then replay:
 
-Produces per-frame overlays (every fifth frame) and `monitor.json`
-(`lane_image_offset_m`, `lane_map_cte_m`, `lane_difference_m`, confidence,
-validity, reasons, junction flag). Acceptance evidenced: RV-06 "correct sign and
-overlay verified on recorded curves" — report sign agreement on the valid
-frames inside the clip's left and right turns and the mean |difference|. The
-camera mount (1.5 m / 2.0 m from the actor origin) is the A2 rig; if the A1
-capture used a different mount, edit `cal` to match before judging magnitudes.
-"Monitor no longer rebuilds controller route" is evidenced offline by the code
-(no route interface; `tests/unit/test_lane_departure.py`).
+    python scripts/replay_lane_monitor.py --clip runs/RV-06/new-clip --output runs/RV-06/new-monitor
+
+Actual dimensions/FOV/mount/wheel-derived offset are used,not the old assumed
+2.0m camera/Model3 offset for an Audi recording. Every denominator/disagreement
+is retained. Processed display frames/approximate command poses are not pristine
+sensor accuracy/exact acquisition alignment. No-display is not full-HUD timing.
+Actual divider/model disagreement remains visible,not a PASS. This supersedes
+the old inline guessed-rig recipe.
 
 ## 4. TEST-05 — five S3 and five S4 trials
 

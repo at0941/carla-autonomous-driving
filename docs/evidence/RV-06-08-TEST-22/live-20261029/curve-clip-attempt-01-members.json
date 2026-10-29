@@ -1,0 +1,47 @@
+[
+  {
+    "file": "console.log",
+    "bytes": 15067,
+    "sha256": "185d4bda04b29c433ac29d47424d9938aa8f72a1df0396ab39425a311ac4f084"
+  },
+  {
+    "file": "manifest.json",
+    "bytes": 15087,
+    "sha256": "08138fd3d5e09f64975e5980567742403aa1e085e5be12b86254db88b9711ce8"
+  },
+  {
+    "file": "pip-freeze.txt",
+    "bytes": 2214,
+    "sha256": "460f6834fff7d6856e8bc7074e732d379def9509a9eb3f2de092c62728a209c4"
+  },
+  {
+    "file": "recorder-driver.py",
+    "bytes": 20503,
+    "sha256": "56e896fb30e3269aa5c8b47643ab0c4365c5131fb91e8717e882d9f2cd12b8d1"
+  },
+  {
+    "file": "samples.csv",
+    "bytes": 214768,
+    "sha256": "f2bf3a79cae0e58af687da09b3f7dc3a70e6554250010f3a167d1ba25636bae0"
+  },
+  {
+    "file": "source_snapshot.zip",
+    "bytes": 116236,
+    "sha256": "2a926b425a48fdfa4ce97c93a2c6c782160709a474b00407b40e88535ca262cc"
+  },
+  {
+    "file": "summary.json",
+    "bytes": 1113,
+    "sha256": "16b35199a5210ccfec3176c82a2448c1876fa833295646a6cd21b109460b4fce"
+  },
+  {
+    "file": "video.avi",
+    "bytes": 41202380,
+    "sha256": "352cd5f477c50f7faeee1936a3c1922bc3403dad36700becf910fb3fa6ecbc88"
+  },
+  {
+    "file": "video_frames.csv",
+    "bytes": 30488,
+    "sha256": "bce91b09dfa4263c3b5e89c52284795ef77922ac8125ca447b46c3741596560a"
+  }
+]

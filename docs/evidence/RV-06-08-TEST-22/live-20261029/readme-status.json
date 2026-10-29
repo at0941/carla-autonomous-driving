@@ -1,0 +1,9 @@
+{
+  "PR101": "OPEN_GENUINE_REMAINING_CRITERIA",
+  "RV06": "Recorded overlays and conventions produced; actual model road-boundary/ego-lane disagreement retained, not an accuracy PASS",
+  "S0": "5/5 navigation trials PASS, not complete-perception acceptance",
+  "TEST22": "Navigation capture-to-apply passes; warm shadow ends before command application, correctly BLOCKED as final evidence",
+  "S3_S4_S5": "NOT_READY_FINAL_STOP_HOLD_RUNNER_AND_CLEARANCE_NOT_ESTABLISHED",
+  "sensor_mount_source": "Actual recorded800x600/90deg camera atx1.5,z2.4; measured Audi rear axle offset1.256668m",
+  "no_simulator_restart": true
+}

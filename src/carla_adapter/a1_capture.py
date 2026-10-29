@@ -71,7 +71,13 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--smoke-seconds", type=float)
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=2000)
+    parser.add_argument("--no-display", action="store_true",
+                        help="Retain video while suppressing GUI; recorded as diagnostic workload")
     args = parser.parse_args()
+    if not 1 <= args.port <= 65535:
+        parser.error("Port must lie in1..65535")
     root = args.repo.resolve()
     if args.smoke_seconds is not None and (
         not math.isfinite(args.smoke_seconds) or not 0 < args.smoke_seconds <= 120
@@ -101,7 +107,7 @@ def main():
     import cv2
     import torch
 
-    client = carla.Client("127.0.0.1", 2000)
+    client = carla.Client(args.host, args.port)
     client.set_timeout(60)
     world = client.get_world()
     road_map = world.get_map()
@@ -159,6 +165,8 @@ def main():
     manifest = {
         "baseline": "A1 settings on pinned recovered A2 library source",
         "preflight": preflight,
+        "endpoint": dict(host=args.host,port=args.port),
+        "display_enabled": not args.no_display,
         "run_kind": "SMOKE_ONLY"
         if args.smoke_seconds is not None
         else "FULL_A1_SETTINGS_CAPTURE",
@@ -249,7 +257,7 @@ def main():
 
         class ClientProxy:
             def __init__(self, *client_args, **kwargs):
-                self.client = carla.Client(*client_args, **kwargs)
+                self.client = carla.Client(args.host, args.port)
 
             def __getattr__(self, name):
                 return getattr(self.client, name)
@@ -407,11 +415,11 @@ def main():
                 )
                 video_times.flush()
                 video_frames += 1
-            return original_imshow(name, image)
+            return None if args.no_display else original_imshow(name, image)
 
         def observe_waitkey(delay):
             nonlocal quit_requested
-            key = original_waitkey(delay)
+            key = -1 if args.no_display else original_waitkey(delay)
             if key & 0xFF == ord("q"):
                 quit_requested = True
             return key

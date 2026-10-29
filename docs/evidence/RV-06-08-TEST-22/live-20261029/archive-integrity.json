@@ -1,0 +1,38 @@
+[
+  {
+    "archive": "curve-clip-attempt-01.zip",
+    "bytes": 41333744,
+    "sha256": "9d0fb958906fa1615ad7266721c727bc8d1580bf5a87502c5ee911e727f45f3a",
+    "members_verified": 9
+  },
+  {
+    "archive": "monitor-attempt-01.zip",
+    "bytes": 64049836,
+    "sha256": "727613aeddcddf2929dc7049ab9c8dabd04f35852ee69427c51199d0c4838b1a",
+    "members_verified": 117
+  },
+  {
+    "archive": "S0-attempt-01.zip",
+    "bytes": 714711,
+    "sha256": "b0057965c68d2765173f5244e53a1d6387dece831350e4aed98c0de4907e6dd9",
+    "members_verified": 23
+  },
+  {
+    "archive": "warm-shadow-attempt-01.zip",
+    "bytes": 98474,
+    "sha256": "2e67db67957f3b61b62af27aead8cbf0c71ecf90cc1c0e4e9578c18d0e188d76",
+    "members_verified": 14
+  },
+  {
+    "archive": "profile-navigation.zip",
+    "bytes": 71944,
+    "sha256": "d93459dd748dc7cc24459a46c26c204fd7d77f520f91721a4ec5d15f2299c5b4",
+    "members_verified": 3
+  },
+  {
+    "archive": "profile-warm-shadow.zip",
+    "bytes": 71325,
+    "sha256": "c2e98d1168c51f70d4d22d50f58ff3f29b3cdbaf10a2b0ec3c71465152eb5a82",
+    "members_verified": 3
+  }
+]
