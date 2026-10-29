@@ -45,6 +45,9 @@ class ClearanceGuard:
         self._clear_count = 0
         self._clear_since_s: float | None = None
         self._last_time_s: float | None = None
+        self._clear_duration_s = 0.0
+        self.last_clear_count = 0
+        self.last_clear_duration_s = 0.0
 
     @property
     def blocked_latch(self) -> bool:
@@ -58,10 +61,18 @@ class ClearanceGuard:
 
         return self._clear_count
 
+    @property
+    def clear_duration_s(self) -> float:
+        """Current uninterrupted clear interval for per-frame evidence."""
+        return self._clear_duration_s
+
     def invalidate(self) -> None:
         """Discard partial clearance evidence without releasing a blocked latch."""
         self._clear_count = 0
         self._clear_since_s = None
+        self._clear_duration_s = 0.0
+        self.last_clear_count = 0
+        self.last_clear_duration_s = 0.0
 
     def update(
         self,
@@ -84,6 +95,8 @@ class ClearanceGuard:
             raise ValueError("time_s must advance monotonically")
 
         self._last_time_s = time_s
+        self.last_clear_count = 0
+        self.last_clear_duration_s = 0.0
 
         if obstacle_present:
             self._blocked_latch = True
@@ -91,6 +104,7 @@ class ClearanceGuard:
         if not observation_valid or obstacle_present:
             self._clear_count = 0
             self._clear_since_s = None
+            self._clear_duration_s = 0.0
             return False
 
         if not self._blocked_latch:
@@ -102,6 +116,9 @@ class ClearanceGuard:
             self._clear_since_s = time_s
 
         duration_s = time_s - self._clear_since_s
+        self._clear_duration_s = duration_s
+        self.last_clear_count = self._clear_count
+        self.last_clear_duration_s = duration_s
 
         confirmed = (
             self._clear_count >= self.config.clear_frames
@@ -112,5 +129,6 @@ class ClearanceGuard:
             self._blocked_latch = False
             self._clear_count = 0
             self._clear_since_s = None
+            self._clear_duration_s = 0.0
 
         return confirmed

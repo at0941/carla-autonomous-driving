@@ -1,0 +1,152 @@
+{
+  "status": "PLAN_ONLY_NOT_AUTHORIZED_TO_EXECUTE",
+  "trials": [
+    {
+      "scenario": "S1",
+      "trial": 1,
+      "seed": 5308,
+      "scenario_sha256": "938940c899d7236ca86b142d78a0490b471273ff357ea5fbc5a23df96be4cae9",
+      "output": "runs/issue40/S1/trial-01"
+    },
+    {
+      "scenario": "S1",
+      "trial": 2,
+      "seed": 5309,
+      "scenario_sha256": "938940c899d7236ca86b142d78a0490b471273ff357ea5fbc5a23df96be4cae9",
+      "output": "runs/issue40/S1/trial-02"
+    },
+    {
+      "scenario": "S1",
+      "trial": 3,
+      "seed": 5310,
+      "scenario_sha256": "938940c899d7236ca86b142d78a0490b471273ff357ea5fbc5a23df96be4cae9",
+      "output": "runs/issue40/S1/trial-03"
+    },
+    {
+      "scenario": "S1",
+      "trial": 4,
+      "seed": 5311,
+      "scenario_sha256": "938940c899d7236ca86b142d78a0490b471273ff357ea5fbc5a23df96be4cae9",
+      "output": "runs/issue40/S1/trial-04"
+    },
+    {
+      "scenario": "S1",
+      "trial": 5,
+      "seed": 5312,
+      "scenario_sha256": "938940c899d7236ca86b142d78a0490b471273ff357ea5fbc5a23df96be4cae9",
+      "output": "runs/issue40/S1/trial-05"
+    },
+    {
+      "scenario": "S3",
+      "trial": 1,
+      "seed": 5308,
+      "scenario_sha256": "eb43303130c9b5810acf4d4fab12e3b2a8c45fad29ad245ff46f3ebc7edd9629",
+      "output": "runs/issue40/S3/trial-01"
+    },
+    {
+      "scenario": "S3",
+      "trial": 2,
+      "seed": 5309,
+      "scenario_sha256": "eb43303130c9b5810acf4d4fab12e3b2a8c45fad29ad245ff46f3ebc7edd9629",
+      "output": "runs/issue40/S3/trial-02"
+    },
+    {
+      "scenario": "S3",
+      "trial": 3,
+      "seed": 5310,
+      "scenario_sha256": "eb43303130c9b5810acf4d4fab12e3b2a8c45fad29ad245ff46f3ebc7edd9629",
+      "output": "runs/issue40/S3/trial-03"
+    },
+    {
+      "scenario": "S3",
+      "trial": 4,
+      "seed": 5311,
+      "scenario_sha256": "eb43303130c9b5810acf4d4fab12e3b2a8c45fad29ad245ff46f3ebc7edd9629",
+      "output": "runs/issue40/S3/trial-04"
+    },
+    {
+      "scenario": "S3",
+      "trial": 5,
+      "seed": 5312,
+      "scenario_sha256": "eb43303130c9b5810acf4d4fab12e3b2a8c45fad29ad245ff46f3ebc7edd9629",
+      "output": "runs/issue40/S3/trial-05"
+    },
+    {
+      "scenario": "S4",
+      "trial": 1,
+      "seed": 5308,
+      "scenario_sha256": "97694513184c68dddb6cdc43cba8993913244be71ebe3e62ce7ced051a6ec8fc",
+      "output": "runs/issue40/S4/trial-01"
+    },
+    {
+      "scenario": "S4",
+      "trial": 2,
+      "seed": 5309,
+      "scenario_sha256": "97694513184c68dddb6cdc43cba8993913244be71ebe3e62ce7ced051a6ec8fc",
+      "output": "runs/issue40/S4/trial-02"
+    },
+    {
+      "scenario": "S4",
+      "trial": 3,
+      "seed": 5310,
+      "scenario_sha256": "97694513184c68dddb6cdc43cba8993913244be71ebe3e62ce7ced051a6ec8fc",
+      "output": "runs/issue40/S4/trial-03"
+    },
+    {
+      "scenario": "S4",
+      "trial": 4,
+      "seed": 5311,
+      "scenario_sha256": "97694513184c68dddb6cdc43cba8993913244be71ebe3e62ce7ced051a6ec8fc",
+      "output": "runs/issue40/S4/trial-04"
+    },
+    {
+      "scenario": "S4",
+      "trial": 5,
+      "seed": 5312,
+      "scenario_sha256": "97694513184c68dddb6cdc43cba8993913244be71ebe3e62ce7ced051a6ec8fc",
+      "output": "runs/issue40/S4/trial-05"
+    },
+    {
+      "scenario": "S5",
+      "trial": 1,
+      "seed": 5308,
+      "scenario_sha256": "2f6fc530c76fcba71120c2d6ccf410951ede6779d1cbd3a84fc2f91d0301206c",
+      "output": "runs/issue40/S5/trial-01"
+    },
+    {
+      "scenario": "S5",
+      "trial": 2,
+      "seed": 5309,
+      "scenario_sha256": "2f6fc530c76fcba71120c2d6ccf410951ede6779d1cbd3a84fc2f91d0301206c",
+      "output": "runs/issue40/S5/trial-02"
+    },
+    {
+      "scenario": "S5",
+      "trial": 3,
+      "seed": 5310,
+      "scenario_sha256": "2f6fc530c76fcba71120c2d6ccf410951ede6779d1cbd3a84fc2f91d0301206c",
+      "output": "runs/issue40/S5/trial-03"
+    },
+    {
+      "scenario": "S5",
+      "trial": 4,
+      "seed": 5311,
+      "scenario_sha256": "2f6fc530c76fcba71120c2d6ccf410951ede6779d1cbd3a84fc2f91d0301206c",
+      "output": "runs/issue40/S5/trial-04"
+    },
+    {
+      "scenario": "S5",
+      "trial": 5,
+      "seed": 5312,
+      "scenario_sha256": "2f6fc530c76fcba71120c2d6ccf410951ede6779d1cbd3a84fc2f91d0301206c",
+      "output": "runs/issue40/S5/trial-05"
+    }
+  ],
+  "pedestrian": "S2 deferred, no pedestrian operational admission",
+  "blockers": [
+    "Validated dense-depth error/coverage support not supplied",
+    "Protected swept-volume geometry support not supplied",
+    "Current admission scope excludes removal/resume"
+  ],
+  "retain_failed_runs": true
+}

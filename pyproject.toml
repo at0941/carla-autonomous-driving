@@ -103,3 +103,7 @@ ignore = ["E501"]
 "scripts/verify_scenarios.py" = ["TID251"]
 "tests/unit/test_scenario_events.py" = ["TID251"]
 "tests/unit/test_scenario_world.py" = ["TID251"]
+
+"tests/unit/test_stop_resume_trial.py" = ["TID251"]
+
+"scripts/audit_issue40_depth.py" = ["TID251"]

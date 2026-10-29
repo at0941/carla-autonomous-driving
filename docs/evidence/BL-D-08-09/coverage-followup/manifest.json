@@ -1,0 +1,56 @@
+{
+  "live-matrix-plan.json": {
+    "sha256": "e609763710035a42ffc43a3878f6e68aad1dacb5d01dece9ba97bb51041ef598",
+    "bytes": 4590
+  },
+  "reproduce-synthetic-trace.py.txt": {
+    "sha256": "3e490108fc49f73e020851eb5d8f1df064aee7a0c460a376a6f0b8ddc2c6285b",
+    "bytes": 1875
+  },
+  "review.json": {
+    "sha256": "f3336c6763d53157d7d3c9cd4a32cb7e2cc245f42fda641f0972adb8124b8642",
+    "bytes": 4369
+  },
+  "source-inventory.json": {
+    "sha256": "57f52d642e1b00054db8f733880a8b2a8094b3f19f39ef88a0ce056593c51c39",
+    "bytes": 12378
+  },
+  "synthetic-state-trace.json": {
+    "sha256": "655fa9ec7d04cd8de5911d013246f64491f3dd9c5a1dfdf0931d466268c99600",
+    "bytes": 12597
+  },
+  "validation-logs.zip": {
+    "sha256": "4edcad649d797ffd8a01ccc4a6ef99eaaf158821affbda787744bb282e17772c",
+    "bytes": 33724,
+    "members": {
+      "admission.log": {
+        "sha256": "7cee324ffe244c46d99d1a65f28beb906799ae74593b4ae61c19f680e505dc56",
+        "bytes": 537
+      },
+      "boundary.log": {
+        "sha256": "098638e525e9bbd415e0dc51cc9d7890d3e0daed1d9b06aa556f8ac7f3fdad8a",
+        "bytes": 86
+      },
+      "focused.log": {
+        "sha256": "0646fcad1bf852e3675c117bd9d50e3c8abfa6f6cfc06fa6f0a60d690c655267",
+        "bytes": 17329
+      },
+      "pytest.log": {
+        "sha256": "2599c7f93d2cfe6e4b979be9f560e54b2b235c0f1b815fd32ade529ecf7e4b8c",
+        "bytes": 35277
+      },
+      "pytest.xml": {
+        "sha256": "20730fb18109e465247196e2390c40c5676b7b7dc9b993371663ea414734a22e",
+        "bytes": 160534
+      },
+      "ruff.log": {
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 19
+      },
+      "sphinx.log": {
+        "sha256": "11ef6cd3f6d7a93724058eb9262cd38d7831e5316f23cc844fea482dda4b0ec1",
+        "bytes": 6886
+      }
+    }
+  }
+}

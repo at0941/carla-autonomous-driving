@@ -1,0 +1,53 @@
+{
+  "status": "BLOCKED_UNOBSERVABLE_REQUIRED_REGION_AND_UNSUPPORTED_DENSE_ERROR_BOUND",
+  "tests": {
+    "issue40": "49 passed (including 4 new audit regressions)",
+    "focused": "199 passed, 4 admission failures",
+    "full": "961 passed, 10 source/provenance/admission failures, 1 skipped, 3 subtests passed",
+    "negative_admission_cases_passed": [
+      "test_candidate_remains_rejected",
+      "test_modified_frozen_values_rejected[cruise_speed_mps-4.5]",
+      "test_modified_frozen_values_rejected[deceleration_mps2-1.6]",
+      "test_modified_frozen_values_rejected[response_budget_s-1.0]",
+      "test_modified_frozen_values_rejected[stop_margin_m-5.9]",
+      "test_changed_binding_or_broadened_scope_rejected[issue41_runner_scope_sha256-0000000000000000000000000000000000000000000000000000000000000000]",
+      "test_changed_binding_or_broadened_scope_rejected[issue41_runner_source_revision-0000000000000000000000000000000000000000]",
+      "test_changed_binding_or_broadened_scope_rejected[operational_scope-Pedestrian/general obstacle operation]",
+      "test_changed_binding_or_broadened_scope_rejected[admitted_profile-pedestrian_and_general_obstacles]",
+      "test_modified_config_outside_freeze_is_also_bound",
+      "test_bound_source_inventory_rejected_on_drift[changed]",
+      "test_bound_source_inventory_rejected_on_drift[missing]",
+      "test_bound_source_inventory_rejected_on_drift[added]",
+      "test_bound_auxiliary_config_change_rejected",
+      "test_bad_record_config_checksum_rejected",
+      "test_refreshed_checksum_cannot_override_frozen_value_record",
+      "test_wrong_runner_record_hash_rejected",
+      "test_duplicate_json_keys_rejected",
+      "test_unregistered_config_copy_is_rejected",
+      "test_pr104_binding_rejects_post_pr98_inventory",
+      "test_pr98_scenario_inventory_still_rejects_drift[changed]",
+      "test_pr98_scenario_inventory_still_rejects_drift[missing]",
+      "test_pr98_scenario_inventory_still_rejects_drift[added]"
+    ]
+  },
+  "ruff": "PASS",
+  "boundary": "PASS: AST and 85 core modules",
+  "sphinx": "PASS",
+  "diff_check": "PASS",
+  "production_admission": "REJECTED: Admitted source inventory mismatch; unchanged binding",
+  "source_fingerprint": "0b85c04b1f21ae140fad30a655a0f24f4f059e97de6cc76f84028be201796b3c",
+  "source_fingerprint_kind": "Diagnostic under existing first-stop-only scope, NOT resume approval",
+  "config_identity": "2903124878485c8030e160f3598c381bf0197329f79d74773d84048a96c2e9ef",
+  "config_file_sha256": "a4b5e669f9426db24d42d9a1d20114981c95bb15302af006b1196044696fe187",
+  "source_script_sha256": "395a8fd13be2e1f6a8a1facf5ffe5adc6ef6af0d10ab161ef6c7aeb1bcfa00ce",
+  "source_test_sha256": "34d627f98e4ffb3440e6e90a9d99e3b9a6f5663cc7ce61e4732960fce4291d59",
+  "frozen_values_unchanged": {
+    "cruise_speed_mps": 4.0,
+    "deceleration_mps2": 1.497566177392398,
+    "response_budget_s": 0.9500000052154064,
+    "stop_margin_m": 6.0
+  },
+  "carla_started": false,
+  "required_next_step": "A supported observable sensor/clearance-domain design; unchanged-rig calibration alone cannot resolve the FOV counterexample",
+  "calibration_only_command_capable_of_resolving_required_visibility": null
+}

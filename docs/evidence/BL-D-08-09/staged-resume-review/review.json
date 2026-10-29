@@ -1,0 +1,37 @@
+{
+  "status": "NO_POSITIVE_RESUME_CERTIFICATE_FROM_CURRENT_INPUTS",
+  "origin_of_full_volume_contract": "branch implementation assumption, not issue40 or admitted requirement",
+  "frozen_values": {
+    "cruise_speed_mps": 4.0,
+    "deceleration_mps2": 1.497566177392398,
+    "response_budget_s": 0.9500000052154064,
+    "stop_margin_m": 6.0
+  },
+  "timestep_s": 0.05,
+  "command_ttl_s": 0.1,
+  "maximum_observation_age_s": 0.5,
+  "first_target_from_zero_mps": 0.05,
+  "target_times_tick_m": 0.0025000000000000005,
+  "target_times_tick_is_physical_displacement_bound": false,
+  "conditional_response_and_braking_m": 0.048334687915226125,
+  "stopped_speed_definition_mps": 0.1,
+  "conditional_residual_stop_distance_at_stopped_threshold_m": 0.09833875113936384,
+  "conditional_required_prefix_with_margin_m": 6.048334687915226,
+  "known_supported_prefix_m": null,
+  "safe_cap_without_supported_prefix_mps": 0.0,
+  "target_rate_is_hard_physical_acceleration_bound": false,
+  "issue40_requires_this_full_height_volume": false,
+  "different_sensor_arrangement_proven_necessary": false,
+  "missing_premises": [
+    "Positive support for the portion actually traversed, not only a disconnected look-ahead ROI",
+    "A validated inference/operating-domain rule connecting observable evidence to that prefix",
+    "Physical response/displacement bound if a probing-speed certificate is claimed"
+  ],
+  "prohibited_substitutions": [
+    "Obstacle surface range is not a free-space prefix certificate",
+    "Track disappearance is not clearance",
+    "Stationary target does not prove no new near-field occupant",
+    "Command target is not measured physical speed"
+  ],
+  "conclusion": "Reject blind staged motion from current evidence; do not infer that the issue itself mandates sensor relocation"
+}

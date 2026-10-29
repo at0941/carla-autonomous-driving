@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-27",
+  "timezone": "Australia/Sydney",
+  "status": "BLOCKED_UNSUPPORTED_DENSE_DEPTH_UNCERTAINTY_AND_COVERAGE",
+  "base_revision": "ae6a83d6ba54cbc09121a326bb5e95f6740970d4",
+  "current_tree_fingerprint_under_existing_first_stop_scope": "0b85c04b1f21ae140fad30a655a0f24f4f059e97de6cc76f84028be201796b3c",
+  "prior_intermediate_fingerprint": "bc31e2b1819ce31f5f23519957aae4a32431dd3b276129e8c02a7e04e7f302eb",
+  "admitted_loader_fingerprint": "bb8f19fedc92a330b90ee090a928bd836612390019104d823a44482ff242203d",
+  "fingerprint_status": "DIAGNOSTIC_NOT_APPROVED; first-stop-only scope cannot certify new resume behavior",
+  "config_identity_sha256": "2903124878485c8030e160f3598c381bf0197329f79d74773d84048a96c2e9ef",
+  "config_file_sha256": "a4b5e669f9426db24d42d9a1d20114981c95bb15302af006b1196044696fe187",
+  "frozen_values_unchanged": {
+    "cruise_speed_mps": 4.0,
+    "deceleration_mps2": 1.497566177392398,
+    "response_budget_s": 0.9500000052154064,
+    "stop_margin_m": 6.0
+  },
+  "production_defaults": {
+    "axial_error_bound_m": null,
+    "protected_height_support": "explicit; absent is unsupported",
+    "ground_fallback": "never clearance",
+    "max_depth_m": 25
+  },
+  "external_prerequisite": "Applicable dense-depth uncertainty and pixel/occlusion coverage support, with observable measured protected geometry. TEST13 medians/target boxes are not this bound.",
+  "runtime_status": "Conditional components and recorder implemented; complete admitted executable live runner not claimed",
+  "calibration_sources": {
+    "docs/evidence/TEST-13/depth_calibration.json": {
+      "sha256": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f",
+      "scope": "convention/target-box accuracy, not dense free-space certification"
+    },
+    "docs/evidence/TEST-13/depth_analysis.json": {
+      "sha256": "0ccfc2a96f48312d0e1b699f767409682aa3889bc2140f9789e2ed3018e406ea",
+      "scope": "convention/target-box accuracy, not dense free-space certification"
+    }
+  },
+  "validation": {
+    "new_issue40_tests": "45 passed",
+    "focused": "248 passed, 5 expected source-admission/provenance failures",
+    "full": "957 passed, 10 source-admission/provenance failures, 1 skipped, 3 subtests passed",
+    "negative_admission_tests": [
+      "test_candidate_remains_rejected",
+      "test_modified_frozen_values_rejected[cruise_speed_mps-4.5]",
+      "test_modified_frozen_values_rejected[deceleration_mps2-1.6]",
+      "test_modified_frozen_values_rejected[response_budget_s-1.0]",
+      "test_modified_frozen_values_rejected[stop_margin_m-5.9]",
+      "test_changed_binding_or_broadened_scope_rejected[issue41_runner_scope_sha256-0000000000000000000000000000000000000000000000000000000000000000]",
+      "test_changed_binding_or_broadened_scope_rejected[issue41_runner_source_revision-0000000000000000000000000000000000000000]",
+      "test_changed_binding_or_broadened_scope_rejected[operational_scope-Pedestrian/general obstacle operation]",
+      "test_changed_binding_or_broadened_scope_rejected[admitted_profile-pedestrian_and_general_obstacles]",
+      "test_modified_config_outside_freeze_is_also_bound",
+      "test_bound_source_inventory_rejected_on_drift[changed]",
+      "test_bound_source_inventory_rejected_on_drift[missing]",
+      "test_bound_source_inventory_rejected_on_drift[added]",
+      "test_bound_auxiliary_config_change_rejected",
+      "test_bad_record_config_checksum_rejected",
+      "test_refreshed_checksum_cannot_override_frozen_value_record",
+      "test_wrong_runner_record_hash_rejected",
+      "test_duplicate_json_keys_rejected",
+      "test_unregistered_config_copy_is_rejected",
+      "test_pr104_binding_rejects_post_pr98_inventory",
+      "test_pr98_scenario_inventory_still_rejects_drift[changed]",
+      "test_pr98_scenario_inventory_still_rejects_drift[missing]",
+      "test_pr98_scenario_inventory_still_rejects_drift[added]"
+    ],
+    "negative_admission_pass_count": 23,
+    "positive_admission": "FAIL CLOSED: Admitted source inventory mismatch; binding unchanged",
+    "ruff": "PASS",
+    "boundary": "PASS: AST and 85 simulator-blocked core imports",
+    "sphinx": "PASS",
+    "git_diff_check": "PASS",
+    "synthetic_state_samples": 40,
+    "live": "NOT RUN; CARLA intentionally OFF"
+  },
+  "archive_sha256": "4edcad649d797ffd8a01ccc4a6ef99eaaf158821affbda787744bb282e17772c"
+}

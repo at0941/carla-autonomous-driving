@@ -1,0 +1,36 @@
+"""Reproduce synthetic traces from asserted regression fixtures; no CARLA."""
+import importlib.util
+import json
+from pathlib import Path
+from autonomy.obstacle_policy import TrackedGovernancePolicy
+root = Path.cwd()
+rows = []
+case = "real_filter_and_conditional_depth_coverage"
+original = TrackedGovernancePolicy.evaluate
+def recorded(self, frame, batch, **kwargs):
+    command = original(self, frame, batch, **kwargs)
+    coverage = getattr(self.observation_provider, "last_coverage", None)
+    rows.append(dict(case=case, sim_time_s=frame.sim_time_s, behaviour=self.behaviour,
+                     valid=self.observation_valid, target_mps=self.last_target_mps,
+                     clear_count=self.guard.last_clear_count,
+                     clear_duration_s=self.guard.last_clear_duration_s,
+                     coverage_reason=None if coverage is None else coverage.reason,
+                     throttle=command.throttle, brake=command.brake))
+    return command
+def load(name, filename):
+    spec = importlib.util.spec_from_file_location(name, root / filename)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+TrackedGovernancePolicy.evaluate = recorded
+try:
+    m = load("coverage_fixture", "tests/unit/test_clearance_coverage.py")
+    m.test_real_filter_expiry_needs_new_depth_coverage_then_full_hysteresis()
+    case = "explicit_state_contract"
+    m = load("state_fixture", "tests/unit/test_stop_hold_resume.py")
+    m.test_cruise_stop_hold_resume_cruise(m.rig.__wrapped__())
+finally:
+    TrackedGovernancePolicy.evaluate = original
+output = root / "docs/evidence/BL-D-08-09/coverage-followup/synthetic-state-trace.json"
+output.write_text(json.dumps(dict(kind="SYNTHETIC_NOT_LIVE_OR_ADMITTED", rows=rows), indent=2)+"\n")
+print(f"Reproduced {len(rows)} synthetic policy samples; fixture assertions passed")

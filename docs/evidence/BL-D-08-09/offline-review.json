@@ -1,0 +1,72 @@
+{
+  "date": "2026-10-27",
+  "timezone": "Australia/Sydney",
+  "status": "BLOCKED_IMPLEMENTATION_AND_LIVE_EVIDENCE",
+  "base_revision": "ae6a83d6ba54cbc09121a326bb5e95f6740970d4",
+  "production_changes": {
+    "src/autonomy/obstacle_policy.py": {
+      "admitted_sha256": "03de571deee9fb1a73a18e534b9f9a65b8824050c49e22e8caafd5f0f8076012",
+      "current_sha256": "0e89796470d6427e4bdcb205ca02224b21849b63ade8f07e485422c45708447f"
+    }
+  },
+  "old_loader_scope_sha256": "bb8f19fedc92a330b90ee090a928bd836612390019104d823a44482ff242203d",
+  "proposed_inventory_under_existing_first_stop_only_scope_sha256": "bc31e2b1819ce31f5f23519957aae4a32431dd3b276129e8c02a7e04e7f302eb",
+  "scope_warning": "Inventory diagnostic only. Existing first-stop-only scope does not authorize removal/resume. No binding or admission record updated.",
+  "frozen_values_unchanged": {
+    "cruise_speed_mps": 4.0,
+    "deceleration_mps2": 1.497566177392398,
+    "response_budget_s": 0.9500000052154064,
+    "stop_margin_m": 6.0
+  },
+  "clearance_defaults": {
+    "clear_frames": 5,
+    "clear_duration_s": 0.4,
+    "tuning": "Existing defaults; not measured resume tuning"
+  },
+  "blockers": [
+    "No production positive sensor-clearance provider on canonical main",
+    "No integrated perception-driven S1/S4/S5 removal/resume runner on canonical main",
+    "Changed runtime invalidates current admission and BL-D-06 runtime hash comparison",
+    "Repeated physical stop/HOLD/removal/resume evidence not collected; CARLA intentionally off",
+    "S2 pedestrian operational admission remains deferred"
+  ],
+  "validation": {
+    "new_state_tests": "19 passed",
+    "focused": "221 passed, 1 failed (strict source admission)",
+    "full_pytest": "931 passed, 10 failed, 1 skipped, 3 subtests passed",
+    "failures": "5 BL-D-06 runtime provenance checks; 4 G1 source/admission checks; 1 frozen entry-point check",
+    "ruff": "PASS",
+    "simulator_boundary": "PASS: AST and 84 core imports",
+    "sphinx": "PASS",
+    "raw_logs_unedited": true,
+    "production_admission": "REJECTED as required: Admitted source inventory mismatch",
+    "git_diff_check": "PASS (working and cached)"
+  },
+  "log_archive_sha256": "e4644cf7d2217fb4984e03446e72a0c18639aa3258e168b900baed1becb65ae4",
+  "log_members": {
+    "admission.log": {
+      "sha256": "7cee324ffe244c46d99d1a65f28beb906799ae74593b4ae61c19f680e505dc56",
+      "bytes": 537
+    },
+    "boundary.log": {
+      "sha256": "60b1cf66c75ec8fd3fb92749549682b540b90c7e8dd7316c07a9cb464bdd66d9",
+      "bytes": 86
+    },
+    "focused.log": {
+      "sha256": "b4fa943ca13e8c1a6fe3356fc5fd7b6f8f34230f59a0f6fec050dbf9dfc8eecf",
+      "bytes": 5371
+    },
+    "pytest.log": {
+      "sha256": "a389627acb3f0ff9fc9e1bdcff658c06b88cbaf2e8a8b5ee9d7427d56da98634",
+      "bytes": 34878
+    },
+    "ruff.log": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "sphinx.log": {
+      "sha256": "71e329d99c6845532f32e94bea908bd275d3a6ec6badf9613cec31121d65f951",
+      "bytes": 6747
+    }
+  }
+}
