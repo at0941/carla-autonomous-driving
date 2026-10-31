@@ -20,6 +20,11 @@ host endpoint is environment-specific; no map/rig/model is silently substituted.
 Observe uses the measured 640x360 RGB-D rig and validated #115 LiDAR; navigation
 uses the existing mission's RGB 320x180 navigation profile, explicitly separate.
 
+The verified local detector uses the existing exact-frame asynchronous worker,
+submitted before other sensor work, with at most a 10 ms availability poll and
+no stale/earlier-frame substitution. Pending/failed/late work is UNKNOWN/HOLD.
+Startup worker outputs are discarded while physically braked.
+
 LiDAR CPU work runs in one spawned CPU-only worker. Only a completed result from
 the exact current frame can enter fusion; pending/busy work immediately gives
 UNKNOWN/HOLD, with no backlog, stale reuse or deadline extension. Same-frame

@@ -119,6 +119,17 @@ Why: Keep frame, detector and command contracts independent of the world impleme
 
 Declared public classes/functions: ``frozen_governor_config``, ``baseline_operational_stack``.
 
+autonomy/bounded_local_detector.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Bounded local inference using the existing exact-frame detector worker.
+
+Why: Keep frame, detector and command contracts independent of the world implementation.
+
+Declared public classes/functions: ``BoundedLocalDetector``.
+
 autonomy/control_cycle.py
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 

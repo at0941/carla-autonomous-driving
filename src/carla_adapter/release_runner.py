@@ -17,6 +17,7 @@ from pathlib import Path
 
 from autonomy.admission import load_admitted_baseline, source_inventory
 from autonomy.baseline_operation import frozen_governor_config
+from autonomy.bounded_local_detector import BoundedLocalDetector
 from autonomy.interfaces import LaneGraph
 from autonomy.joined_lidar import JoinedLidarSource
 from autonomy.lidar_fusion import FusedObservationProvider, LidarCorridorSource
@@ -224,11 +225,28 @@ def execute(root, baseline, config, args, report):
             hold_startup_brake(adapter, client, .1)
         lidar.reset(episode_id=episode)
         journal.write(dict(event="lidar_warmup_discarded", calls=2))
+        local_detector = BoundedLocalDetector(loop.cycle.stack.stack.detector,
+            episode_id=episode, budget_s=freeze["operational_gate"]["max_step_wall_s"],
+            poll_s=config["local_inference_poll_budget_s"])
+        hold_startup_brake(adapter, client, .1)
+        local_detector.warm_up(loop._capture(warmup=True))
+        hold_startup_brake(adapter, client, .1)
+        journal.write(dict(event="local_worker_warmup_discarded", calls=1))
+        loop.cycle.stack.stack.detector = local_detector
+        loop.frame_inputs = (local_detector.submit, *loop.frame_inputs)
         report.update(site=site, live_acceptance=False, applied_mode="FULL_BRAKE_ONLY", cycles=0)
         for _ in range(args.frames):
             result = loop.step()
             if result.packet.command.throttle != 0 or result.packet.command.brake != 1:
                 raise RuntimeError("Parked-only invariant violated")
+            work = local_detector.worker.work
+            completed = work is not None and work.done.is_set()
+            journal.write(dict(event="local_inference_status", frame_id=result.packet.source_frame_id,
+                accepted_for_decision=local_detector.last_valid,
+                source_frame_id=work.frame.frame_id if work is not None else None,
+                completed_monotonic_s=work.completed if completed else None,
+                error=work.error if completed else None,
+                batch=asdict(work.result) if completed and work.result is not None else None))
             current_policy = lidar.last_report_frame == result.packet.source_frame_id
             journal.write(dict(event="lidar_join_status", frame_id=result.packet.source_frame_id,
                                query_frame_id=lidar.last_report_frame, reason=lidar.last_reason,

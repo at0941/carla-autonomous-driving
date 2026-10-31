@@ -5,7 +5,7 @@
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
-  "final_change_review": "AI-assisted decision timestamp, current-frame fused/track status logging, and conservative broad-phase tolerance regression; no control/expiry/admission broadening; human review PENDING.",
+  "final_change_review": "AI-assisted composition of existing exact-frame AsyncDetector for verified local model; bounded 10 ms poll inside unchanged 100 ms cycle; absent/late data UNKNOWN/HOLD; human review PENDING.",
   "admitted_profile": "stationary_vehicle_g2_only",
   "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
   "frozen_values": {
@@ -54,6 +54,7 @@
         "src/autonomy/__init__.py": "9c653f5d4f2b4bf7d601cc5535436125ccd8d4a61c4f682a0a748bff2f1ded77",
         "src/autonomy/admission.py": "ed3e7e7a2357636f155bd6484d299f359beaf79bbe65ea507346ef261a027824",
         "src/autonomy/baseline_operation.py": "fb8b4b03f8b03cb68656529d637cf60ad616c518c40cf4b7b67b3dac0a298da5",
+        "src/autonomy/bounded_local_detector.py": "1b259f6b963b7631a7b9b541ec0b833414b072de86f2f1d8f50a43e4dc04a62a",
         "src/autonomy/control_cycle.py": "0d53ecd2b0d5c96bad5bd59a9a07a81c9cb439996d3c97bf5489a02dcf958ead",
         "src/autonomy/detector_contracts.py": "96ca1c33babb9eafd4dc8cf885ff15722f483b12d7b2bffeb10eb3c846a0aee2",
         "src/autonomy/freshness.py": "fd11d2ceda67eb9675031569a90c6abc1ed3f3e1f0e9ae78fe3f48394c2977f8",
@@ -84,7 +85,7 @@
         "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
         "src/carla_adapter/lidar.py": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
         "src/carla_adapter/longitudinal.py": "43198304502eb607d929efcebb47a5e07157d272deacf5221449e72562e03802",
-        "src/carla_adapter/release_runner.py": "b5058f6be4430d65d11169d8b9e35d20544142dcbe81ee7d94cfec92b16fba36",
+        "src/carla_adapter/release_runner.py": "cd85b3bc0707c41a797fc29088d9f40c559379b22bce6e857494df2c55d1709e",
         "src/carla_adapter/rgbd_control_loop.py": "aed2cb67c14568e17444992f0b52d5347ccf63753795d7aee63f7ed4c7c46df8",
         "src/carla_adapter/s0_runner.py": "f25eb879515d66d47fa7e67fb83ac9a555824d577dab6479778860b98c664542",
         "src/carla_adapter/scenario_verification.py": "03a5e1b72105476a07c9007f34fb4b3c599fe66a21a56a132f34b579cde3bbd2",
@@ -199,7 +200,7 @@
         "configs/lidar_issue40.json": "5e7dd673b6d279bfb8307dd75975c9e86f68a4e68fbba0dec164768aedd7cd8e",
         "configs/models.yaml": "a8e1a7956ed5646593167694264235dcd106c4d4eb4cb0cf97f4527191117533",
         "configs/parking_p1.json": "ba4f08fb57cc3f186c990c0b215f0ded8c9992f8ea4957c1b5d9dd3bb4b47f07",
-        "configs/release_demo.json": "fad5253ae31d1b66c8874d637ab2818af23e6bb542276d435a266a8e5d148c4b",
+        "configs/release_demo.json": "cf57e314ce51c8698b79017608361c68e7884af952b825865c0cc85898f514ab",
         "configs/reproduction.json": "20a6bdd82da79a3bb77a92ca9437d70ba38169358721741274be61227fbdad05",
         "configs/routes/town10hd_baseline_v1.json": "ceb97ada3abef563c12bbcc15395f6fc272e0e4c90795a7e147eab0835325bf2",
         "configs/scenarios/S1.json": "938940c899d7236ca86b142d78a0490b471273ff357ea5fbc5a23df96be4cae9",
@@ -217,7 +218,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "133e654425297a1c186fcc06bba15c3c8392056908519c81df006a8e9a3d6019"
+      "scope_sha256": "c88f0ef43eb2216adca3b29ee3f2713a024384d1e413e1b7d01416e75476873f"
     },
     "issue41_runner": {
       "kind": "issue41_runner",
