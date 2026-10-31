@@ -56,13 +56,15 @@
   "diagnostic_isolation": "spawned CPU process",
   "live_diagnostic_hud_enabled": false,
   "live_diagnostic_hud_disabled_reason": "Full live HUD workload did not meet unchanged 100 ms watchdog on this host; offline/recorded snapshots only.",
-  "local_inference_poll_budget_s": 0.04,
+  "local_inference_poll_budget_s": 0.025,
   "local_inference_execution": "bounded exact-frame worker; pending/late/failed work is UNKNOWN/HOLD",
   "lidar_poll_budget_s": 0.01,
-  "dispatch_reserve_s": 0.02,
+  "dispatch_reserve_s": 0.04,
   "parked_target_distance_m": 20,
   "parked_target_scope": "explicit --target only; stationary sensor demonstration, not moving-stop acceptance",
-  "dispatch_reserve_reason": "CPU inference no longer competes with the renderer; all sensor and worker joins stop at capture+80 ms, preserving 20 ms within unchanged 100 ms watchdog for policy/copies/ack.",
-  "local_inference_device": "cpu",
-  "local_inference_device_scope": "Explicit parked presentation profile, same weights/thresholds; avoids contention with CARLA renderer. Historical cuda:0 first-stop performance envelope is not re-admitted."
+  "dispatch_reserve_reason": "All sensor/worker joins stop at capture+60 ms; reserve 40 ms within unchanged 100 ms watchdog for measured policy/copies/ack and scheduling.",
+  "local_inference_device": "cuda:0",
+  "local_inference_device_scope": "Same CUDA detector as frozen provenance. CPU attempt retained but did not fix renderer jitter.",
+  "server_launch_arguments": "-dx11 -windowed -ResX=640 -ResY=360 -quality-level=Low -nosound",
+  "server_launch_scope": "Existing docs/carla_rgb_readback_fix.md renderer profile; spectator-window resolution changes, sensor identities unchanged. No first-stop admission."
 }
