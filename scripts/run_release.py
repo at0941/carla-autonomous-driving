@@ -14,16 +14,29 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", nargs="?", default="demo",
                         choices=("demo", "parking", "lidar", "wayfinder", "weather",
-                                 "faults", "service"))
+                                 "faults", "service", "observe"))
     parser.add_argument("--output", type=Path, default=ROOT / "runs/release")
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/detect")
+    parser.add_argument("--execute", action="store_true", help="observe only: connect to an already running server")
+    parser.add_argument("--hud", action="store_true", help="observe only: optional diagnostics")
+    parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args(argv)
+    if args.execute and args.mode != "observe":
+        parser.error("--execute is only supported by parked observe mode")
     config = json.loads((ROOT / "configs/release_demo.json").read_text())
     if config["live_motion_admission"] != "NOT_GRANTED_BY_THIS_CONFIGURATION":
         parser.error("Release workflow cannot grant live motion admission")
     output = args.output.resolve()
     if output.exists():
         parser.error("Choose a new output directory to preserve previous evidence")
+    if args.mode == "observe":
+        command = [sys.executable, "-m", "carla_adapter.release_runner", "--output", str(output),
+                   "--host", args.host]
+        if args.execute:
+            command.append("--execute")
+        if args.hud:
+            command.append("--hud")
+        return subprocess.call(command, cwd=ROOT)
     if args.mode == "demo":
         from sim_harness.release_demo import run_demo
         summary = run_demo(output)

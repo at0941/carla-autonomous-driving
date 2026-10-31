@@ -65,3 +65,28 @@ The historical PR98 test now checks its original PR104 invariants separately fro
 the active full inventory and fingerprint rather than requiring all future
 production bytes to equal a historical branch. Negative drift probes remain.
 New AI-assisted work is proposed, not accepted: human review is PENDING.
+
+## Canonical parked live entry point — NOT RUN in this pass
+
+```bash
+PYTHONPATH=src python -m carla_adapter.release_runner --output runs/release/preflight-01
+# Only in the later authorized live session, with an already running empty server:
+PYTHONPATH=src python -m carla_adapter.release_runner --execute --hud --host 172.28.176.1 --output runs/release/parked-01
+```
+
+The default performs offline identity preflight and never connects. Explicit
+execution requires matching 0.9.16 client/server, measured Town10HD_Opt OpenDRIVE,
+empty world/exclusive tick owner, frozen RGB-D calibration and validated LiDAR.
+It builds the admitted baseline stack, joins both sensors, runs the actual local
+YOLO/tracker, fused policy, route controller, wayfinder and optional lane/semantic
+HUD. `ParkedStack` forces zero steering/throttle and full brake on every packet
+without extending expiry. Watchdog and acknowledged application remain active.
+Every tick verifies the ego is stopped; failures brake and terminate with retained
+failure evidence. Raw RGB-D, LiDAR bytes/metadata, diagnostic images and cycle
+journals are retained. It restores owned resources/settings on exit.
+
+This is a parked composition smoke/measurement profile, not a driving mission or
+new first-stop admission. It cannot demonstrate target-induced stopping, route
+completion, positive clearance or RESUME. Full HUD map-CTE comparison is marked
+unavailable in this parked profile rather than guessed. Actual live execution,
+transport timing and cleanup observation remain NOT_RUN until the later session.

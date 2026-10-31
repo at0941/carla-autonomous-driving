@@ -1,0 +1,220 @@
+"""Parked full-stack release composition; default is offline preflight only.
+
+--execute connects to an already running simulator. It never launches CARLA.
+Every operational packet is forced to full brake before the shared dispatch
+boundary. This profile grants neither motion admission nor first-stop PASS.
+"""
+
+import argparse
+import hashlib
+import json
+import time
+import uuid
+from contextlib import ExitStack
+from dataclasses import asdict, replace
+from pathlib import Path
+
+from autonomy.admission import load_admitted_baseline, source_inventory
+from autonomy.baseline_operation import frozen_governor_config
+from autonomy.interfaces import LaneGraph
+from autonomy.lidar_fusion import FusedObservationProvider, LidarCorridorSource
+from autonomy.obstacle_policy import TrackedGovernancePolicy
+from autonomy.route_controller import RouteController
+from autonomy.surface_provider import TrackedSurfaceProvider
+from carla_adapter.first_stop_runner import frozen_route_scene, hold_startup_brake
+from carla_adapter.lidar import LidarCapture, LidarRig
+from carla_adapter.rgbd_control_loop import CycleJournal, LidarFrameInput, create_baseline_rgbd_loop
+from carla_adapter.sensors import CameraRig, RGBDCapture
+from carla_adapter.vehicle import FixedVehicleAdapter
+from carla_adapter.world import SynchronousWorldSession, WorldTiming
+from navigation_control.types import ControlCommand, ControllerConfig
+from obstacle_perception.box_depth import DepthPolicy
+from obstacle_perception.lidar_obstacles import EgoRoutePose
+from obstacle_perception.tracking import TrackDepthFilter, TrackPolicy
+from planning.corridor import RouteGeometry
+from planning.lane_graph import LaneTopology
+from planning.speed_governor import SpeedGovernor
+from planning.wayfinder import PoiRegistry, RouteTracker, SpeedPolicy, plan_named_route
+
+
+class ParkedStack:
+    """Safety restriction after normal policy evaluation; never changes its expiry."""
+
+    def __init__(self, stack):
+        self.stack = stack
+        self.proposed_command = None
+
+    def reset(self, **kwargs):
+        return self.stack.reset(**kwargs)
+
+    def step(self, frame):
+        packet = self.stack.step(frame)
+        self.proposed_command = packet.command
+        return replace(packet, command=ControlCommand(0, 0, 1))
+
+    def close(self):
+        self.stack.close()
+
+
+def execute(root, baseline, config, args, report):
+    import carla
+    import numpy as np
+
+    from perception.object_detection import ObjectDetector
+    from perception.recorded_detector import verify_local_asset
+    from perception.types import PerceptionConfig
+
+    freeze = baseline["baseline_threshold_freeze"]
+    calibration = json.loads((root / "docs/evidence/BL-D-06/sources/depth-calibration.json").read_text())
+    rig = CameraRig(**freeze["camera_rig"])
+    if calibration["status"] != "MEASURED_PASS" or calibration["convention"] != "axial" or asdict(rig) != calibration["rig"]:
+        raise ValueError("Measured RGB-D rig/convention required")
+    weights = verify_local_asset(root / "yolo26n.pt", freeze["detector"]["model_sha256"])
+    client = carla.Client(args.host, args.port)
+    client.set_timeout(10.)
+    world = client.get_world()
+    map_ = world.get_map()
+    digest = hashlib.sha256(map_.to_opendrive().replace("\r\n", "\n").encode()).hexdigest()
+    if client.get_server_version() != config["carla_version"] or client.get_client_version() != config["carla_version"] or map_.name.split("/")[-1] != config["map_asset"] or digest != calibration["opendrive_sha256"]:
+        raise ValueError("Matching CARLA 0.9.16 / measured Town10HD_Opt required")
+    if any(a.type_id.startswith(("vehicle.", "walker.", "sensor.")) for a in world.get_actors()):
+        raise RuntimeError("Empty world and exclusive tick ownership required")
+    adapter = None
+    with ExitStack() as resources:
+        owner = resources.enter_context(SynchronousWorldSession(
+            client, WorldTiming(fixed_delta_seconds=freeze["fixed_delta_seconds"]),
+            ownership_key=f"{args.host}:{args.port}"))
+        settings = world.get_settings()
+        settings.no_rendering_mode = False
+        world.apply_settings(settings)
+        spawn, _, waypoints, route_hash, site = frozen_route_scene(carla, map_, root, baseline)
+        ego = owner.try_spawn(world.get_blueprint_library().find("vehicle.tesla.model3"), spawn)
+        if ego is None:
+            raise RuntimeError("Ego spawn failed")
+        ego.apply_control(carla.VehicleControl(brake=1))
+        for _ in range(20):
+            owner.tick()
+        adapter = FixedVehicleAdapter(ego, baseline["controller"]["max_steering_angle_rad"])
+        report.update(map=map_.name, opendrive_sha256=digest, weather=str(world.get_weather()),
+                      ego_geometry=asdict(adapter.geometry), rgbd_rig=asdict(rig))
+        resources.callback(adapter.stop)
+        hold_startup_brake(adapter, client, .1)
+        episode = "release-parked-" + str(uuid.uuid4())
+        depth_policy = DepthPolicy(**freeze["depth_policy"])
+        route_geometry = RouteGeometry([(p.x_m, p.y_m) for p in waypoints])
+        lidar = LidarCorridorSource(route_geometry)
+        lidar.reset(episode_id=episode)
+        front = ego.bounding_box.location.x + ego.bounding_box.extent.x + adapter.geometry.rear_axle_offset_m
+        provider = FusedObservationProvider(TrackedSurfaceProvider(
+            front_from_rear_m=front, depth_policy=depth_policy), lidar)
+        controller = RouteController(ControllerConfig(**baseline["controller"]), waypoints,
+                                     route_hash, dt_s=freeze["fixed_delta_seconds"])
+        policy = TrackedGovernancePolicy(TrackDepthFilter(source_id="front-rgbd",
+            model_version=freeze["detector"]["model_sha256"],
+            policy=TrackPolicy(**freeze["track_policy"]), depth_policy=depth_policy),
+            SpeedGovernor(frozen_governor_config(root / config["baseline"])), provider,
+            controller, dt_s=freeze["fixed_delta_seconds"])
+        backend = ObjectDetector(PerceptionConfig(model_name=str(weights),
+            confidence_threshold=freeze["detector"]["confidence"], image_size=freeze["detector"]["image_size"],
+            tracker_config=freeze["detector"]["tracker"], allowed_classes=tuple(freeze["detector"]["allowed_classes"])))
+        resources.callback(backend.close)
+        rgbd = resources.enter_context(RGBDCapture(owner, ego, episode, rig=rig))
+        lidar_capture = resources.enter_context(LidarCapture(owner, ego, episode,
+            rear_axle_offset_m=adapter.geometry.rear_axle_offset_m,
+            rig=LidarRig(**json.loads((root / config["lidar"]).read_text())),
+            raw_directory=args.output / "lidar"))
+        resources.callback(lambda: (args.output / "lidar-records.json").write_text(
+            json.dumps(lidar_capture.records, indent=2) + "\n"))
+        journal = CycleJournal(args.output / "cycles.jsonl", provenance=report)
+        resources.callback(journal.close)
+        topology = LaneTopology.load(root / "tests/fixtures/Town10HD.lane_graph.json")
+        route = plan_named_route(topology, PoiRegistry.load(root / "configs/wayfinder/pois_town10hd.json"),
+                                 "baseline_start", "baseline_goal")
+        guidance = RouteTracker(route, SpeedPolicy())
+        raw = args.output / "rgbd"
+        raw.mkdir()
+        observers = []
+        def retain(frame, packet):
+            state = frame.ego.state
+            guide = guidance.update(frame.sim_time_s, state.x_m, state.y_m, state.speed_mps)
+            np.savez_compressed(raw / f"frame-{frame.frame_id}.npz", rgb=frame.rgb, depth_m=frame.depth_m)
+            journal.write(dict(event="parked_observation", frame_id=frame.frame_id,
+                               guidance=guide.to_dict(), applied_mode="FULL_BRAKE_ONLY"))
+        # Evidence retention is mandatory; errors stop rather than disappear.
+        def retain_input(frame):
+            retain(frame, None)
+        if args.hud:
+            try:
+                import cv2
+                from visualisation.release_observer import ReleaseHudObserver
+
+                from autonomy.paths import model_path
+                from perception.lane_inference import LaneSegmenter
+                from segmentation.segmentation import SemanticSegmenter
+                def sink(image, row):
+                    journal.write(dict(event="hud", **row))
+                    if row["computed"]:
+                        cv2.imwrite(str(args.output / f"hud-{row['frame_id']}.png"), cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
+                observers.append(ReleaseHudObserver(LaneSegmenter(model_path("lane")),
+                    SemanticSegmenter(str(model_path("segmentation"))),
+                    map_cte=lambda frame: None, sink=sink,
+                    period_ticks=config["diagnostic_cadence_ticks"]))
+            except Exception as error:
+                journal.write(dict(event="optional_hud_unavailable", error=str(error)))
+        def pose(frame):
+            s = frame.ego.state
+            p = EgoRoutePose(s.x_m, s.y_m, s.yaw_rad)
+            return p, route_geometry.project(s.x_m, s.y_m).s_m
+        loop = create_baseline_rgbd_loop(owner, rgbd, adapter, backend, policy,
+            baseline_path=root / config["baseline"], source_id="front-rgbd",
+            model_version=freeze["detector"]["model_sha256"], established_depth_convention="axial",
+            capture_timeout_s=.5, episode_id=episode, graph=LaneGraph((), ()), journal=journal,
+            pre_operational_warmup=True, observers=observers,
+            frame_inputs=(LidarFrameInput(lidar_capture, lidar, journal, timeout_s=.5, pose_provider=pose), retain_input))
+        resources.callback(loop.close)
+        journal.write(dict(event="camera_calibration", calibration=asdict(loop.calibration)))
+        loop.cycle.stack = ParkedStack(loop.cycle.stack)
+        loop.warm_up_backend(calls=2, hold_brake=lambda: hold_startup_brake(adapter, client, .1))
+        report.update(site=site, live_acceptance=False, applied_mode="FULL_BRAKE_ONLY", cycles=0)
+        for _ in range(args.frames):
+            result = loop.step()
+            if result.packet.command.throttle != 0 or result.packet.command.brake != 1:
+                raise RuntimeError("Parked-only invariant violated")
+            hold_startup_brake(adapter, client, .1)
+            report["cycles"] += 1
+        report["observer_errors"] = loop.cycle.observer_errors
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--hud", action="store_true")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=2000)
+    parser.add_argument("--frames", type=int, default=120)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    if args.frames < 1:
+        parser.error("Positive frame count required")
+    root = Path(__file__).resolve().parents[2]
+    config = json.loads((root / "configs/release_demo.json").read_text())
+    baseline = load_admitted_baseline(root / config["baseline"])
+    args.output.mkdir(parents=True, exist_ok=False)
+    report = dict(status="OFFLINE_PREFLIGHT_PASS", live_acceptance=False,
+                  source_hashes=source_inventory(root), config=config, started_monotonic_s=time.monotonic(),
+                  execution_requested=args.execute, motion_authorized=False)
+    try:
+        if args.execute:
+            execute(root, baseline, config, args, report)
+            report["status"] = "PARKED_COLLECTION_COMPLETE_NOT_ACCEPTANCE"
+    except BaseException as error:
+        report.update(status="FAILED_SAFE", error=f"{type(error).__name__}: {error}")
+        raise
+    finally:
+        (args.output / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(dict(status=report["status"], motion_authorized=False)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -45,5 +45,7 @@
     "cloud_required_operation"
   ],
   "output": "runs/release",
-  "live_motion_admission": "NOT_GRANTED_BY_THIS_CONFIGURATION"
+  "live_motion_admission": "NOT_GRANTED_BY_THIS_CONFIGURATION",
+  "map_asset": "Town10HD_Opt",
+  "live_mode": "parked_full_brake_only"
 }
