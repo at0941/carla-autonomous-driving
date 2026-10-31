@@ -1,9 +1,29 @@
 """Overlap same-frame LiDAR processing with RGB-D inference; never reuse a result."""
 
+import multiprocessing
+import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, TimeoutError
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, TimeoutError
+from types import SimpleNamespace
 
 from obstacle_perception.fusion import SourceCorridorReport
+
+_worker = threading.local()
+
+
+def _initialize_source(source):
+    _worker.source = source
+
+
+def _reset_source(episode_id):
+    _worker.source.reset(episode_id=episode_id)
+
+
+def _process_sweep(sweep, kwargs):
+    _worker.source.observe(sweep, **kwargs)
+    frame = SimpleNamespace(episode_id=sweep.episode_id, frame_id=sweep.frame_id,
+                            sim_time_s=sweep.sim_time_s)
+    return _worker.source.report(frame)
 
 
 class JoinedLidarSource:
@@ -14,10 +34,17 @@ class JoinedLidarSource:
     an earlier episode cannot mutate a new episode's source.
     """
 
-    def __init__(self, source, *, budget_s, clock=time.monotonic):
+    def __init__(self, source, *, budget_s, clock=time.monotonic, process=False):
         self.source, self.budget_s, self.clock = source, budget_s, clock
         self.source_id = source.source_id
-        self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="lidar")
+        if process:
+            # Spawn a CPU-only worker; never fork a live CUDA/CARLA process.
+            self.worker = ProcessPoolExecutor(max_workers=1,
+                mp_context=multiprocessing.get_context("spawn"),
+                initializer=_initialize_source, initargs=(source,))
+        else:
+            self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="lidar",
+                initializer=_initialize_source, initargs=(source,))
         self.pending = None
 
     def _drain(self):
@@ -31,11 +58,12 @@ class JoinedLidarSource:
     def reset(self, *, episode_id):
         self._drain()
         self.source.reset(episode_id=episode_id)
+        self.worker.submit(_reset_source, episode_id).result()
 
     def observe(self, sweep, **kwargs):
         if self.pending is not None and not self.pending[3].done():
             raise RuntimeError("Previous LiDAR work has not completed")
-        future = self.worker.submit(self.source.observe, sweep, **kwargs)
+        future = self.worker.submit(_process_sweep, sweep, kwargs)
         self.pending = (sweep.episode_id, sweep.frame_id, sweep.sim_time_s, future)
 
     def report(self, frame):
@@ -49,13 +77,13 @@ class JoinedLidarSource:
         if remaining <= 0:
             return invalid("processing_deadline_expired")
         try:
-            self.pending[3].result(timeout=remaining)
+            report = self.pending[3].result(timeout=remaining)
         except TimeoutError:
             return invalid("processing_deadline_expired")
         except Exception:
-            self.source.reset(episode_id=frame.episode_id)
+            self.reset(episode_id=frame.episode_id)
             return invalid("processing_failed")
-        return self.source.report(frame)
+        return report
 
     def close(self):
         self._drain()

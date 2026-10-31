@@ -105,7 +105,7 @@ def execute(root, baseline, config, args, report):
         depth_policy = DepthPolicy(**freeze["depth_policy"])
         route_geometry = RouteGeometry([(p.x_m, p.y_m) for p in waypoints])
         lidar = JoinedLidarSource(LidarCorridorSource(route_geometry),
-                                  budget_s=freeze["operational_gate"]["max_step_wall_s"])
+                                  budget_s=freeze["operational_gate"]["max_step_wall_s"], process=True)
         resources.callback(lidar.close)
         lidar.reset(episode_id=episode)
         front = ego.bounding_box.location.x + ego.bounding_box.extent.x + adapter.geometry.rear_axle_offset_m

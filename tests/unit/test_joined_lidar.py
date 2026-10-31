@@ -61,3 +61,24 @@ def test_worker_failure_is_invalid_not_previous_valid_report():
         assert not source.report(f).valid
     finally:
         source.close()
+
+
+def test_spawned_worker_matches_serial_source_across_frames():
+    from autonomy.lidar_fusion import LidarCorridorSource
+    from obstacle_perception.lidar_synthetic import Scene, SceneBox, synthetic_sweep
+    from planning.corridor import RouteGeometry
+    route = RouteGeometry(((0,0),(60,0)))
+    serial = LidarCorridorSource(route)
+    parallel = JoinedLidarSource(LidarCorridorSource(route), budget_s=1., process=True)
+    try:
+        serial.reset(episode_id="e")
+        parallel.reset(episode_id="e")
+        for i in range(3):
+            sweep = synthetic_sweep(Scene(boxes=(SceneBox(14,0,4,2,1.5),)),
+                episode_id="e", frame_id=i, sim_time_s=i*.05)
+            serial.observe(sweep)
+            f = frame(i)
+            parallel.observe(sweep)
+            assert parallel.report(f) == serial.report(f)
+    finally:
+        parallel.close()
