@@ -119,3 +119,4 @@ demonstration for the autonomous perception and navigation library.
 
    release_workflow
    evidence/release-20261031/ai-journal
+   evidence/release-20261031/human-review-20261031
