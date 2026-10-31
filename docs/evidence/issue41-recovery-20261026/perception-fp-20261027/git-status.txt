@@ -1,0 +1,20 @@
+ M docs/evidence/issue41-recovery-20261026/README.md
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/README.md
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/crop-probe.json
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/decision.json
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/false-positive-crop.png
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/git-status.txt
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/identities.json
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/manifest.json
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/probe-crops.py.txt
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/probe-reflection.py.txt
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/reflection-probe.json
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/replay.json
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/reproduce.py.txt
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/sensor-case.json
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/sensor-case.npz
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/size-analysis.json
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/validation-logs.zip
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/validation.json
+?? docs/evidence/issue41-recovery-20261026/perception-fp-20261027/verification.json
+?? tests/unit/test_issue41_false_positive_evidence.py

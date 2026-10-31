@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "profile": "release-safe-hold-v1",
+  "carla_version": "0.9.16",
+  "map": "Town10HD",
+  "baseline": "configs/mission_baseline.json",
+  "lidar": "configs/lidar_issue40.json",
+  "rgbd": {
+    "width": 640,
+    "height": 360,
+    "fov_deg": 90,
+    "x_actor_m": 1.5,
+    "z_actor_m": 2.0
+  },
+  "fixed_delta_seconds": 0.05,
+  "models": "configs/reproduction.json",
+  "route": "routes/town10hd_baseline_v1.json",
+  "governor": {
+    "cruise_speed_mps": 4.0,
+    "deceleration_mps2": 1.497566177392398,
+    "response_budget_s": 0.9500000052154064,
+    "stop_margin_m": 6.0
+  },
+  "admission": "docs/gates/G1-admission.json",
+  "enabled": [
+    "rgbd_tracking",
+    "lidar_required_fusion",
+    "navigation",
+    "wayfinder",
+    "jsonl_logging"
+  ],
+  "diagnostic_extensions": [
+    "lane_monitor"
+  ],
+  "callable_modes": {
+    "parking": "synthetic P1 harness only",
+    "weather": "offline matrix/evaluation",
+    "inference": "optional service; local detector default"
+  },
+  "deferred": [
+    "autonomous_resume",
+    "reverse_parking",
+    "semantic_lidar_correction",
+    "full_stack_empty_road_motion",
+    "cloud_required_operation"
+  ],
+  "output": "runs/release",
+  "live_motion_admission": "NOT_GRANTED_BY_THIS_CONFIGURATION"
+}

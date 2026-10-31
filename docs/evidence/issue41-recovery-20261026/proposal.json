@@ -1,0 +1,12 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_OR_APPLIED",
+  "head": "897bd126cb098ccc29a9a16f9b06c1052ca13d73",
+  "merge_head": "ae6a83d6ba54cbc09121a326bb5e95f6740970d4",
+  "runner_scope_sha256": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+  "source_count": 125,
+  "config_semantic_sha256": "b95113964dda9ac54cdea2cf861ea596be23776c9f16d7a0e0f6fc27bda12a12",
+  "config_file_sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+  "admission_file_sha256": "74b9eca819d49932ed24f36fcbde49d128687d8d9fe7fca545c2e7642f01ae89",
+  "old_runner_scope_sha256": "cac8bc9c4f131b16b871191f69562d87517d3f1b956849b9950543e582ff400a",
+  "production_record_unchanged": true
+}

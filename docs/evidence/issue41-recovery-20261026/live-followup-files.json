@@ -1,0 +1,37 @@
+{
+  "changed_or_added_this_followup": [
+    "docs/evidence/issue41-recovery-20261026/README.md",
+    "docs/evidence/issue41-recovery-20261026/ai-journal.md",
+    "docs/evidence/issue41-recovery-20261026/approach-live-hash-verification.json",
+    "docs/evidence/issue41-recovery-20261026/approach-live-manifest.json",
+    "docs/evidence/issue41-recovery-20261026/approach-live-metadata.zip",
+    "docs/evidence/issue41-recovery-20261026/approach-live-review.json",
+    "docs/evidence/issue41-recovery-20261026/approach-live-update.md",
+    "docs/evidence/issue41-recovery-20261026/approach-qualification.md",
+    "docs/evidence/issue41-recovery-20261026/diagnose-second-object.py.txt",
+    "docs/evidence/issue41-recovery-20261026/live-followup-admission.json",
+    "docs/evidence/issue41-recovery-20261026/live-followup-boundary.log",
+    "docs/evidence/issue41-recovery-20261026/live-followup-diff-check.log",
+    "docs/evidence/issue41-recovery-20261026/live-followup-focused.log",
+    "docs/evidence/issue41-recovery-20261026/live-followup-git-status.txt",
+    "docs/evidence/issue41-recovery-20261026/live-followup-negative-probes.log",
+    "docs/evidence/issue41-recovery-20261026/live-followup-pytest.log",
+    "docs/evidence/issue41-recovery-20261026/live-followup-ruff.log",
+    "docs/evidence/issue41-recovery-20261026/live-followup-validation.json",
+    "docs/evidence/issue41-recovery-20261026/recovery-stop-02.log",
+    "docs/evidence/issue41-recovery-20261026/review-approach-live.py.txt",
+    "docs/evidence/issue41-recovery-20261026/second-object-diagnosis.json",
+    "docs/evidence/issue41-recovery-20261026/second-object-map-query.log",
+    "docs/issue41_first_stop_runner.md",
+    "docs/evidence/issue41-recovery-20261026/raw-validation-logs.zip",
+    "docs/evidence/issue41-recovery-20261026/raw-validation-logs-manifest.json"
+  ],
+  "inherited_uncommitted_work": "Preserved; see complete git status",
+  "raw_run_directories": [
+    "runs/issue41/approach-survey-02",
+    "runs/issue41/approach-survey-03",
+    "runs/issue41/approach-survey-04",
+    "runs/issue41/recovery-stop-02"
+  ],
+  "archived_validation_logs_manifest": "docs/evidence/issue41-recovery-20261026/raw-validation-logs-manifest.json"
+}

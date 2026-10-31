@@ -1,0 +1,33 @@
+"""Recorded score plots; absent detections are gaps, never invented zero scores."""
+import gzip
+import json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+root=Path(__file__).resolve().parents[4];out=Path(__file__).parent
+run=root/"runs/issue41/recovery-stop-02/cycles.jsonl"
+rows=[json.loads(l) for l in run.read_text().splitlines()];ev=[r for r in rows if r.get("event")=="evaluation_after_dispatch" and 27096<=r["frame_id"]<=27205]
+frames=[r["frame_id"] for r in ev];scores={1:[],2:[]}
+for row in ev:
+    ds=(row.get("perception_batch") or {}).get("detections",[])
+    for track in (1,2):scores[track].append(next((d["confidence"] for d in ds if d["track_id"]==track),float("nan")))
+samples=json.loads(gzip.decompress((out/"confidence-samples.json.gz").read_bytes()))
+fig,axes=plt.subplots(1,2,figsize=(11,4),constrained_layout=True)
+axes[0].plot(frames,scores[1],label="Genuine target ID1",color="#2266aa")
+axes[0].plot(frames,scores[2],label="Post-hoc false car ID2",color="#c44232",marker=".")
+axes[0].axvline(27146,color="#555555",linestyle=":",label="New ID2 / HOLD")
+axes[0].set(xlabel="Recorded source frame",ylabel="Detector score",ylim=(0,1),title="Moving approach: recorded confidence")
+axes[0].legend(fontsize=8)
+for label,select,color,style in [
+ ("Genuine within 25 m",lambda s:s["label"]=="genuine_target" and s["whole_target_within_25m"],"#2266aa","-"),
+ ("Accepted BL-D admitted car",lambda s:s["label"]=="genuine_target" and s["admitted"] and s["source"].endswith("same-frame-04/report.json"),"#33884a","--"),
+ ("Known false car",lambda s:s["label"]=="posthoc_trash_can","#c44232","-")]:
+    values=np.sort([s["confidence"] for s in samples if select(s)])
+    axes[1].step(values,np.arange(1,len(values)+1)/len(values),where="post",label=f"{label} (n={len(values)})",color=color,linestyle=style)
+axes[1].axvline(.5716564059257507,color="#555555",linestyle=":",label="Known false maximum")
+axes[1].set(xlabel="Detector score",ylabel="Empirical cumulative fraction",xlim=(.25,.9),ylim=(0,1),title="Conditional score distributions overlap")
+axes[1].legend(fontsize=7,loc="lower right")
+fig.suptitle("Observed frames are correlated; scores are not calibrated probabilities",fontsize=10)
+fig.savefig(out/"confidence-analysis.png",dpi=160)

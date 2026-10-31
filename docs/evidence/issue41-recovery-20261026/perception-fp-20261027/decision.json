@@ -1,0 +1,18 @@
+{
+  "status": "BLOCKED_NO_VALIDATED_SENSOR_ONLY_CORRECTION",
+  "root_cause": "Learned detector directly emits car for the region; no tracker/depth/class-association defect reproduced",
+  "plain_predict_car_confidence_at_27146": 0.5552809834480286,
+  "unrestricted_predict_same_label": true,
+  "reflection_car_confidence_at_27146": 0.4124434292316437,
+  "tight_crop_verifier": "REJECTED: both genuine target and false positive produce no crop detections",
+  "width_cutoff": "REJECTED: observed physical-width proxy ranges overlap",
+  "genuine_car_observations_in_false_positive_width_interval": 583,
+  "genuine_car_observation_count": 599,
+  "height_spread_cutoff": "NOT IMPLEMENTED: no reviewed minimum vehicle-height/shape policy or complete-visibility certificate; cuts selected from this one car/object would be example-specific",
+  "production_fix": null,
+  "runtime_changed": false,
+  "new_binding_required": false,
+  "fresh_live_acceptance": "NOT_RUN_FIX_PRECONDITION_UNMET",
+  "false_positive_elimination_regression": "NOT SATISFIED; known false label still exists",
+  "guard_and_real_car_regressions": "Separate new tests preserve actual target confirmation and fail-closed behavior; not a claim that semantic error is fixed"
+}

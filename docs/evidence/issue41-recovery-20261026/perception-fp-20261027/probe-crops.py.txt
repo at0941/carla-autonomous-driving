@@ -1,0 +1,24 @@
+"""Offline diagnostic of crop semantics; no production validator or thresholds."""
+import json
+from pathlib import Path
+from dataclasses import asdict
+import numpy as np
+from perception.object_detection import ObjectDetector
+from perception.types import PerceptionConfig
+root=Path(__file__).resolve().parents[4];out=Path(__file__).parent
+run=root/"runs/issue41/recovery-stop-02"
+rows=[json.loads(l) for l in (run/"cycles.jsonl").read_text().splitlines()]
+backend=ObjectDetector(PerceptionConfig(model_name=str(root/"yolo26n.pt"),allowed_classes=None))
+results=[]
+try:
+    for row in rows:
+        if row.get("event")!="evaluation_after_dispatch" or not 27140<=row["frame_id"]<=27156 or not row.get("perception_batch"):continue
+        rgb=np.load(run/f"frames/{row['frame_id']}-rgb.npy")
+        for d in row["perception_batch"]["detections"]:
+            b=d["box"];x0,y0=int(b["x_min"]),int(b["y_min"]);x1,y1=int(np.ceil(b["x_max"])),int(np.ceil(b["y_max"]))
+            crop=rgb[y0:y1,x0:x1].copy();pred=backend.detect(crop)
+            results.append({"frame_id":row["frame_id"],"track_id":d["track_id"],"source_class":d["class_name"],"source_confidence":d["confidence"],"crop_xyxy":[x0,y0,x1,y1],"predictions":[asdict(v) for v in pred]})
+finally:backend.close()
+(out/"crop-probe.json").write_text(json.dumps({"diagnostic_only":True,"thresholds_changed":False,"rows":results},indent=2)+"\n")
+for row in results:
+    if row["frame_id"] in (27146,27147):print(json.dumps(row))

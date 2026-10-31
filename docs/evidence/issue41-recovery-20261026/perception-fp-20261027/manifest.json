@@ -1,0 +1,96 @@
+{
+  "scope": "Sensor-only investigation, rejected candidates and guard/recall tests; not a validated perception correction",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7679,
+      "sha256": "4e0b898a59d5b46c30843bd7a59e6d2e57dde6110f9c3cf88f69742cab1c3d3a"
+    },
+    {
+      "path": "crop-probe.json",
+      "bytes": 7135,
+      "sha256": "0179223dc483e91bdf8de0df495a55c2382fe88bd3d63bbb7d154054e1889442"
+    },
+    {
+      "path": "decision.json",
+      "bytes": 1236,
+      "sha256": "e908ed8ad2596354cedf06dfdd599d07a30308cf42f31ce4acca75ae71fe6f2a"
+    },
+    {
+      "path": "false-positive-crop.png",
+      "bytes": 3017,
+      "sha256": "cd7735c68bb460d7c7c2bc071299788d51b218f731429513ea7de122bcc7a13e"
+    },
+    {
+      "path": "git-status.txt",
+      "bytes": 1604,
+      "sha256": "1a7c4023d6d0e777cc69d181d0ee8c43d46129961cb3c252354cea6a48a1bdf2"
+    },
+    {
+      "path": "identities.json",
+      "bytes": 13958,
+      "sha256": "6e36ff85f9ede0eeefbda615ba10ce6e87bfce1aba50b52030df52bbf1535421"
+    },
+    {
+      "path": "probe-crops.py.txt",
+      "bytes": 1479,
+      "sha256": "ea1e398f5eda21a85af544ba3f4638ac97f9653266fd7682698e71276f708412"
+    },
+    {
+      "path": "probe-reflection.py.txt",
+      "bytes": 1328,
+      "sha256": "45d6ed34e152c597f06c1261916a0fb64c97a7e261a71cf430aefd02a58abb23"
+    },
+    {
+      "path": "reflection-probe.json",
+      "bytes": 14952,
+      "sha256": "a75be25d34de432e9d86289e6cdc584ee408bf4f57341365d557c0a432e37ab5"
+    },
+    {
+      "path": "replay.json",
+      "bytes": 52978,
+      "sha256": "900c43b27690437c33aa5c9e832bb30c292870984144cdb51fde1543935538e5"
+    },
+    {
+      "path": "reproduce.py.txt",
+      "bytes": 3170,
+      "sha256": "ec32ff2c2693d2ca5d888a76db1f8abf5b28ec196eaed37b6dc74095493258d6"
+    },
+    {
+      "path": "sensor-case.json",
+      "bytes": 16103,
+      "sha256": "c4f2efab44db93632fd3372ec536f1325f976d18dfcc445aa05d50c749da444a"
+    },
+    {
+      "path": "sensor-case.npz",
+      "bytes": 3722423,
+      "sha256": "617af626b2074215914195cb148de59fafb057ec223b538e9013efe38a0b66e1"
+    },
+    {
+      "path": "size-analysis.json",
+      "bytes": 159302,
+      "sha256": "62aae67e05da9eab35dbf899a5d54b6c98306c41e700ca47c4072d97ab6b8735"
+    },
+    {
+      "path": "validation-logs.zip",
+      "bytes": 6211,
+      "sha256": "601c075de5382d6a3e17b1f371a8619052a0c0ae18b3e734518981d1d67c1236"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 3939,
+      "sha256": "d4d6c8f824dbba8f3c14987166ea10f9291652d32b58499cec37a3cefb7e496c"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 724,
+      "sha256": "4a73f5f6979e4c7f677c98eb48722593583bb50e28566f64e37fbd1dcd9d47bc"
+    }
+  ],
+  "other_changed_files": [
+    "docs/evidence/issue41-recovery-20261026/README.md",
+    "tests/unit/test_issue41_false_positive_evidence.py"
+  ],
+  "raw_validation_log_archive": "validation-logs.zip",
+  "production_source_changed": false
+}

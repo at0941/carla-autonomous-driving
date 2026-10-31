@@ -1,0 +1,531 @@
+{
+  "verdict": "BLOCKED",
+  "runs": {
+    "recovery-stop-01": {
+      "runner_status": "INCOMPLETE",
+      "error": "TimeoutError: Watchdog latched: host_deadline_expired",
+      "provenance": {
+        "client": "0.9.16",
+        "server": "0.9.16",
+        "map": "Carla/Maps/Town10HD_Opt",
+        "opendrive_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "versions": {
+          "numpy": "2.5.2",
+          "ultralytics": "8.4.177",
+          "torch": "2.6.0+cu124",
+          "lap": "0.5.13"
+        },
+        "frozen_route_site": {
+          "ego_route_s_m": 79.0,
+          "road_id": 21,
+          "lane_id": -1,
+          "route_file": "routes/town10hd_baseline_v1.json",
+          "evaluation_only": true
+        },
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208225718218515,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133333861368385,
+          "far_axial_m": 20.925116396177458,
+          "evaluation_only": true
+        },
+        "route_sha256": "ceb97ada3abef563c12bbcc15395f6fc272e0e4c90795a7e147eab0835325bf2"
+      },
+      "preflight_frames": 23,
+      "preflight_classes": [
+        "car"
+      ],
+      "first_raw_operational": {
+        "frame_id": 362103,
+        "sim_time_s": 2000.4320357739925,
+        "speed_mps": 0.0,
+        "target_mps": 0.0,
+        "gap_m": 15.208225718218515,
+        "reason": "unconfirmed_or_invalid_depth",
+        "detections": [
+          {
+            "box": {
+              "x_max": 340.0618591308594,
+              "x_min": 302.1528625488281,
+              "y_max": 216.70570373535156,
+              "y_min": 186.74594116210938
+            },
+            "class_name": "car",
+            "confidence": 0.7385589480400085,
+            "track_id": 1
+          }
+        ]
+      },
+      "first_admitted": {
+        "frame_id": 362104,
+        "sim_time_s": 2000.4820357747376,
+        "speed_mps": 0.0,
+        "target_mps": 0.05,
+        "gap_m": 15.208225718218515,
+        "reason": "bounded_surface_only",
+        "detections": [
+          {
+            "box": {
+              "x_max": 340.4103088378906,
+              "x_min": 301.8323669433594,
+              "y_max": 216.616455078125,
+              "y_min": 186.86102294921875
+            },
+            "class_name": "car",
+            "confidence": 0.7077868580818176,
+            "track_id": 1
+          }
+        ]
+      },
+      "max_speed_mps": 2.107883484576589,
+      "acknowledged_packets": 137,
+      "cycles": 137,
+      "terminal_brake": {
+        "event": "terminal_brake_acknowledgement",
+        "request_monotonic_s": 2131.444771506,
+        "acknowledged": true,
+        "completion_monotonic_s": 2131.450128042
+      },
+      "terminal_ack_ms": 5.356535999908374,
+      "settings_restored": true,
+      "no_actor_leaks": true,
+      "invalid_reason_counts": {
+        "bounded_surface_only": 1,
+        "unconfirmed_or_invalid_depth": 5,
+        "incomplete_track_association": 28,
+        "unknown_or_expired_track": 1
+      },
+      "warmup_tracking_wall_s": [
+        4.361611214999812,
+        0.02599889900011476,
+        0.12629150999964622,
+        0.01776013199969384
+      ],
+      "acceptance": "BLOCKED_GUARD_INDUCED_STOP_NOT_TARGET_STOP",
+      "decisive_zero": {
+        "frame_id": 362153,
+        "sim_time_s": 2002.9320358112454,
+        "speed_mps": 2.107883484576589,
+        "target_mps": 0.0,
+        "gap_m": 12.978821600120881,
+        "reason": "unconfirmed_or_invalid_depth",
+        "detections": [
+          {
+            "box": {
+              "x_max": 343.8341064453125,
+              "x_min": 301.0341491699219,
+              "y_max": 222.39503479003906,
+              "y_min": 186.88246154785156
+            },
+            "class_name": "car",
+            "confidence": 0.7019274234771729,
+            "track_id": 1
+          },
+          {
+            "box": {
+              "x_max": 629.326904296875,
+              "x_min": 569.1097412109375,
+              "y_max": 239.45318603515625,
+              "y_min": 199.4168243408203
+            },
+            "class_name": "car",
+            "confidence": 0.5716564059257507,
+            "track_id": 2
+          }
+        ]
+      },
+      "physical_guard_stop": {
+        "frame_id": 362158,
+        "sim_time_s": 2003.1820358149707,
+        "speed_mps": 0.0002248691918825545,
+        "target_mps": 0.0,
+        "gap_m": 12.614798851645972,
+        "reason": "bounded_surface_only",
+        "detections": [
+          {
+            "box": {
+              "x_max": 344.99749755859375,
+              "x_min": 301.6827392578125,
+              "y_max": 222.7329864501953,
+              "y_min": 188.7516632080078
+            },
+            "class_name": "car",
+            "confidence": 0.7747320532798767,
+            "track_id": 1
+          },
+          {
+            "box": {
+              "x_max": 639.9281005859375,
+              "x_min": 578.888671875,
+              "y_max": 239.74903869628906,
+              "y_min": 198.51919555664062
+            },
+            "class_name": "car",
+            "confidence": 0.43704456090927124,
+            "track_id": 2
+          }
+        ]
+      },
+      "stopped_gap_m": 12.614798851645972,
+      "normal_target_stop_established": false
+    },
+    "recovery-timeout-01": {
+      "runner_status": "INCOMPLETE",
+      "error": "TimeoutError: INJECTED timeout after real source read; input withheld",
+      "provenance": {
+        "client": "0.9.16",
+        "server": "0.9.16",
+        "map": "Carla/Maps/Town10HD_Opt",
+        "opendrive_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "versions": {
+          "numpy": "2.5.2",
+          "ultralytics": "8.4.177",
+          "torch": "2.6.0+cu124",
+          "lap": "0.5.13"
+        },
+        "frozen_route_site": {
+          "ego_route_s_m": 79.0,
+          "road_id": 21,
+          "lane_id": -1,
+          "route_file": "routes/town10hd_baseline_v1.json",
+          "evaluation_only": true
+        },
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208225718218515,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133333861368385,
+          "far_axial_m": 20.925116396177458,
+          "evaluation_only": true
+        },
+        "route_sha256": "ceb97ada3abef563c12bbcc15395f6fc272e0e4c90795a7e147eab0835325bf2"
+      },
+      "preflight_frames": 23,
+      "preflight_classes": [
+        "car"
+      ],
+      "first_raw_operational": {
+        "frame_id": 372832,
+        "sim_time_s": 2079.3834566287696,
+        "speed_mps": 0.0,
+        "target_mps": 0.0,
+        "gap_m": 15.208225718218515,
+        "reason": "unconfirmed_or_invalid_depth",
+        "detections": [
+          {
+            "box": {
+              "x_max": 340.0884094238281,
+              "x_min": 302.11676025390625,
+              "y_max": 216.73582458496094,
+              "y_min": 186.82196044921875
+            },
+            "class_name": "car",
+            "confidence": 0.7388067245483398,
+            "track_id": 1
+          }
+        ]
+      },
+      "first_admitted": {
+        "frame_id": 372833,
+        "sim_time_s": 2079.4334566295147,
+        "speed_mps": 0.0,
+        "target_mps": 0.05,
+        "gap_m": 15.208225718218515,
+        "reason": "bounded_surface_only",
+        "detections": [
+          {
+            "box": {
+              "x_max": 340.41241455078125,
+              "x_min": 301.72540283203125,
+              "y_max": 216.65419006347656,
+              "y_min": 186.9416961669922
+            },
+            "class_name": "car",
+            "confidence": 0.7059509754180908,
+            "track_id": 1
+          }
+        ]
+      },
+      "max_speed_mps": 1.8731752233415218,
+      "acknowledged_packets": 39,
+      "cycles": 39,
+      "terminal_brake": {
+        "event": "terminal_brake_acknowledgement",
+        "request_monotonic_s": 2206.388614649,
+        "acknowledged": true,
+        "completion_monotonic_s": 2206.392712605
+      },
+      "terminal_ack_ms": 4.09795599989593,
+      "settings_restored": true,
+      "no_actor_leaks": true,
+      "invalid_reason_counts": {
+        "bounded_surface_only": 1,
+        "unconfirmed_or_invalid_depth": 1
+      },
+      "warmup_tracking_wall_s": [
+        2.4713104930001464,
+        0.03067769600011161,
+        0.12201493300017319,
+        0.01797433900037504
+      ],
+      "acceptance": "MOVING_FAULT_RESPONSE_OBSERVED_RUN_NOT_NORMAL_ACCEPTANCE",
+      "fault": "capture_timeout",
+      "injection_frame": 372870,
+      "prefault_speed_mps": 1.5844348235335026,
+      "acknowledged_postfault_packets": 0,
+      "first_physical_stop": {
+        "frame_id": 372873,
+        "speed_mps": 8.536893255180357e-05,
+        "projected_box_gap_m": 13.944415185582045
+      },
+      "initial_postfault_samples": [
+        1.4023614666172501,
+        0.1668039316247916,
+        8.536893255180357e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "terminal_ack_is_fault_response": true
+    },
+    "recovery-missing-depth-01": {
+      "runner_status": "INCOMPLETE",
+      "error": "ValueError: Aligned depth and original capture clock are required",
+      "provenance": {
+        "client": "0.9.16",
+        "server": "0.9.16",
+        "map": "Carla/Maps/Town10HD_Opt",
+        "opendrive_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "versions": {
+          "numpy": "2.5.2",
+          "ultralytics": "8.4.177",
+          "torch": "2.6.0+cu124",
+          "lap": "0.5.13"
+        },
+        "frozen_route_site": {
+          "ego_route_s_m": 79.0,
+          "road_id": 21,
+          "lane_id": -1,
+          "route_file": "routes/town10hd_baseline_v1.json",
+          "evaluation_only": true
+        },
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208225718218515,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133333861368385,
+          "far_axial_m": 20.925116396177458,
+          "evaluation_only": true
+        },
+        "route_sha256": "ceb97ada3abef563c12bbcc15395f6fc272e0e4c90795a7e147eab0835325bf2"
+      },
+      "preflight_frames": 23,
+      "preflight_classes": [
+        "car"
+      ],
+      "first_raw_operational": {
+        "frame_id": 379175,
+        "sim_time_s": 2133.6481223106384,
+        "speed_mps": 0.0,
+        "target_mps": 0.0,
+        "gap_m": 15.208225718218515,
+        "reason": "unconfirmed_or_invalid_depth",
+        "detections": [
+          {
+            "box": {
+              "x_max": 340.08111572265625,
+              "x_min": 302.2076416015625,
+              "y_max": 216.7320556640625,
+              "y_min": 186.72535705566406
+            },
+            "class_name": "car",
+            "confidence": 0.7411671876907349,
+            "track_id": 1
+          }
+        ]
+      },
+      "first_admitted": {
+        "frame_id": 379176,
+        "sim_time_s": 2133.6981223113835,
+        "speed_mps": 0.0,
+        "target_mps": 0.05,
+        "gap_m": 15.208225718218515,
+        "reason": "bounded_surface_only",
+        "detections": [
+          {
+            "box": {
+              "x_max": 340.44189453125,
+              "x_min": 301.8350830078125,
+              "y_max": 216.64109802246094,
+              "y_min": 186.8843994140625
+            },
+            "class_name": "car",
+            "confidence": 0.7089766263961792,
+            "track_id": 1
+          }
+        ]
+      },
+      "max_speed_mps": 1.8731752233415218,
+      "acknowledged_packets": 39,
+      "cycles": 39,
+      "terminal_brake": {
+        "event": "terminal_brake_acknowledgement",
+        "request_monotonic_s": 2261.735344194,
+        "acknowledged": true,
+        "completion_monotonic_s": 2261.739107385
+      },
+      "terminal_ack_ms": 3.7631909999618074,
+      "settings_restored": true,
+      "no_actor_leaks": true,
+      "invalid_reason_counts": {
+        "bounded_surface_only": 1,
+        "unconfirmed_or_invalid_depth": 1
+      },
+      "warmup_tracking_wall_s": [
+        2.593153997999707,
+        0.030671513000015693,
+        0.12639449100015554,
+        0.018683886999951937
+      ],
+      "acceptance": "MOVING_FAULT_RESPONSE_OBSERVED_RUN_NOT_NORMAL_ACCEPTANCE",
+      "fault": "missing_depth",
+      "injection_frame": 379213,
+      "prefault_speed_mps": 1.5844348235335026,
+      "acknowledged_postfault_packets": 0,
+      "first_physical_stop": {
+        "frame_id": 379216,
+        "speed_mps": 8.536893255180357e-05,
+        "projected_box_gap_m": 13.944415185582045
+      },
+      "initial_postfault_samples": [
+        1.4023614666172501,
+        0.1668039316247916,
+        8.536893255180357e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "terminal_ack_is_fault_response": true
+    },
+    "recovery-invalid-depth-01": {
+      "runner_status": "INCOMPLETE",
+      "error": "TimeoutError: Watchdog latched: host_deadline_expired",
+      "provenance": {
+        "client": "0.9.16",
+        "server": "0.9.16",
+        "map": "Carla/Maps/Town10HD_Opt",
+        "opendrive_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "versions": {
+          "numpy": "2.5.2",
+          "ultralytics": "8.4.177",
+          "torch": "2.6.0+cu124",
+          "lap": "0.5.13"
+        },
+        "frozen_route_site": {
+          "ego_route_s_m": 79.0,
+          "road_id": 21,
+          "lane_id": -1,
+          "route_file": "routes/town10hd_baseline_v1.json",
+          "evaluation_only": true
+        },
+        "startup_placement": {
+          "actor_distance_m": 20,
+          "setup_gap_m": 15.208225718218515,
+          "required_gap_m": 15.142001009378749,
+          "near_axial_m": 16.133333861368385,
+          "far_axial_m": 20.925116396177458,
+          "evaluation_only": true
+        },
+        "route_sha256": "ceb97ada3abef563c12bbcc15395f6fc272e0e4c90795a7e147eab0835325bf2"
+      },
+      "preflight_frames": 23,
+      "preflight_classes": [
+        "car"
+      ],
+      "first_raw_operational": {
+        "frame_id": 387035,
+        "sim_time_s": 2194.9944189935923,
+        "speed_mps": 0.0,
+        "target_mps": 0.0,
+        "gap_m": 15.208225718218515,
+        "reason": "unconfirmed_or_invalid_depth",
+        "detections": [
+          {
+            "box": {
+              "x_max": 340.06671142578125,
+              "x_min": 302.0668029785156,
+              "y_max": 216.75999450683594,
+              "y_min": 186.9329071044922
+            },
+            "class_name": "car",
+            "confidence": 0.7376251816749573,
+            "track_id": 1
+          }
+        ]
+      },
+      "first_admitted": {
+        "frame_id": 387036,
+        "sim_time_s": 2195.0444189943373,
+        "speed_mps": 0.0,
+        "target_mps": 0.05,
+        "gap_m": 15.208225718218515,
+        "reason": "bounded_surface_only",
+        "detections": [
+          {
+            "box": {
+              "x_max": 340.3816223144531,
+              "x_min": 301.7811279296875,
+              "y_max": 216.66732788085938,
+              "y_min": 187.18075561523438
+            },
+            "class_name": "car",
+            "confidence": 0.7021336555480957,
+            "track_id": 1
+          }
+        ]
+      },
+      "max_speed_mps": 1.8731752233415218,
+      "acknowledged_packets": 532,
+      "cycles": 532,
+      "terminal_brake": {
+        "event": "terminal_brake_acknowledgement",
+        "request_monotonic_s": 2349.0397972,
+        "acknowledged": true,
+        "completion_monotonic_s": 2349.046373016
+      },
+      "terminal_ack_ms": 6.575815999894985,
+      "settings_restored": true,
+      "no_actor_leaks": true,
+      "invalid_reason_counts": {
+        "bounded_surface_only": 1,
+        "unconfirmed_or_invalid_depth": 494
+      },
+      "warmup_tracking_wall_s": [
+        2.772105902000021,
+        0.02415938100011772,
+        0.11778585999991265,
+        0.018454719000146724
+      ],
+      "acceptance": "MOVING_FAULT_RESPONSE_OBSERVED_RUN_NOT_NORMAL_ACCEPTANCE",
+      "fault": "invalid_depth",
+      "injection_frame": 387073,
+      "prefault_speed_mps": 1.5844348235335026,
+      "acknowledged_postfault_packets": 493,
+      "first_physical_stop": {
+        "frame_id": 387076,
+        "speed_mps": 8.536893255180357e-05,
+        "projected_box_gap_m": 13.944415185582045
+      },
+      "initial_postfault_samples": [
+        1.6100040334937837,
+        1.4023614666172501,
+        0.1668039316247916,
+        8.536893255180357e-05,
+        0.0,
+        0.0
+      ],
+      "terminal_ack_is_fault_response": false
+    }
+  }
+}

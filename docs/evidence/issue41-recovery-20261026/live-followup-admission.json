@@ -1,0 +1,11 @@
+{
+  "status": "IDENTITY_AND_LOADER_PASS",
+  "config_identity_sha256": "b95113964dda9ac54cdea2cf861ea596be23776c9f16d7a0e0f6fc27bda12a12",
+  "config_file_sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+  "runner_scope_sha256": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+  "runner_base_revision": "897bd126cb098ccc29a9a16f9b06c1052ca13d73",
+  "publication_state": "ISSUE41_RECOVERY_EXACT_BINDING_USER_AUTHORIZED_LIVE_ACCEPTANCE_PENDING",
+  "cruise_mps": 4.0,
+  "admitted_profile": "stationary_vehicle_g2_only",
+  "live_acceptance": false
+}

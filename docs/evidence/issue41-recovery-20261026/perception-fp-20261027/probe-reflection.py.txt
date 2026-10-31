@@ -1,0 +1,22 @@
+"""Offline reflection consistency diagnostic; no production suppression rule."""
+import json
+from pathlib import Path
+from dataclasses import asdict
+import numpy as np
+from perception.object_detection import ObjectDetector
+from perception.types import PerceptionConfig
+root=Path(__file__).resolve().parents[4];out=Path(__file__).parent;run=root/"runs/issue41/recovery-stop-02"
+rows=[json.loads(l) for l in (run/"cycles.jsonl").read_text().splitlines()]
+backend=ObjectDetector(PerceptionConfig(model_name=str(root/"yolo26n.pt")))
+results=[]
+try:
+    for row in rows:
+        if row.get("event")!="evaluation_after_dispatch" or not 27140<=row["frame_id"]<=27156 or not row.get("perception_batch"):continue
+        image=np.load(run/f"frames/{row['frame_id']}-rgb.npy");detections=backend.detect(image[:,::-1].copy())
+        returned=[]
+        for d in detections:
+            value=asdict(d);b=value["bounding_box"];value["original_image_box"]={"x_min":640-b["x_max"],"x_max":640-b["x_min"],"y_min":b["y_min"],"y_max":b["y_max"]};returned.append(value)
+        results.append({"frame_id":row["frame_id"],"detections":returned})
+finally:backend.close()
+(out/"reflection-probe.json").write_text(json.dumps({"diagnostic_only":True,"rows":results},indent=2)+"\n")
+print(json.dumps(next(r for r in results if r["frame_id"]==27146)))

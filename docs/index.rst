@@ -51,6 +51,8 @@ demonstration for the autonomous perception and navigation library.
    detector_contracts
    lane_recovery
    stack_skeleton
+   issue41_control_cycle
+   issue41_first_stop_runner
    kinematic_world
    parking
    evidence/E5-P1/README
@@ -117,3 +119,9 @@ demonstration for the autonomous perception and navigation library.
    :maxdepth: 1
 
    live_session_20261029
+
+.. toctree::
+   :hidden:
+
+   release_workflow
+   evidence/release-20261031/ai-journal

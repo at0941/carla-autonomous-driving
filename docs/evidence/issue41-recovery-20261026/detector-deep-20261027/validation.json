@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-27",
+  "status": "CHECKS_PASS",
+  "acceptance": "BLOCKED \u2014 detector/model defect requires focused follow-up",
+  "commands": [
+    {
+      "name": "focused",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_issue41_false_positive_evidence.py",
+        "tests/unit/test_issue41_approach_qualification.py",
+        "tests/unit/test_issue41_recovery.py",
+        "tests/unit/test_first_stop_runner.py",
+        "tests/unit/test_rgbd_control_loop.py",
+        "tests/unit/test_issue41_contracts.py",
+        "tests/unit/test_g1_admission.py"
+      ],
+      "returncode": 0,
+      "wall_s": 3.62874162099979,
+      "log_sha256": "cec2bcfd953879a7b21585da832fe4583d452a600e2d89d28f2d022d5e4f8e4a"
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "wall_s": 32.23773449100008,
+      "log_sha256": "65bacc30b19062ee7af2c89007d6d579cc064a8061d0a95432254a63c5fedf9b"
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "returncode": 0,
+      "wall_s": 0.028306465999776265,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "name": "boundary",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "scripts/check_simulator_boundary.py",
+        "--smoke"
+      ],
+      "returncode": 0,
+      "wall_s": 5.122208429999773,
+      "log_sha256": "6edc5837e982fe8d1d596ffc7012e096b1948167c4484f5e5d3b8548cd781b50"
+    },
+    {
+      "name": "sphinx",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/sphinx-build",
+        "-W",
+        "docs",
+        "docs/_build/html"
+      ],
+      "returncode": 0,
+      "wall_s": 2.203094215999954,
+      "log_sha256": "63450a0a91cab8f405770ce900eb9a02ca9eaf956ff670d826330d34741aaebb"
+    },
+    {
+      "name": "admission",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "scripts/check_g1_admission.py"
+      ],
+      "returncode": 0,
+      "wall_s": 0.2707910819999597,
+      "log_sha256": "5c8bdf1a3efdd8471a63d4edebf618f059aa7e579cad39e4fa5f5f8744bef1a0"
+    },
+    {
+      "name": "negative-probes",
+      "command": [
+        "/home/alan/26-S2-Assignment2-Group7/.venv/bin/python",
+        "docs/evidence/issue41-recovery-20261026/verify-proposal.py.txt"
+      ],
+      "returncode": 0,
+      "wall_s": 0.611974798999654,
+      "log_sha256": "c350690e9a23e618c4a40363a68df00545dd1c445523101a65ed671efef25d6b"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "wall_s": 0.008321121999870229,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cached-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 0,
+      "wall_s": 0.003699153000525257,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "archive": "validation-logs.zip",
+  "archive_sha256": "5ece35e14d07b157afafc45cc2209257bc97a8c28c0d057f43d4b94826dcbdfc",
+  "raw_log_directory": "/home/alan/issue41-live/runs/issue41/detector-deep-20261027-validation",
+  "raw_logs_edited": false,
+  "production_changed": false,
+  "focused_tests": "100 passed",
+  "full_pytest": "1066 passed, 1 skipped, 3 subtests passed",
+  "source_config_model_changed": false,
+  "new_live_acceptance": "NOT_RUN_NO_VALIDATED_FIX"
+}

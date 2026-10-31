@@ -1,0 +1,3147 @@
+{
+  "diagnostic_grid_only": true,
+  "production_settings_unchanged": true,
+  "matching_iou_0_5": "Evaluation association, not a production filter",
+  "summary": [
+    {
+      "image_size": 512,
+      "border_crop_px": 0,
+      "false_region_car_outputs": 10,
+      "false_region_max_confidence": 0.47140857577323914,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 11
+    },
+    {
+      "image_size": 640,
+      "border_crop_px": 0,
+      "false_region_car_outputs": 12,
+      "false_region_max_confidence": 0.5587843656539917,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 12
+    },
+    {
+      "image_size": 768,
+      "border_crop_px": 0,
+      "false_region_car_outputs": 3,
+      "false_region_max_confidence": 0.431803435087204,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 12
+    },
+    {
+      "image_size": 640,
+      "border_crop_px": 4,
+      "false_region_car_outputs": 14,
+      "false_region_max_confidence": 0.6265823841094971,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 12
+    },
+    {
+      "image_size": 640,
+      "border_crop_px": 8,
+      "false_region_car_outputs": 14,
+      "false_region_max_confidence": 0.6115065813064575,
+      "accepted_positive_inputs": 12,
+      "positive_car_matches_at_iou_0_5": 12
+    }
+  ],
+  "rows": [
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27140-rgb.npy",
+      "frame_id": 27140,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27141-rgb.npy",
+      "frame_id": 27141,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27142-rgb.npy",
+      "frame_id": 27142,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27143-rgb.npy",
+      "frame_id": 27143,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27144-rgb.npy",
+      "frame_id": 27144,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27145-rgb.npy",
+      "frame_id": 27145,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          566.9420776367188,
+          199.50164794921875,
+          625.8336791992188,
+          238.7407684326172
+        ],
+        "confidence": 0.293287456035614,
+        "reference_iou": 0.8438568491616789
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27146-rgb.npy",
+      "frame_id": 27146,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27147-rgb.npy",
+      "frame_id": 27147,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27148-rgb.npy",
+      "frame_id": 27148,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          574.2019653320312,
+          198.31036376953125,
+          638.3555908203125,
+          240.40005493164062
+        ],
+        "confidence": 0.27845486998558044,
+        "reference_iou": 0.7824908249766719
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27149-rgb.npy",
+      "frame_id": 27149,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          576.6893310546875,
+          198.9478759765625,
+          639.5269775390625,
+          241.42031860351562
+        ],
+        "confidence": 0.3444165587425232,
+        "reference_iou": 0.7483899153443944
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27150-rgb.npy",
+      "frame_id": 27150,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.138671875,
+          196.99542236328125,
+          639.5900268554688,
+          240.11685180664062
+        ],
+        "confidence": 0.4120222330093384,
+        "reference_iou": 0.6924427677283019
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27151-rgb.npy",
+      "frame_id": 27151,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.281982421875,
+          196.9586944580078,
+          639.5169067382812,
+          239.99801635742188
+        ],
+        "confidence": 0.33220693469047546,
+        "reference_iou": 0.6890531647196467
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27152-rgb.npy",
+      "frame_id": 27152,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.355224609375,
+          196.78860473632812,
+          639.5193481445312,
+          239.16455078125
+        ],
+        "confidence": 0.39732256531715393,
+        "reference_iou": 0.6735583467956942
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27153-rgb.npy",
+      "frame_id": 27153,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.1724853515625,
+          197.18399047851562,
+          639.5751953125,
+          239.8625946044922
+        ],
+        "confidence": 0.42769360542297363,
+        "reference_iou": 0.6910153474016549
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27154-rgb.npy",
+      "frame_id": 27154,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.4268188476562,
+          197.3878173828125,
+          639.471923828125,
+          239.0501708984375
+        ],
+        "confidence": 0.3296011686325073,
+        "reference_iou": 0.6794974819875514
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27155-rgb.npy",
+      "frame_id": 27155,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.5626220703125,
+          195.84902954101562,
+          639.1802978515625,
+          239.163330078125
+        ],
+        "confidence": 0.2958829700946808,
+        "reference_iou": 0.6617823322226095
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27156-rgb.npy",
+      "frame_id": 27156,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.28759765625,
+          197.5220489501953,
+          639.5661010742188,
+          239.06295776367188
+        ],
+        "confidence": 0.47140857577323914,
+        "reference_iou": 0.6824372375793818
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/107-rgb.npy",
+      "frame_id": 765232,
+      "scenario": "approach",
+      "reference": [
+        306.0046241309944,
+        185.08790446080877,
+        333.9953495750074,
+        205.3209842545113
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          308.18902587890625,
+          186.7298126220703,
+          332.2367858886719,
+          204.097412109375
+        ],
+        "confidence": 0.5925367474555969,
+        "reference_iou": 0.7374596718974018
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/175-rgb.npy",
+      "frame_id": 765300,
+      "scenario": "approach",
+      "reference": [
+        288.9084512488362,
+        189.43296211661152,
+        351.0914640619986,
+        236.25202886596662
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          297.175537109375,
+          193.34396362304688,
+          345.91455078125,
+          231.97128295898438
+        ],
+        "confidence": 0.5131679177284241,
+        "reference_iou": 0.646661184465438
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/190-rgb.npy",
+      "frame_id": 765315,
+      "scenario": "approach",
+      "reference": [
+        277.4402676566395,
+        191.62241239951695,
+        362.5596522939682,
+        257.0007415205592
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          285.479248046875,
+          192.0050048828125,
+          356.1990051269531,
+          248.53355407714844
+        ],
+        "confidence": 0.6349242925643921,
+        "reference_iou": 0.7183668901480512
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/106-rgb.npy",
+      "frame_id": 765452,
+      "scenario": "short_occlusion",
+      "reference": [
+        306.1168534363709,
+        185.0536714786612,
+        333.88305442305233,
+        205.11787482522288
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          308.3209228515625,
+          187.05154418945312,
+          332.060791015625,
+          203.49098205566406
+        ],
+        "confidence": 0.5435798168182373,
+        "reference_iou": 0.7005302318261243
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/184-rgb.npy",
+      "frame_id": 765530,
+      "scenario": "short_occlusion",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          290.27264404296875,
+          192.04708862304688,
+          351.2596435546875,
+          240.6773681640625
+        ],
+        "confidence": 0.554485559463501,
+        "reference_iou": 0.7081084283920869
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/194-rgb.npy",
+      "frame_id": 765540,
+      "scenario": "short_occlusion",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          280.5416259765625,
+          198.90164184570312,
+          359.10491943359375,
+          254.87094116210938
+        ],
+        "confidence": 0.32374849915504456,
+        "reference_iou": 0.637943316108005
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/107-rgb.npy",
+      "frame_id": 765674,
+      "scenario": "continuity_risk",
+      "reference": [
+        302.5330335966519,
+        185.08790442190357,
+        330.5237588115735,
+        205.3209840233802
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          305.07220458984375,
+          186.77085876464844,
+          328.589599609375,
+          203.14132690429688
+        ],
+        "confidence": 0.5540932416915894,
+        "reference_iou": 0.6797890614425
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/133-rgb.npy",
+      "frame_id": 765700,
+      "scenario": "continuity_risk",
+      "reference": [
+        313.9614792608076,
+        186.17555046088742,
+        349.4036632703523,
+        212.0617266174224
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/192-rgb.npy",
+      "frame_id": 765759,
+      "scenario": "continuity_risk",
+      "reference": [
+        258.6278807717535,
+        191.9935848291005,
+        348.1500130016197,
+        260.9835602351129
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          267.51959228515625,
+          194.13790893554688,
+          341.4634704589844,
+          252.51834106445312
+        ],
+        "confidence": 0.7996214628219604,
+        "reference_iou": 0.6989612864661129
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/110-rgb.npy",
+      "frame_id": 765898,
+      "scenario": "failure_recovery",
+      "reference": [
+        305.65664869117234,
+        185.1934439877673,
+        334.3432762131043,
+        205.9505115478141
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          308.3062438964844,
+          187.4921417236328,
+          332.5814514160156,
+          204.24461364746094
+        ],
+        "confidence": 0.5202370882034302,
+        "reference_iou": 0.6829617114125337
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/184-rgb.npy",
+      "frame_id": 765972,
+      "scenario": "failure_recovery",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          290.4421691894531,
+          191.36351013183594,
+          351.3049621582031,
+          240.69329833984375
+        ],
+        "confidence": 0.587788999080658,
+        "reference_iou": 0.7168311336717837
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/194-rgb.npy",
+      "frame_id": 765982,
+      "scenario": "failure_recovery",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 512,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          280.5804748535156,
+          193.49362182617188,
+          359.20452880859375,
+          254.84927368164062
+        ],
+        "confidence": 0.40072786808013916,
+        "reference_iou": 0.6998783313275784
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27140-rgb.npy",
+      "frame_id": 27140,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27141-rgb.npy",
+      "frame_id": 27141,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27142-rgb.npy",
+      "frame_id": 27142,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27143-rgb.npy",
+      "frame_id": 27143,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27144-rgb.npy",
+      "frame_id": 27144,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27145-rgb.npy",
+      "frame_id": 27145,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          566.927734375,
+          199.30032348632812,
+          626.1845703125,
+          239.12521362304688
+        ],
+        "confidence": 0.5587843656539917,
+        "reference_iou": 0.861162916319948
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27146-rgb.npy",
+      "frame_id": 27146,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          569.1085205078125,
+          199.28463745117188,
+          629.4266357421875,
+          239.27560424804688
+        ],
+        "confidence": 0.5552809834480286,
+        "reference_iou": 0.9415221481608005
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27147-rgb.npy",
+      "frame_id": 27147,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          571.8273315429688,
+          199.65335083007812,
+          633.5039672851562,
+          240.43698120117188
+        ],
+        "confidence": 0.5369552969932556,
+        "reference_iou": 0.8771077138846922
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27148-rgb.npy",
+      "frame_id": 27148,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          573.8541870117188,
+          198.88754272460938,
+          637.3309936523438,
+          241.28125
+        ],
+        "confidence": 0.40790146589279175,
+        "reference_iou": 0.8145807579453453
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27149-rgb.npy",
+      "frame_id": 27149,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          576.56396484375,
+          198.6367645263672,
+          639.559326171875,
+          241.5720977783203
+        ],
+        "confidence": 0.5360297560691833,
+        "reference_iou": 0.7425567626485609
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27150-rgb.npy",
+      "frame_id": 27150,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.962890625,
+          199.30044555664062,
+          639.643798828125,
+          240.20626831054688
+        ],
+        "confidence": 0.5478401780128479,
+        "reference_iou": 0.7061470518418119
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27151-rgb.npy",
+      "frame_id": 27151,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.747802734375,
+          198.4775390625,
+          639.685546875,
+          239.64703369140625
+        ],
+        "confidence": 0.4357474446296692,
+        "reference_iou": 0.6973159568062229
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27152-rgb.npy",
+      "frame_id": 27152,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.672119140625,
+          198.88601684570312,
+          639.6513671875,
+          239.83694458007812
+        ],
+        "confidence": 0.4274387061595917,
+        "reference_iou": 0.7073962688893733
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27153-rgb.npy",
+      "frame_id": 27153,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.9996948242188,
+          198.86151123046875,
+          639.6516723632812,
+          240.25238037109375
+        ],
+        "confidence": 0.3165813386440277,
+        "reference_iou": 0.7087234840190182
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27154-rgb.npy",
+      "frame_id": 27154,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.836669921875,
+          198.92535400390625,
+          639.678955078125,
+          239.74850463867188
+        ],
+        "confidence": 0.4548720121383667,
+        "reference_iou": 0.7041094952908501
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27155-rgb.npy",
+      "frame_id": 27155,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.83447265625,
+          199.31857299804688,
+          639.71484375,
+          241.38327026367188
+        ],
+        "confidence": 0.4056547284126282,
+        "reference_iou": 0.7131990641608571
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27156-rgb.npy",
+      "frame_id": 27156,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          578.8736572265625,
+          198.70416259765625,
+          639.695068359375,
+          241.19940185546875
+        ],
+        "confidence": 0.5417370200157166,
+        "reference_iou": 0.7159325035720187
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/107-rgb.npy",
+      "frame_id": 765232,
+      "scenario": "approach",
+      "reference": [
+        306.0046241309944,
+        185.08790446080877,
+        333.9953495750074,
+        205.3209842545113
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          308.20599365234375,
+          185.77609252929688,
+          331.25091552734375,
+          203.59280395507812
+        ],
+        "confidence": 0.644123911857605,
+        "reference_iou": 0.7249810208358611
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/175-rgb.npy",
+      "frame_id": 765300,
+      "scenario": "approach",
+      "reference": [
+        288.9084512488362,
+        189.43296211661152,
+        351.0914640619986,
+        236.25202886596662
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          293.951904296875,
+          189.58493041992188,
+          345.9654541015625,
+          231.29550170898438
+        ],
+        "confidence": 0.32880422472953796,
+        "reference_iou": 0.7451918901751702
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/190-rgb.npy",
+      "frame_id": 765315,
+      "scenario": "approach",
+      "reference": [
+        277.4402676566395,
+        191.62241239951695,
+        362.5596522939682,
+        257.0007415205592
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          284.61395263671875,
+          189.44097900390625,
+          355.31842041015625,
+          250.044677734375
+        ],
+        "confidence": 0.7875047922134399,
+        "reference_iou": 0.7222539883294293
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/106-rgb.npy",
+      "frame_id": 765452,
+      "scenario": "short_occlusion",
+      "reference": [
+        306.1168534363709,
+        185.0536714786612,
+        333.88305442305233,
+        205.11787482522288
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          308.35150146484375,
+          186.111328125,
+          331.21966552734375,
+          203.21588134765625
+        ],
+        "confidence": 0.6506652235984802,
+        "reference_iou": 0.7021091783223098
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/184-rgb.npy",
+      "frame_id": 765530,
+      "scenario": "short_occlusion",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          289.5805358886719,
+          190.26177978515625,
+          351.7071228027344,
+          239.9017333984375
+        ],
+        "confidence": 0.3182510733604431,
+        "reference_iou": 0.7267564777435462
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/194-rgb.npy",
+      "frame_id": 765540,
+      "scenario": "short_occlusion",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          282.08233642578125,
+          190.07855224609375,
+          359.20599365234375,
+          255.00436401367188
+        ],
+        "confidence": 0.8025975227355957,
+        "reference_iou": 0.6829571291143294
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/107-rgb.npy",
+      "frame_id": 765674,
+      "scenario": "continuity_risk",
+      "reference": [
+        302.5330335966519,
+        185.08790442190357,
+        330.5237588115735,
+        205.3209840233802
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          305.30267333984375,
+          181.1775665283203,
+          328.2080078125,
+          203.26512145996094
+        ],
+        "confidence": 0.5807672739028931,
+        "reference_iou": 0.6347786556799967
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/133-rgb.npy",
+      "frame_id": 765700,
+      "scenario": "continuity_risk",
+      "reference": [
+        313.9614792608076,
+        186.17555046088742,
+        349.4036632703523,
+        212.0617266174224
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          316.0146484375,
+          185.21536254882812,
+          346.796875,
+          208.54183959960938
+        ],
+        "confidence": 0.4881635308265686,
+        "reference_iou": 0.727001181697797
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/192-rgb.npy",
+      "frame_id": 765759,
+      "scenario": "continuity_risk",
+      "reference": [
+        258.6278807717535,
+        191.9935848291005,
+        348.1500130016197,
+        260.9835602351129
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          267.98150634765625,
+          191.0062255859375,
+          341.68572998046875,
+          251.69305419921875
+        ],
+        "confidence": 0.813306450843811,
+        "reference_iou": 0.7041401620771452
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/110-rgb.npy",
+      "frame_id": 765898,
+      "scenario": "failure_recovery",
+      "reference": [
+        305.65664869117234,
+        185.1934439877673,
+        334.3432762131043,
+        205.9505115478141
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          307.77783203125,
+          185.01583862304688,
+          331.958251953125,
+          203.92459106445312
+        ],
+        "confidence": 0.607522189617157,
+        "reference_iou": 0.7551995004449186
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/184-rgb.npy",
+      "frame_id": 765972,
+      "scenario": "failure_recovery",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          289.6871337890625,
+          190.05892944335938,
+          351.8409423828125,
+          239.86672973632812
+        ],
+        "confidence": 0.30675211548805237,
+        "reference_iou": 0.7243880212985151
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/194-rgb.npy",
+      "frame_id": 765982,
+      "scenario": "failure_recovery",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 640,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          281.9613952636719,
+          189.8721923828125,
+          359.2300720214844,
+          255.07318115234375
+        ],
+        "confidence": 0.8146505355834961,
+        "reference_iou": 0.6834198127220991
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27140-rgb.npy",
+      "frame_id": 27140,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27141-rgb.npy",
+      "frame_id": 27141,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27142-rgb.npy",
+      "frame_id": 27142,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27143-rgb.npy",
+      "frame_id": 27143,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27144-rgb.npy",
+      "frame_id": 27144,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27145-rgb.npy",
+      "frame_id": 27145,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27146-rgb.npy",
+      "frame_id": 27146,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          569.555419921875,
+          200.950439453125,
+          629.324951171875,
+          239.79428100585938
+        ],
+        "confidence": 0.431803435087204,
+        "reference_iou": 0.9061975806230311
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27147-rgb.npy",
+      "frame_id": 27147,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27148-rgb.npy",
+      "frame_id": 27148,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          574.6857299804688,
+          201.17494201660156,
+          637.9744873046875,
+          241.85345458984375
+        ],
+        "confidence": 0.36489489674568176,
+        "reference_iou": 0.75091871332998
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27149-rgb.npy",
+      "frame_id": 27149,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          577.3880004882812,
+          198.958984375,
+          639.6859741210938,
+          242.06903076171875
+        ],
+        "confidence": 0.2899594008922577,
+        "reference_iou": 0.7273633185947997
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27150-rgb.npy",
+      "frame_id": 27150,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27151-rgb.npy",
+      "frame_id": 27151,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27152-rgb.npy",
+      "frame_id": 27152,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27153-rgb.npy",
+      "frame_id": 27153,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27154-rgb.npy",
+      "frame_id": 27154,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27155-rgb.npy",
+      "frame_id": 27155,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27156-rgb.npy",
+      "frame_id": 27156,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/107-rgb.npy",
+      "frame_id": 765232,
+      "scenario": "approach",
+      "reference": [
+        306.0046241309944,
+        185.08790446080877,
+        333.9953495750074,
+        205.3209842545113
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          307.7628479003906,
+          180.7159881591797,
+          332.2373352050781,
+          203.5989532470703
+        ],
+        "confidence": 0.6438202261924744,
+        "reference_iou": 0.6728385468434087
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/175-rgb.npy",
+      "frame_id": 765300,
+      "scenario": "approach",
+      "reference": [
+        288.9084512488362,
+        189.43296211661152,
+        351.0914640619986,
+        236.25202886596662
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          294.0055236816406,
+          190.465087890625,
+          346.168212890625,
+          230.92559814453125
+        ],
+        "confidence": 0.39212948083877563,
+        "reference_iou": 0.7249312403738419
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/190-rgb.npy",
+      "frame_id": 765315,
+      "scenario": "approach",
+      "reference": [
+        277.4402676566395,
+        191.62241239951695,
+        362.5596522939682,
+        257.0007415205592
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          284.6993713378906,
+          208.3118133544922,
+          355.8196716308594,
+          248.91835021972656
+        ],
+        "confidence": 0.6385018825531006,
+        "reference_iou": 0.5189520615492538
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/106-rgb.npy",
+      "frame_id": 765452,
+      "scenario": "short_occlusion",
+      "reference": [
+        306.1168534363709,
+        185.0536714786612,
+        333.88305442305233,
+        205.11787482522288
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          308.11407470703125,
+          180.88833618164062,
+          332.0351257324219,
+          203.04763793945312
+        ],
+        "confidence": 0.6701754331588745,
+        "reference_iou": 0.6554050649485627
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/184-rgb.npy",
+      "frame_id": 765530,
+      "scenario": "short_occlusion",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          290.4593811035156,
+          202.4472198486328,
+          350.4217529296875,
+          239.4841766357422
+        ],
+        "confidence": 0.627657949924469,
+        "reference_iou": 0.5302367545374442
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/194-rgb.npy",
+      "frame_id": 765540,
+      "scenario": "short_occlusion",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          280.837890625,
+          210.82666015625,
+          358.6970520019531,
+          255.73348999023438
+        ],
+        "confidence": 0.4080037772655487,
+        "reference_iou": 0.5072647211532852
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/107-rgb.npy",
+      "frame_id": 765674,
+      "scenario": "continuity_risk",
+      "reference": [
+        302.5330335966519,
+        185.08790442190357,
+        330.5237588115735,
+        205.3209840233802
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          305.7788391113281,
+          179.73753356933594,
+          328.4364013671875,
+          202.96694946289062
+        ],
+        "confidence": 0.48404666781425476,
+        "reference_iou": 0.5891742833327063
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/133-rgb.npy",
+      "frame_id": 765700,
+      "scenario": "continuity_risk",
+      "reference": [
+        313.9614792608076,
+        186.17555046088742,
+        349.4036632703523,
+        212.0617266174224
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          316.1139831542969,
+          189.19122314453125,
+          346.38665771484375,
+          209.2480926513672
+        ],
+        "confidence": 0.5273500680923462,
+        "reference_iou": 0.6617981713321411
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/192-rgb.npy",
+      "frame_id": 765759,
+      "scenario": "continuity_risk",
+      "reference": [
+        258.6278807717535,
+        191.9935848291005,
+        348.1500130016197,
+        260.9835602351129
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          266.8531799316406,
+          193.5890655517578,
+          341.2033386230469,
+          252.80003356933594
+        ],
+        "confidence": 0.31105926632881165,
+        "reference_iou": 0.7127999380883272
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/110-rgb.npy",
+      "frame_id": 765898,
+      "scenario": "failure_recovery",
+      "reference": [
+        305.65664869117234,
+        185.1934439877673,
+        334.3432762131043,
+        205.9505115478141
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          307.67120361328125,
+          182.54014587402344,
+          333.1395263671875,
+          203.8369903564453
+        ],
+        "confidence": 0.5955642461776733,
+        "reference_iou": 0.7161413646115987
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/184-rgb.npy",
+      "frame_id": 765972,
+      "scenario": "failure_recovery",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          290.51898193359375,
+          202.29568481445312,
+          350.413330078125,
+          239.486328125
+        ],
+        "confidence": 0.6064256429672241,
+        "reference_iou": 0.5318329783304039
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/194-rgb.npy",
+      "frame_id": 765982,
+      "scenario": "failure_recovery",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 768,
+      "border_crop_px": 0,
+      "best_overlapping_car": {
+        "box": [
+          280.89178466796875,
+          211.03082275390625,
+          358.7227478027344,
+          255.76705932617188
+        ],
+        "confidence": 0.4050292670726776,
+        "reference_iou": 0.5051546923226616
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27140-rgb.npy",
+      "frame_id": 27140,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27141-rgb.npy",
+      "frame_id": 27141,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27142-rgb.npy",
+      "frame_id": 27142,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27143-rgb.npy",
+      "frame_id": 27143,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          562.6670532226562,
+          199.1790771484375,
+          619.859619140625,
+          238.33175659179688
+        ],
+        "confidence": 0.38527458906173706,
+        "reference_iou": 0.7086564046923203
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27144-rgb.npy",
+      "frame_id": 27144,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          564.7332763671875,
+          199.3076629638672,
+          622.6101684570312,
+          238.2050323486328
+        ],
+        "confidence": 0.3924664258956909,
+        "reference_iou": 0.7644141479355641
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27145-rgb.npy",
+      "frame_id": 27145,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          567.3597412109375,
+          198.66836547851562,
+          626.3616333007812,
+          239.10476684570312
+        ],
+        "confidence": 0.44093042612075806,
+        "reference_iou": 0.8689729623876696
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27146-rgb.npy",
+      "frame_id": 27146,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          569.1580810546875,
+          198.57203674316406,
+          629.6748657226562,
+          239.2665252685547
+        ],
+        "confidence": 0.5538302659988403,
+        "reference_iou": 0.9416135159928612
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27147-rgb.npy",
+      "frame_id": 27147,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          570.8422241210938,
+          197.1707305908203,
+          635.2628784179688,
+          240.71234130859375
+        ],
+        "confidence": 0.2792920172214508,
+        "reference_iou": 0.8510847469374432
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27148-rgb.npy",
+      "frame_id": 27148,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          573.9930419921875,
+          197.51046752929688,
+          635.6390991210938,
+          240.9532012939453
+        ],
+        "confidence": 0.5560926198959351,
+        "reference_iou": 0.8129219156607256
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27149-rgb.npy",
+      "frame_id": 27149,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          577.3106689453125,
+          198.21548461914062,
+          635.6845703125,
+          239.801513671875
+        ],
+        "confidence": 0.5865498781204224,
+        "reference_iou": 0.7570442290399358
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27150-rgb.npy",
+      "frame_id": 27150,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          578.634521484375,
+          198.90374755859375,
+          635.6771240234375,
+          240.21035766601562
+        ],
+        "confidence": 0.5613657832145691,
+        "reference_iou": 0.7556059034741348
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27151-rgb.npy",
+      "frame_id": 27151,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          578.63134765625,
+          198.21693420410156,
+          635.68408203125,
+          239.1725616455078
+        ],
+        "confidence": 0.5635641813278198,
+        "reference_iou": 0.7278997049159562
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27152-rgb.npy",
+      "frame_id": 27152,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          578.6174926757812,
+          199.19949340820312,
+          635.6489868164062,
+          239.80287170410156
+        ],
+        "confidence": 0.5046142339706421,
+        "reference_iou": 0.7474125307100181
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27153-rgb.npy",
+      "frame_id": 27153,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          578.6315307617188,
+          198.0800323486328,
+          635.6902465820312,
+          240.46209716796875
+        ],
+        "confidence": 0.5909440517425537,
+        "reference_iou": 0.7472032790453526
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27154-rgb.npy",
+      "frame_id": 27154,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          578.620361328125,
+          198.53211975097656,
+          635.6328125,
+          239.34765625
+        ],
+        "confidence": 0.5510358810424805,
+        "reference_iou": 0.7361817874463065
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27155-rgb.npy",
+      "frame_id": 27155,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          578.5856323242188,
+          197.95140075683594,
+          635.7083129882812,
+          240.9580535888672
+        ],
+        "confidence": 0.6028041243553162,
+        "reference_iou": 0.7539108074531459
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27156-rgb.npy",
+      "frame_id": 27156,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          578.6267700195312,
+          198.58766174316406,
+          635.6869506835938,
+          240.2374267578125
+        ],
+        "confidence": 0.6265823841094971,
+        "reference_iou": 0.7512295299978308
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/107-rgb.npy",
+      "frame_id": 765232,
+      "scenario": "approach",
+      "reference": [
+        306.0046241309944,
+        185.08790446080877,
+        333.9953495750074,
+        205.3209842545113
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          308.31610107421875,
+          185.69483947753906,
+          331.24517822265625,
+          203.72674560546875
+        ],
+        "confidence": 0.6350399255752563,
+        "reference_iou": 0.7300490913478109
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/175-rgb.npy",
+      "frame_id": 765300,
+      "scenario": "approach",
+      "reference": [
+        288.9084512488362,
+        189.43296211661152,
+        351.0914640619986,
+        236.25202886596662
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          293.9274597167969,
+          189.10865783691406,
+          346.0701599121094,
+          231.0802459716797
+        ],
+        "confidence": 0.48469972610473633,
+        "reference_iou": 0.7416012566571077
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/190-rgb.npy",
+      "frame_id": 765315,
+      "scenario": "approach",
+      "reference": [
+        277.4402676566395,
+        191.62241239951695,
+        362.5596522939682,
+        257.0007415205592
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          284.7066345214844,
+          189.5915985107422,
+          355.4811096191406,
+          249.94126892089844
+        ],
+        "confidence": 0.7990015745162964,
+        "reference_iou": 0.7230177746323222
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/106-rgb.npy",
+      "frame_id": 765452,
+      "scenario": "short_occlusion",
+      "reference": [
+        306.1168534363709,
+        185.0536714786612,
+        333.88305442305233,
+        205.11787482522288
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          308.50921630859375,
+          186.13140869140625,
+          331.1553649902344,
+          203.27630615234375
+        ],
+        "confidence": 0.6518275141716003,
+        "reference_iou": 0.6969327331901392
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/184-rgb.npy",
+      "frame_id": 765530,
+      "scenario": "short_occlusion",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          289.3665771484375,
+          190.06240844726562,
+          351.27874755859375,
+          240.1249237060547
+        ],
+        "confidence": 0.4420836567878723,
+        "reference_iou": 0.7254169392076454
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/194-rgb.npy",
+      "frame_id": 765540,
+      "scenario": "short_occlusion",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          282.1047668457031,
+          190.13609313964844,
+          359.0284118652344,
+          255.0513458251953
+        ],
+        "confidence": 0.7472711801528931,
+        "reference_iou": 0.6821686772303749
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/107-rgb.npy",
+      "frame_id": 765674,
+      "scenario": "continuity_risk",
+      "reference": [
+        302.5330335966519,
+        185.08790442190357,
+        330.5237588115735,
+        205.3209840233802
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          305.3098449707031,
+          181.1220245361328,
+          328.1376037597656,
+          203.38645935058594
+        ],
+        "confidence": 0.5976057648658752,
+        "reference_iou": 0.6359166040992108
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/133-rgb.npy",
+      "frame_id": 765700,
+      "scenario": "continuity_risk",
+      "reference": [
+        313.9614792608076,
+        186.17555046088742,
+        349.4036632703523,
+        212.0617266174224
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          316.1002502441406,
+          185.7319793701172,
+          346.7786865234375,
+          208.63916015625
+        ],
+        "confidence": 0.5033325552940369,
+        "reference_iou": 0.7401676681912317
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/192-rgb.npy",
+      "frame_id": 765759,
+      "scenario": "continuity_risk",
+      "reference": [
+        258.6278807717535,
+        191.9935848291005,
+        348.1500130016197,
+        260.9835602351129
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          267.9580078125,
+          191.20391845703125,
+          341.6846923828125,
+          251.7435760498047
+        ],
+        "confidence": 0.8306494355201721,
+        "reference_iou": 0.7065964105536211
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/110-rgb.npy",
+      "frame_id": 765898,
+      "scenario": "failure_recovery",
+      "reference": [
+        305.65664869117234,
+        185.1934439877673,
+        334.3432762131043,
+        205.9505115478141
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          308.10601806640625,
+          185.625,
+          331.78466796875,
+          203.9461669921875
+        ],
+        "confidence": 0.6067037582397461,
+        "reference_iou": 0.7285587464051919
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/184-rgb.npy",
+      "frame_id": 765972,
+      "scenario": "failure_recovery",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          289.4424743652344,
+          189.89820861816406,
+          351.25933837890625,
+          240.08883666992188
+        ],
+        "confidence": 0.4288116991519928,
+        "reference_iou": 0.7220462693156676
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/194-rgb.npy",
+      "frame_id": 765982,
+      "scenario": "failure_recovery",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 640,
+      "border_crop_px": 4,
+      "best_overlapping_car": {
+        "box": [
+          282.0084228515625,
+          190.00372314453125,
+          359.0647888183594,
+          255.11700439453125
+        ],
+        "confidence": 0.781076967716217,
+        "reference_iou": 0.6830467823172889
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27140-rgb.npy",
+      "frame_id": 27140,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27141-rgb.npy",
+      "frame_id": 27141,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27142-rgb.npy",
+      "frame_id": 27142,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          560.72119140625,
+          199.4687042236328,
+          617.0352783203125,
+          237.92385864257812
+        ],
+        "confidence": 0.37924903631210327,
+        "reference_iou": 0.6413094923461257
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27143-rgb.npy",
+      "frame_id": 27143,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          562.6595458984375,
+          199.05479431152344,
+          619.4761352539062,
+          238.11764526367188
+        ],
+        "confidence": 0.2802164852619171,
+        "reference_iou": 0.7017683171331605
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27144-rgb.npy",
+      "frame_id": 27144,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          564.9649658203125,
+          197.82354736328125,
+          622.6134033203125,
+          237.87738037109375
+        ],
+        "confidence": 0.46664097905158997,
+        "reference_iou": 0.7479651547873666
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27145-rgb.npy",
+      "frame_id": 27145,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": null
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27146-rgb.npy",
+      "frame_id": 27146,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          569.1519165039062,
+          197.99774169921875,
+          630.6348876953125,
+          239.16400146484375
+        ],
+        "confidence": 0.426909476518631,
+        "reference_iou": 0.9225332103971675
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27147-rgb.npy",
+      "frame_id": 27147,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          571.979736328125,
+          197.71018981933594,
+          631.6530151367188,
+          239.1492156982422
+        ],
+        "confidence": 0.461139053106308,
+        "reference_iou": 0.8610647268216489
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27148-rgb.npy",
+      "frame_id": 27148,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          574.5953369140625,
+          198.90476989746094,
+          631.6897583007812,
+          239.82244873046875
+        ],
+        "confidence": 0.6115065813064575,
+        "reference_iou": 0.8578892734031599
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27149-rgb.npy",
+      "frame_id": 27149,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          577.0341186523438,
+          199.099853515625,
+          631.5057983398438,
+          238.95388793945312
+        ],
+        "confidence": 0.42849329113960266,
+        "reference_iou": 0.8050702844672677
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27150-rgb.npy",
+      "frame_id": 27150,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          578.44580078125,
+          198.75119018554688,
+          631.5209350585938,
+          239.5053253173828
+        ],
+        "confidence": 0.370246946811676,
+        "reference_iou": 0.791948739827945
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27151-rgb.npy",
+      "frame_id": 27151,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          578.7167358398438,
+          198.9691162109375,
+          631.6001586914062,
+          240.28416442871094
+        ],
+        "confidence": 0.3867577910423279,
+        "reference_iou": 0.8051074930016725
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27152-rgb.npy",
+      "frame_id": 27152,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          578.6101684570312,
+          198.9578094482422,
+          631.5028076171875,
+          239.53369140625
+        ],
+        "confidence": 0.3137073516845703,
+        "reference_iou": 0.7934871602311206
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27153-rgb.npy",
+      "frame_id": 27153,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          578.8466796875,
+          198.19094848632812,
+          631.6536254882812,
+          240.98348999023438
+        ],
+        "confidence": 0.3799329400062561,
+        "reference_iou": 0.8030948559613242
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27154-rgb.npy",
+      "frame_id": 27154,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          578.739990234375,
+          199.18475341796875,
+          631.5360717773438,
+          238.93833923339844
+        ],
+        "confidence": 0.3457981050014496,
+        "reference_iou": 0.776865877652468
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27155-rgb.npy",
+      "frame_id": 27155,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          578.6051635742188,
+          198.13870239257812,
+          631.5946044921875,
+          241.02325439453125
+        ],
+        "confidence": 0.35268473625183105,
+        "reference_iou": 0.8066920483320336
+      }
+    },
+    {
+      "kind": "recovery_false_region",
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/frames/27156-rgb.npy",
+      "frame_id": 27156,
+      "reference": [
+        569,
+        199,
+        630,
+        241
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          578.8880004882812,
+          199.43475341796875,
+          630.95849609375,
+          237.13296508789062
+        ],
+        "confidence": 0.3735254108905792,
+        "reference_iou": 0.7416212102796366
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/107-rgb.npy",
+      "frame_id": 765232,
+      "scenario": "approach",
+      "reference": [
+        306.0046241309944,
+        185.08790446080877,
+        333.9953495750074,
+        205.3209842545113
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          308.0145263671875,
+          185.91920471191406,
+          331.2366027832031,
+          203.6261749267578
+        ],
+        "confidence": 0.6487098336219788,
+        "reference_iou": 0.72605439384741
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/175-rgb.npy",
+      "frame_id": 765300,
+      "scenario": "approach",
+      "reference": [
+        288.9084512488362,
+        189.43296211661152,
+        351.0914640619986,
+        236.25202886596662
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          294.0264587402344,
+          188.4376678466797,
+          346.24993896484375,
+          231.2421112060547
+        ],
+        "confidence": 0.6463747620582581,
+        "reference_iou": 0.7368131394009098
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-approach/190-rgb.npy",
+      "frame_id": 765315,
+      "scenario": "approach",
+      "reference": [
+        277.4402676566395,
+        191.62241239951695,
+        362.5596522939682,
+        257.0007415205592
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          284.9689636230469,
+          189.67295837402344,
+          355.488037109375,
+          249.3415069580078
+        ],
+        "confidence": 0.8328090906143188,
+        "reference_iou": 0.7137820529100364
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/106-rgb.npy",
+      "frame_id": 765452,
+      "scenario": "short_occlusion",
+      "reference": [
+        306.1168534363709,
+        185.0536714786612,
+        333.88305442305233,
+        205.11787482522288
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          308.2696228027344,
+          186.37901306152344,
+          331.1690673828125,
+          203.2375030517578
+        ],
+        "confidence": 0.6461648344993591,
+        "reference_iou": 0.6929553267332992
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/184-rgb.npy",
+      "frame_id": 765530,
+      "scenario": "short_occlusion",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          289.3563537597656,
+          190.13925170898438,
+          351.29718017578125,
+          239.99465942382812
+        ],
+        "confidence": 0.6279253363609314,
+        "reference_iou": 0.7246562017972332
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-short_occlusion/194-rgb.npy",
+      "frame_id": 765540,
+      "scenario": "short_occlusion",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          281.85137939453125,
+          189.98745727539062,
+          358.9584045410156,
+          255.31639099121094
+        ],
+        "confidence": 0.8216331005096436,
+        "reference_iou": 0.6855351901525336
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/107-rgb.npy",
+      "frame_id": 765674,
+      "scenario": "continuity_risk",
+      "reference": [
+        302.5330335966519,
+        185.08790442190357,
+        330.5237588115735,
+        205.3209840233802
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          305.0638122558594,
+          180.93246459960938,
+          328.33612060546875,
+          203.3919219970703
+        ],
+        "confidence": 0.6117098331451416,
+        "reference_iou": 0.6424550091728001
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/133-rgb.npy",
+      "frame_id": 765700,
+      "scenario": "continuity_risk",
+      "reference": [
+        313.9614792608076,
+        186.17555046088742,
+        349.4036632703523,
+        212.0617266174224
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          316.37994384765625,
+          187.8268280029297,
+          346.85076904296875,
+          208.68777465820312
+        ],
+        "confidence": 0.5814975500106812,
+        "reference_iou": 0.6928350496519139
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-continuity_risk/192-rgb.npy",
+      "frame_id": 765759,
+      "scenario": "continuity_risk",
+      "reference": [
+        258.6278807717535,
+        191.9935848291005,
+        348.1500130016197,
+        260.9835602351129
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          267.9904479980469,
+          190.78578186035156,
+          342.1059875488281,
+          252.15557861328125
+        ],
+        "confidence": 0.8180204033851624,
+        "reference_iou": 0.7116485919079548
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/110-rgb.npy",
+      "frame_id": 765898,
+      "scenario": "failure_recovery",
+      "reference": [
+        305.65664869117234,
+        185.1934439877673,
+        334.3432762131043,
+        205.9505115478141
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          307.8518981933594,
+          186.4004364013672,
+          331.9627685546875,
+          203.88926696777344
+        ],
+        "confidence": 0.6353139281272888,
+        "reference_iou": 0.7081547376145364
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/184-rgb.npy",
+      "frame_id": 765972,
+      "scenario": "failure_recovery",
+      "reference": [
+        282.91216462735383,
+        190.63502926595342,
+        357.0876223380295,
+        247.1006406142421
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          289.4212646484375,
+          189.96762084960938,
+          351.3045959472656,
+          239.95677185058594
+        ],
+        "confidence": 0.6147186160087585,
+        "reference_iou": 0.7216161189490075
+      }
+    },
+    {
+      "kind": "accepted_genuine_target",
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/93-failure_recovery/194-rgb.npy",
+      "frame_id": 765982,
+      "scenario": "failure_recovery",
+      "reference": [
+        272.7974195254591,
+        192.38924493000093,
+        367.2025639262949,
+        265.4008336599582
+      ],
+      "image_size": 640,
+      "border_crop_px": 8,
+      "best_overlapping_car": {
+        "box": [
+          281.7890930175781,
+          189.91842651367188,
+          358.9816589355469,
+          255.35800170898438
+        ],
+        "confidence": 0.8374283909797668,
+        "reference_iou": 0.6862129786432436
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+"""Isolated production-loader probes; never change repository admission."""
+import copy
+import hashlib
+import json
+import shutil
+import tempfile
+from pathlib import Path
+from autonomy import admission
+from autonomy.baseline_operation import frozen_governor_config
+from carla_adapter.first_stop_runner import source_fingerprint
+
+root = Path(__file__).resolve().parents[3]
+evidence = Path(__file__).resolve().parent
+proposal = admission.read_json(evidence / "proposed-admission.json")
+baseline = admission.read_json(evidence / "proposed-mission-baseline.json")
+fp, hashes = source_fingerprint(root)
+assert fp == proposal["runner_scope_sha256"]
+assert hashes == proposal["source_variants"]["issue41_runner"]["source_hashes"]
+assert admission.config_identity(baseline) == proposal["config_identity_sha256"]
+assert hashlib.sha256((evidence / "proposed-mission-baseline.json").read_bytes()).hexdigest() == proposal["config_file_sha256"]
+results = []
+mutations = {
+    "candidate": lambda b, r, p: b["baseline_threshold_freeze"].update(status="TECHNICALLY_VALIDATED_CANDIDATE"),
+    "wrong_fingerprint": lambda b, r, p: b["baseline_threshold_freeze"].update(issue41_runner_scope_sha256="0"*64),
+    "wrong_revision": lambda b, r, p: b["baseline_threshold_freeze"].update(issue41_runner_source_revision="0"*40),
+    "cruise_4.5": lambda b, r, p: b["baseline_threshold_freeze"]["frozen_values"].update(cruise_speed_mps=4.5),
+    "deceleration_1.6": lambda b, r, p: b["baseline_threshold_freeze"]["frozen_values"].update(deceleration_mps2=1.6),
+    "response_1.0": lambda b, r, p: b["baseline_threshold_freeze"]["frozen_values"].update(response_budget_s=1.0),
+    "margin_5.9": lambda b, r, p: b["baseline_threshold_freeze"]["frozen_values"].update(stop_margin_m=5.9),
+    "pedestrian_scope": lambda b, r, p: b["baseline_threshold_freeze"].update(operational_scope="pedestrian and general obstacles"),
+    "general_profile": lambda b, r, p: b["baseline_threshold_freeze"].update(admitted_profile="general_obstacles"),
+    "wrong_config_identity": lambda b, r, p: r.update(config_identity_sha256="0"*64),
+    "changed_source": lambda b, r, p: (p/"src/carla_adapter/first_stop_runner.py").write_text("# changed\n"),
+    "missing_source": lambda b, r, p: (p/"src/autonomy/stack.py").unlink(),
+    "added_source": lambda b, r, p: (p/"src/autonomy/unreviewed.py").write_text("# added\n"),
+    "changed_config_field": lambda b, r, p: b.update(cruise_speed_mps=4.5),
+}
+original_root = admission.ADMISSION_ROOT
+try:
+    for name, mutate in [("positive_exact_proposal", None), *mutations.items()]:
+        with tempfile.TemporaryDirectory(prefix="issue41-proposal-") as d:
+            path = Path(d)
+            for item in hashes:
+                dest = path/item
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(root/item, dest)
+            b, r = copy.deepcopy(baseline), copy.deepcopy(proposal)
+            if mutate:
+                mutate(b, r, path)
+            config = path/"configs/mission_baseline.json"
+            config.write_text(json.dumps(b))
+            record = path/admission.RECORD_PATH
+            record.parent.mkdir(parents=True, exist_ok=True)
+            record.write_text(json.dumps(r))
+            admission.ADMISSION_ROOT = path
+            try:
+                loaded = frozen_governor_config(config)
+                assert mutate is None, f"UNSAFE ACCEPTANCE: {name}"
+                assert loaded.cruise_mps == 4.0
+                results.append({"probe":name,"result":"ACCEPTED_EXACT_PROPOSAL_IN_ISOLATION"})
+            except ValueError as error:
+                assert mutate is not None, str(error)
+                results.append({"probe":name,"result":"REJECTED","reason":str(error)})
+finally:
+    admission.ADMISSION_ROOT = original_root
+report = {"status":"ISOLATED_PROPOSAL_VERIFIED_NOT_APPROVED", "runner_scope_sha256":fp,
+          "source_count":len(hashes), "probes":results, "production_modified":False}
+(evidence/"negative-probes.json").write_text(json.dumps(report,indent=2)+"\n")
+print(json.dumps(report,indent=2))

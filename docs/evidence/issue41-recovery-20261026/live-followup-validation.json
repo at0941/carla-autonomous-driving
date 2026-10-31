@@ -1,0 +1,27 @@
+{
+  "verdict": "BLOCKED \u2014 #41 acceptance requirement remains",
+  "focused_tests": "95 passed",
+  "full_pytest": "1061 passed, 1 skipped, 3 subtests passed",
+  "ruff": "PASS",
+  "strict_sphinx": "PASS",
+  "simulator_boundary": "AST + 89 imports blocked against simulator PASS",
+  "negative_admission_probes": "14/14 rejected",
+  "production_admission": "IDENTITY_AND_LOADER_PASS",
+  "ordinary_git_diff_check": "PASS working tree and index",
+  "evidence_hashes": "Original 2230 files/archive and new 2763 files/archive verified; failed attempts retained",
+  "runtime_fingerprint": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+  "runtime_config_admission_identities": "UNCHANGED",
+  "source_base": "897bd126cb098ccc29a9a16f9b06c1052ca13d73",
+  "pending_merge": "ae6a83d6ba54cbc09121a326bb5e95f6740970d4",
+  "candidate_grid": "s=0..144, integer metres",
+  "nominal_sampled_passes": [
+    79
+  ],
+  "normal_acceptance": "FAILED unconfirmed trash-can ID2 guard stop; no watchdog fault in 600-cycle fresh run",
+  "moving_faults": "Original exact-source acceptance evidence preserved, not rerun",
+  "physical_object": "SM_TrashCan25_2674_SM_0 / static environment ID 4511138292185797514",
+  "new_binding_required": false,
+  "committed": false,
+  "pushed": false,
+  "github_changed": false
+}

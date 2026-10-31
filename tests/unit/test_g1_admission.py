@@ -160,6 +160,9 @@ def test_unregistered_config_copy_is_rejected(admitted):
 def test_pr104_binding_rejects_post_pr98_inventory(admitted):
     old = ROOT / "docs/gates/history/G1-admission-pr104.json"
     admitted[1].write_bytes(old.read_bytes())
+    baseline = admission.read_json(admitted[0])
+    baseline["baseline_threshold_freeze"]["issue41_runner_scope_sha256"] = admission.read_json(old)["runner_scope_sha256"]
+    admitted[0].write_text(json.dumps(baseline))
     with pytest.raises(ValueError, match="source inventory"):
         frozen_governor_config(admitted[0])
 
@@ -178,11 +181,16 @@ def test_pr98_scenario_inventory_still_rejects_drift(admitted, kind):
 
 
 def test_pr98_rebind_preserves_pr104_values_scope_and_runner():
-    current = admission.read_json(ROOT / admission.RECORD_PATH)
+    current = admission.read_json(ROOT / "docs/gates/history/G1-admission-pr98.json")
     old = admission.read_json(ROOT / "docs/gates/history/G1-admission-pr104.json")
     for field in ("frozen_values", "operational_scope", "admitted_profile", "runner_scope",
                   "runner_scope_sha256", "runner_base_revision", "config_identity_sha256",
                   "config_file_sha256"):
         assert current[field] == old[field]
     assert current["source_variants"]["issue41_runner"] == old["source_variants"]["issue41_runner"]
-    assert admission.source_inventory(ROOT) == current["source_variants"]["canonical_loader_only"]["source_hashes"]
+    # PR98 is historical; current integration is checked by production admission.
+    active = admission.read_json(ROOT / admission.RECORD_PATH)
+    variant = active["source_variants"]["canonical_loader_only"]
+    assert variant["source_hashes"] == admission.source_inventory(ROOT)
+    assert variant["scope_sha256"] == admission.scope_fingerprint(
+        active["runner_scope"], variant["source_hashes"])

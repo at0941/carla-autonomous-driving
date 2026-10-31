@@ -1,0 +1,15 @@
+{
+  "status": "EVIDENCE_AND_IDENTITY_VERIFIED",
+  "original_raw_files_verified": 4993,
+  "original_metadata_and_six_member_raw_log_archives": "UNCHANGED_AND_VERIFIED",
+  "sensor_fixture_frames": 5,
+  "sensor_fixture": "Exact equality to original RGB/depth including NaNs; source/NPZ hashes match",
+  "source_inventory_files": 125,
+  "runtime_fingerprint": "c3ac22dfa47432e9d3407acde548f7c3577ecf68ba6a0de2dd4f524019ad668c",
+  "frozen_values_and_config_admission_identities": "UNCHANGED",
+  "validation_archive": "CRC/member SHA256 verified",
+  "production_fix": null,
+  "acceptance": "BLOCKED semantic false positive not eliminated",
+  "focused": "100 passed",
+  "full_pytest": "1066 passed, 1 skipped, 3 subtests passed"
+}

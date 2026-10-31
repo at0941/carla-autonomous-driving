@@ -1,0 +1,117 @@
+{
+  "scope": "Offline deep detector/model investigation and focused follow-up proposal; no production correction",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7947,
+      "sha256": "6170deccfe89bd09ad006f38896fcf9b3fa40ad70491ce8ed73d0052e57c3eb1"
+    },
+    {
+      "path": "ai-journal.md",
+      "bytes": 1478,
+      "sha256": "d9e6d3d8621a2ef389ff46b047770333462c740ff7266bb3d321a479b4d66e62"
+    },
+    {
+      "path": "compare-confidence.py.txt",
+      "bytes": 5638,
+      "sha256": "96e76975afc0ed8f31fba04423678e5b0ee997c03b0fe70787120909b542d870"
+    },
+    {
+      "path": "confidence-analysis.png",
+      "bytes": 149662,
+      "sha256": "ee839360b3d883078eb68868278542572ace46c10535d3dfefcc39850c1fe239"
+    },
+    {
+      "path": "confidence-census.json",
+      "bytes": 5614,
+      "sha256": "aa434fc61333282bb655c47de216755f421ff6233511b0b3ca9f5891f5b19fb7"
+    },
+    {
+      "path": "confidence-samples.json.gz",
+      "bytes": 43222,
+      "sha256": "e8db3ae90406a2731619e7b6e5e67528543c468e8b7ff940086cda21dbb4b26c"
+    },
+    {
+      "path": "decision.json",
+      "bytes": 2538,
+      "sha256": "80fae2d9bc8dc9481f7729a014ec5b60082df2eda23296228a1cd82f52f1692e"
+    },
+    {
+      "path": "focused-followup.md",
+      "bytes": 4094,
+      "sha256": "e5f0f09264b4bd7406598f852889dce057306103dbb88b51e4427dafe6f60712"
+    },
+    {
+      "path": "head-analysis.json",
+      "bytes": 20190,
+      "sha256": "68d1b60c477b73215f5a5a42e9fdadd1ac080b40c544ef3b8c84e7801dd0fa39"
+    },
+    {
+      "path": "identities.json",
+      "bytes": 857,
+      "sha256": "c3ca77f09ef7823a06444a676a302708c551764537cc2263dc477239baf422ff"
+    },
+    {
+      "path": "inspect-head.py.txt",
+      "bytes": 4236,
+      "sha256": "8672d6b6d6a6b00ed471c1c31662dc6664fdef5542c31f2522dd38cd350db5be"
+    },
+    {
+      "path": "model-provenance.json",
+      "bytes": 3496,
+      "sha256": "cf5c01295f870172b50a7f94b5a9f59498142bb5a21d02deeec53abc7a2dd465"
+    },
+    {
+      "path": "native-head-probe.json",
+      "bytes": 43548,
+      "sha256": "60c5abf5a3f57ad33c0d43dca1dc54235101437d6ddf4736e2d53323a1305d50"
+    },
+    {
+      "path": "plot-confidence.py.txt",
+      "bytes": 2323,
+      "sha256": "435bdbd43cb3c740799b36387289195754f436ff18d4f795290c0817d61814c1"
+    },
+    {
+      "path": "probe-native-head.py.txt",
+      "bytes": 2145,
+      "sha256": "56160fee99184a69e654bc71421ec742db22c3eece39932c6d77fd1ea8878917"
+    },
+    {
+      "path": "probe-scale.py.txt",
+      "bytes": 3633,
+      "sha256": "3f51b7633558bcddce32f201f7edc64901ee4e083bfcb283a79e634b933c2f15"
+    },
+    {
+      "path": "scale-probe.json",
+      "bytes": 84538,
+      "sha256": "47fceba0716be1e252873d522d9ac5321acf37e0b46016cf7990ebf415e75677"
+    },
+    {
+      "path": "validation-logs.zip",
+      "bytes": 4263,
+      "sha256": "5ece35e14d07b157afafc45cc2209257bc97a8c28c0d057f43d4b94826dcbdfc"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 3833,
+      "sha256": "a066b1ae7ef521482f8eb1beaf35daf49af80dd27b239c30d4234fbeb44c4eb0"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 492,
+      "sha256": "bf0a1b58e1248fcf160582a870abd23b09dfd4f5d33d6a5978f019b4ba65714f"
+    }
+  ],
+  "modified_parent_document": "docs/evidence/issue41-recovery-20261026/README.md",
+  "raw_analysis_outputs": [
+    "runs/issue41/deep-head-summary.txt",
+    "runs/issue41/deep-confidence-summary.txt"
+  ],
+  "raw_validation_directory": "/home/alan/issue41-live/runs/issue41/detector-deep-20261027-validation",
+  "inherited_work_preserved": [
+    "docs/evidence/issue41-recovery-20261026/perception-fp-20261027/",
+    "tests/unit/test_issue41_false_positive_evidence.py"
+  ],
+  "production_source_changed": false,
+  "model_config_admission_changed": false
+}

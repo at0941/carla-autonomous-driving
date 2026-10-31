@@ -1,0 +1,100 @@
+"""Post-dispatch/evaluation-only evidence review; never a control input."""
+import collections
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+from autonomy.admission import config_identity, read_json
+from carla_adapter.first_stop_runner import source_fingerprint
+
+root = Path(__file__).resolve().parents[3]
+e = Path(__file__).resolve().parent
+names = ("recovery-stop-01", "recovery-timeout-01", "recovery-missing-depth-01", "recovery-invalid-depth-01")
+fp, source = source_fingerprint(root)
+reviews, files = {}, []
+for name in names:
+    path = root / "runs/issue41" / name
+    report = read_json(path/"report.json")
+    rows = [json.loads(line) for line in (path/"cycles.jsonl").read_text().splitlines()]
+    ev = [r for r in rows if r.get("event") == "evaluation_after_dispatch"]
+    ack = [r for r in rows if r.get("event") == "command_acknowledged"]
+    pre = [r for r in rows if r.get("event") == "braked_scene_preflight"]
+    capture = {r["frame_id"]:r for r in rows if r.get("event") == "capture_joined"}
+    assert report["source_hashes"] == source
+    assert report["required_issue41_runner_scope_sha256"] == fp
+    for rel, expected in source.items():
+        assert hashlib.sha256((path/"source"/rel).read_bytes().replace(b"\r\n",b"\n")).hexdigest() == expected
+    assert hashlib.sha256((path/"mission_baseline.json").read_bytes()).hexdigest() == report["baseline_sha256"]
+    for row in rows:
+        if row.get("event") == "source_archived":
+            for item in row["files"].values():
+                assert hashlib.sha256((path/"frames"/item["file"]).read_bytes()).hexdigest() == item["sha256"]
+    assert len(pre) == 23 and all(not r["motion_authorized"] for r in pre)
+    assert all(r["observation"]["valid"] for r in pre[2:])
+    def stamp(row):
+        if row is None:
+            return None
+        batch = row.get("perception_batch")
+        return {"frame_id":row["frame_id"], "sim_time_s":capture[row["frame_id"]]["sim_time_s"],
+                "speed_mps":row["speed_mps"], "target_mps":row["target_mps"],
+                "gap_m":row["projected_box_gap_m"], "reason":row["provider_reason"],
+                "detections":batch["detections"] if batch else []}
+    raw = next((r for r in ev if r.get("perception_batch") and r["perception_batch"]["detections"]),None)
+    admitted = next((r for r in ev if r["policy_observation_valid"]),None)
+    brake = report.get("terminal_brake")
+    result = {"runner_status":report["status"],"error":report.get("error"),
+              "provenance":{k:report[k] for k in ("client","server","map","opendrive_sha256","versions","frozen_route_site","startup_placement","route_sha256")},
+              "preflight_frames":len(pre),
+              "preflight_classes":sorted({d["class_name"] for r in pre for d in r["batch"]["detections"]}),
+              "first_raw_operational":stamp(raw),"first_admitted":stamp(admitted),
+              "max_speed_mps":max(r["speed_mps"] for r in ev),
+              "acknowledged_packets":len(ack),"cycles":report["cycles"],
+              "terminal_brake":brake,
+              "terminal_ack_ms":1000*(brake["completion_monotonic_s"]-brake["request_monotonic_s"]) if brake else None,
+              "settings_restored":report["settings_restored"], "no_actor_leaks":report["no_actor_leaks"],
+              "invalid_reason_counts":dict(collections.Counter(r["provider_reason"] for r in ev if not r["policy_observation_valid"])),
+              "warmup_tracking_wall_s":[r["tracking_wall_s"] for r in rows if r.get("event")=="warmup_result_discarded"]}
+    if report["requested_fault"] == "none":
+        decisive = next(r for i,r in enumerate(ev) if i and ev[i-1]["target_mps"]>0 and r["target_mps"]==0)
+        stop = next(r for r in ev if r["frame_id"] > decisive["frame_id"] and r["speed_mps"] <= .1)
+        result.update(acceptance="BLOCKED_GUARD_INDUCED_STOP_NOT_TARGET_STOP",decisive_zero=stamp(decisive),
+                      physical_guard_stop=stamp(stop),stopped_gap_m=stop["projected_box_gap_m"],
+                      normal_target_stop_established=False)
+    else:
+        fault_sources = [r for r in rows if r.get("event")=="source_archived" and r.get("injection")]
+        first = fault_sources[0]
+        before = [r for r in ev if r["frame_id"] < first["frame_id"]][-1]
+        after = [r for r in ack if r["packet"]["source_frame_id"] >= first["frame_id"]]
+        assert before["speed_mps"] > .1
+        assert all(r["packet"]["command"]["throttle"] == 0 and r["packet"]["command"]["brake"] == 1 for r in after)
+        samples = [r for r in ev if r["frame_id"] >= first["frame_id"]] + report["post_run_braking_samples"]
+        stopped = next(r for r in samples if r["speed_mps"] <= .1)
+        assert brake["acknowledged"] and result["terminal_ack_ms"] <= 100
+        result.update(acceptance="MOVING_FAULT_RESPONSE_OBSERVED_RUN_NOT_NORMAL_ACCEPTANCE",
+                      fault=report["requested_fault"], injection_frame=first["frame_id"],
+                      prefault_speed_mps=before["speed_mps"], acknowledged_postfault_packets=len(after),
+                      first_physical_stop={k:stopped[k] for k in ("frame_id","speed_mps","projected_box_gap_m")},
+                      initial_postfault_samples=[r["speed_mps"] for r in samples[:6]],
+                      terminal_ack_is_fault_response=(report["requested_fault"] != "invalid_depth"))
+    reviews[name] = result
+    for file in sorted(path.rglob("*")):
+        if file.is_file():
+            files.append({"path":file.relative_to(root).as_posix(),"bytes":file.stat().st_size,
+                          "sha256":hashlib.sha256(file.read_bytes()).hexdigest()})
+(e/"live-review.json").write_text(json.dumps({"verdict":"BLOCKED", "runs":reviews},indent=2)+"\n")
+with zipfile.ZipFile(e/"run-metadata.zip","w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+    for item in files:
+        if not item["path"].endswith(".npy"):
+            z.write(root/item["path"],item["path"])
+    z.write(root/"docs/gates/G1-admission.json","authorized-G1-admission.json")
+manifest = {"raw_storage":"Durable local home-directory worktree; raw .npy files are not in metadata ZIP",
+            "files":files,"metadata_archive":{"path":"run-metadata.zip","sha256":hashlib.sha256((e/"run-metadata.zip").read_bytes()).hexdigest()}}
+(e/"raw-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+with zipfile.ZipFile(e/"run-metadata.zip") as z:
+    assert z.testzip() is None
+    for item in files:
+        if not item["path"].endswith(".npy"):
+            assert hashlib.sha256(z.read(item["path"])).hexdigest() == item["sha256"]
+print(json.dumps({"status":"SOURCE_FRAME_ARCHIVE_VERIFIED","runs":len(reviews),"files":len(files),
+                  "raw_bytes":sum(f["bytes"] for f in files),"metadata_zip_bytes":(e/"run-metadata.zip").stat().st_size,
+                  "runner_fingerprint":fp},indent=2))

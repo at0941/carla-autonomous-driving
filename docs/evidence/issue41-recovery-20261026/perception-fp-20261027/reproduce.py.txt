@@ -1,0 +1,56 @@
+"""Offline replay using only captured RGB; world labels are evaluation only."""
+import hashlib
+import importlib.metadata
+import json
+from dataclasses import asdict
+from pathlib import Path
+import numpy as np
+from PIL import Image
+from perception.object_detection import ObjectDetector
+from perception.types import PerceptionConfig
+
+root=Path(__file__).resolve().parents[4]
+e=Path(__file__).resolve().parent
+run=root/"runs/issue41/recovery-stop-02"
+report=json.loads((run/"report.json").read_text())
+rows=[json.loads(l) for l in (run/"cycles.jsonl").read_text().splitlines()]
+evals=[r for r in rows if r.get("event")=="evaluation_after_dispatch"]
+profile=json.loads((run/"mission_baseline.json").read_text())["baseline_threshold_freeze"]
+asset=root/"yolo26n.pt"
+assert hashlib.sha256(asset.read_bytes()).hexdigest()==profile["detector"]["model_sha256"]
+config=PerceptionConfig(model_name=str(asset),confidence_threshold=profile["detector"]["confidence"],
+                        image_size=profile["detector"]["image_size"],
+                        allowed_classes=tuple(profile["detector"]["allowed_classes"]),tracker_config=profile["detector"]["tracker"])
+selected=[r for r in evals if 27140<=r["frame_id"]<=27156]
+result={"model_sha256":profile["detector"]["model_sha256"],"input":"original captured RGB only",
+        "versions":{n:importlib.metadata.version(n) for n in ("ultralytics","torch","numpy","lap")},
+        "detect":[],"detect_all_classes":[],"track":[]}
+for mode,options in [("detect",config),("detect_all_classes",PerceptionConfig(model_name=str(asset),confidence_threshold=.25,image_size=640,allowed_classes=None))]:
+    backend=ObjectDetector(options)
+    try:
+        for row in selected:
+            frame=row["frame_id"];image=np.load(run/f"frames/{frame}-rgb.npy")
+            detections=backend.detect(image)
+            result[mode].append({"frame_id":frame,"detections":[asdict(d) for d in detections],
+                                  "total_wall_s":backend.last_call_timing.total_wall_s})
+    finally:backend.close()
+backend=ObjectDetector(config)
+try:
+    backend.reset(episode_id="replay")
+    warm=[r["frame_id"] for r in rows if r.get("event")=="warmup_result_discarded"][-2:]
+    for frame in warm:backend.track(np.load(run/f"frames/{frame}-rgb.npy"))
+    for row in evals:
+        if not row.get("perception_batch"):continue
+        frame=row["frame_id"]
+        if frame>27156:break
+        detections=backend.track(np.load(run/f"frames/{frame}-rgb.npy"))
+        result["track"].append({"frame_id":frame,"detections":[asdict(d) for d in detections]})
+finally:backend.close()
+(e/"replay.json").write_text(json.dumps(result,indent=2)+"\n")
+first=next(r for r in evals if r["frame_id"]==27146)
+detection=next(d for d in first["perception_batch"]["detections"] if d["track_id"]==2)
+b=detection["box"];rgb=Image.fromarray(np.load(run/"frames/27146-rgb.npy"))
+rgb.crop((int(b["x_min"]),int(b["y_min"]),int(np.ceil(b["x_max"])),int(np.ceil(b["y_max"])))).save(e/"false-positive-crop.png")
+for mode in ("detect","detect_all_classes","track"):
+    frame=next(r for r in result[mode] if r["frame_id"]==27146)
+    print(mode,json.dumps(frame))
