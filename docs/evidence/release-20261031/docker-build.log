@@ -1,0 +1,11 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  2.522MB
+Step 1/2 : FROM group7-inference:issue56
+ ---> 887e49a12154
+Step 2/2 : COPY src/ /app/src/
+ ---> 93ac18c50567
+Successfully built 93ac18c50567
+Successfully tagged group7-inference:release-20261031

@@ -35,11 +35,13 @@ class ControlCycle:
     """
 
     def __init__(self, stack: AutonomyStack, actuator: PacketActuator, *,
-                 simulation_clock, clock=time.monotonic):
+                 simulation_clock, clock=time.monotonic, observers=()):
         self.stack = stack
         self.actuator = actuator
         self.simulation_clock = simulation_clock
         self.clock = clock
+        self.observers = list(observers)
+        self.observer_errors = []
         self._episode = None
         self._last_frame = None
         self._last_sim_time = None
@@ -122,6 +124,16 @@ class ControlCycle:
                 packet.command.throttle != 0 or packet.command.brake != 1
             ):
                 raise ValueError("Invalid observation requires full brake")
+            # Diagnostics receive copies, cannot mutate the command sent to the actuator.
+            # Optional failures disable that observer; its elapsed time still counts
+            # against the unchanged command deadline checked below.
+            for observer in tuple(self.observers):
+                try:
+                    observer(frame, replace(packet, command=replace(packet.command),
+                                            diagnostics=replace(packet.diagnostics)))
+                except Exception as error:
+                    self.observers.remove(observer)
+                    self.observer_errors.append(f"{type(error).__name__}: {error}")
             sim_now, host_now = self.simulation_clock(), self.clock()
             if not packet.is_current(self._episode, sim_now, monotonic_s=host_now):
                 raise ValueError("Command expired before dispatch")

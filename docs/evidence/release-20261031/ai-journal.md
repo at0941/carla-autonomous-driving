@@ -1,0 +1,14 @@
+# AI assistance — 31 October release pass
+
+Codex refreshed official PR branches without rewriting contributor history,
+implemented release composition, same-frame LiDAR input and bounded diagnostic
+observers, added regression tests and generated offline evidence/documentation.
+Automated suggestions are review inputs, not authoritative acceptance.
+
+Human review: **PENDING**. No specific reviewer is claimed. No new AI-assisted
+change has been accepted or merged into canonical main in this pass. The required
+human reviewer must inspect the concrete production diff, admission inventory,
+negative probes and validation evidence before acceptance/merge. Final decisions
+on implementation, safety behaviour, admission, claims and merges remain subject
+to that human review. Record actual reviewer/date/evidence only when it happens.
+Private individual journals/reflections are not copied into the shared repository.

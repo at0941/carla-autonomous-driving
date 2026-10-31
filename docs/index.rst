@@ -113,3 +113,9 @@ demonstration for the autonomous perception and navigation library.
    :maxdepth: 1
 
    live_session_20261029
+
+.. toctree::
+   :hidden:
+
+   release_workflow
+   evidence/release-20261031/ai-journal

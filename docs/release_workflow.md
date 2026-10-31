@@ -1,0 +1,67 @@
+# Release workflow — candidate, human review pending
+
+Owner: #41 / PR #99 runtime; #64 reproduction; #73 presentation.
+CARLA stays OFF for this offline workflow. No release tag or new live admission.
+
+From a checkout with the reproduction dependencies and LFS model assets installed:
+
+```bash
+PYTHONPATH=src python scripts/run_release.py --output runs/release/demo-01
+PYTHONPATH=src python scripts/run_release.py lidar --output runs/release/lidar-01
+PYTHONPATH=src python scripts/run_release.py wayfinder --output runs/release/wayfinder-01
+PYTHONPATH=src python scripts/run_release.py parking --output runs/release/parking-01
+PYTHONPATH=src python scripts/run_release.py weather --output runs/release/weather-01
+PYTHONPATH=src python scripts/run_release.py faults --output runs/release/faults-01
+```
+
+Every output directory must be new. The default demonstration composes scripted
+RGB-D and detections, real temporal depth tracking, LiDAR clustering/tracking,
+required-source fusion, a route controller, governor, kinematic actuation,
+wayfinder guidance and JSONL logging in one episode. Synthetic host time and
+scripted ranges are explicit; this is neither detector accuracy nor physical
+stopping/latency evidence. Expect positive commands, STOP, then indefinite HOLD
+when the obstacle disappears. Route installation count remains one.
+
+`configs/release_demo.json` names the frozen baseline, exact sensor profile,
+validated LiDAR geometry, model manifest, governor, admission record, output
+root, enabled components and deferred behaviours. The offline fixture uses a
+separate illustrative straight route and kinematic geometry, never CARLA truth.
+P1 parking is a separate mission mode sharing control/governor infrastructure;
+its synthetic downward sensor must not be passed off as the live front camera.
+Weather mode prepares the 27-cell plan with all live rows NOT_RUN.
+
+The optional inference service is tested with `run_release.py service` after an
+operator starts the authenticated service. Failure returns nonzero; normal local
+perception has no dependency on that service. See `inference_service.md` for the
+network-disabled Docker smoke and authentication. No secret is written to logs.
+
+## Shared live composition boundary
+
+`create_baseline_rgbd_loop` retains frozen-baseline admission, exact-frame RGB-D
+joining, warm-up, independent watchdog and actuator acknowledgement. Its new
+`frame_inputs` hook runs before policy inside the original capture budget;
+`LidarFrameInput` reads that exact owned frame and invalidates the source on loss.
+Use it with `FusedObservationProvider`; source absence never certifies clearance.
+`observers` run before the final dispatch expiry check; optional failures disable
+the failed observer and remain recorded in `ControlCycle.observer_errors`. A slow
+observer cannot extend TTL. No live scenario acceptance is conferred by these APIs.
+
+`ReleaseApplication` composes the same core boundary for offline/supplied sensor
+inputs and logs guidance and acknowledged control. A required journal failure
+stops and latches the cycle. Caller owns and closes world/sensor resources.
+
+The known YOLO trash-can false positive remains conservative HOLD. No detector
+retuning, LiDAR semantic correction or autonomous RESUME is enabled. Full-stack
+empty-road motion is unsupported; S0 navigation-only results remain diagnostic.
+The historical first-stop runner scope remains pinned and rejects changed
+production source. It must not be described as admitted for this candidate.
+
+## Evidence and review
+
+The release pass restores canonical mission bytes (the PR branch had an older
+runner fingerprint), preserves the prior G1 record in history, inventories all
+production source/config bytes, and updates only the loader-only variant.
+The historical PR98 test now checks its original PR104 invariants separately from
+the active full inventory and fingerprint rather than requiring all future
+production bytes to equal a historical branch. Negative drift probes remain.
+New AI-assisted work is proposed, not accepted: human review is PENDING.

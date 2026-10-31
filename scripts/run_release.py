@@ -1,0 +1,56 @@
+"""Canonical offline release workflow. Never starts CARLA or grants live admission."""
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", nargs="?", default="demo",
+                        choices=("demo", "parking", "lidar", "wayfinder", "weather",
+                                 "faults", "service"))
+    parser.add_argument("--output", type=Path, default=ROOT / "runs/release")
+    parser.add_argument("--endpoint", default="http://127.0.0.1:8000/detect")
+    args = parser.parse_args(argv)
+    config = json.loads((ROOT / "configs/release_demo.json").read_text())
+    if config["live_motion_admission"] != "NOT_GRANTED_BY_THIS_CONFIGURATION":
+        parser.error("Release workflow cannot grant live motion admission")
+    output = args.output.resolve()
+    if output.exists():
+        parser.error("Choose a new output directory to preserve previous evidence")
+    if args.mode == "demo":
+        from sim_harness.release_demo import run_demo
+        summary = run_demo(output)
+        from autonomy.admission import source_inventory
+        manifest = dict(profile=config, source_hashes=source_inventory(ROOT),
+                        git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                        git_status=subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True))
+        (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, indent=2))
+        return 0 if summary["passed"] else 1
+    output.mkdir(parents=True)
+    commands = {
+        "parking": ["run_p1_acceptance.py", "--output", str(output), "--plots"],
+        "lidar": ["replay_lidar_obstacles.py", "--output", str(output / "summary.json")],
+        "wayfinder": ["wayfinder_replay.py", "--origin", "baseline_start",
+                      "--destination", "baseline_goal", "--output", str(output), "--frames", "4"],
+        "weather": ["prepare_weather_matrix.py", "--output", str(output / "matrix")],
+        "faults": ["run_all_flags_faults.py", "--check-fixtures", "--output", str(output / "faults")],
+        "service": ["smoke_inference_service.py", "--endpoint", args.endpoint,
+                    "--model-version", json.loads((ROOT / "configs/reproduction.json").read_text())["assets"][0]["sha256"],
+                    "--output", str(output / "summary.json")],
+    }
+    command = commands[args.mode]
+    (output / "invocation.json").write_text(json.dumps(dict(profile=config, mode=args.mode,
+                                                          command=command), indent=2) + "\n")
+    return subprocess.call([sys.executable, str(ROOT / "scripts" / command[0]), *command[1:]], cwd=ROOT)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

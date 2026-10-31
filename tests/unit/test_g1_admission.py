@@ -190,4 +190,7 @@ def test_pr98_rebind_preserves_pr104_values_scope_and_runner():
     assert current["source_variants"]["issue41_runner"] == old["source_variants"]["issue41_runner"]
     # PR98 is historical; current integration is checked by production admission.
     active = admission.read_json(ROOT / admission.RECORD_PATH)
-    assert current["source_variants"]["canonical_loader_only"]["source_hashes"] == active["source_variants"]["canonical_loader_only"]["source_hashes"]
+    variant = active["source_variants"]["canonical_loader_only"]
+    assert variant["source_hashes"] == admission.source_inventory(ROOT)
+    assert variant["scope_sha256"] == admission.scope_fingerprint(
+        active["runner_scope"], variant["source_hashes"])

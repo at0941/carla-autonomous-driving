@@ -144,3 +144,28 @@ def test_real_route_controller_warmup_motion_and_fault_hold_share_one_mission():
         assert len(actuator.packets) == 2 and actuator.stops >= 2
     finally:
         cycle.close()
+
+
+def test_optional_observer_failure_disables_it_without_losing_control():
+    cycle, _, actuator, step = rig()
+    def broken(frame, packet):
+        raise RuntimeError("display unavailable")
+    cycle.observers.append(broken)
+    step(0)
+    assert step(1).packet.command.throttle > 0
+    assert len(actuator.packets) == 2 and not cycle.fault
+    assert cycle.observer_errors == ["RuntimeError: display unavailable"]
+    assert cycle.observers == []
+    cycle.close()
+
+
+def test_optional_observer_cost_cannot_extend_command_deadline():
+    cycle, backend, actuator, step = rig()
+    step(0)
+    def slow(frame, packet):
+        backend.clock.value += 0.6
+    cycle.observers.append(slow)
+    with pytest.raises(ValueError, match="expired"):
+        step(1)
+    assert len(actuator.packets) == 1 and cycle.fault
+    cycle.close()

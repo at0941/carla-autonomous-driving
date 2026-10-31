@@ -57,7 +57,7 @@ class RGBDControlLoop:
 
     def __init__(self, owner, capture, cycle, *, calibration, ego_pose,
                  established_depth_convention, capture_timeout_s, journal,
-                 clock=time.monotonic, watchdog=None, warmup_backend=None):
+                 clock=time.monotonic, watchdog=None, warmup_backend=None, frame_inputs=()):
         if (isinstance(capture_timeout_s, bool)
                 or not isinstance(capture_timeout_s, (int, float))
                 or not math.isfinite(capture_timeout_s) or capture_timeout_s <= 0):
@@ -68,6 +68,7 @@ class RGBDControlLoop:
         self.calibration, self.ego_pose = calibration, ego_pose
         self.depth_convention = established_depth_convention
         self.capture_timeout_s, self.journal, self.clock = capture_timeout_s, journal, clock
+        self.frame_inputs = tuple(frame_inputs)
         self.watchdog = watchdog
         self._closed = False
         self._capture_frame = None
@@ -165,6 +166,9 @@ class RGBDControlLoop:
             "capture_started_monotonic_s": started,
             "received_monotonic_s": bundle.received_monotonic_s,
         })
+        if not warmup:
+            for frame_input in self.frame_inputs:
+                frame_input(bundle)
         return bundle
 
     def step(self):
@@ -220,7 +224,7 @@ class RGBDControlLoop:
 def create_baseline_rgbd_loop(
     owner, capture, adapter, backend, policy, *, baseline_path, source_id,
     model_version, established_depth_convention, capture_timeout_s,
-    episode_id, graph, journal, pre_operational_warmup=False,
+    episode_id, graph, journal, pre_operational_warmup=False, observers=(), frame_inputs=(),
 ):
     """Build from the existing gated baseline; no operational-status override.
 
@@ -259,7 +263,7 @@ def create_baseline_rgbd_loop(
             ], dtype=float)
             cycle = ControlCycle(
                 stack, AcknowledgedPacketActuator(adapter, owner.client),
-                simulation_clock=current_sim_time,
+                simulation_clock=current_sim_time, observers=observers,
             )
             loop = RGBDControlLoop(
                 owner, capture, cycle, calibration=intrinsics.calibration(matrix),
@@ -267,6 +271,7 @@ def create_baseline_rgbd_loop(
                 established_depth_convention=established_depth_convention,
                 capture_timeout_s=capture_timeout_s, journal=journal,
                 warmup_backend=backend if pre_operational_warmup else None,
+                frame_inputs=frame_inputs,
             )
             cycle.reset(episode_id=episode_id, graph=graph)
             # Reset requests an initial stop before the watchdog wrapper exists.
@@ -284,3 +289,30 @@ def create_baseline_rgbd_loop(
     except Exception:
         adapter.stop()
         raise
+
+
+class LidarFrameInput:
+    """Join the same owned frame before policy; source loss stays UNKNOWN.
+
+    The caller resets the LiDAR source with the episode before starting. This
+    adapter does not authorize clearance or add ticks. Its read cost is part of
+    the original capture age and watchdog budget.
+    """
+
+    def __init__(self, capture, source, journal, *, timeout_s, pose_provider):
+        if not math.isfinite(timeout_s) or timeout_s <= 0:
+            raise ValueError("Positive finite LiDAR timeout required")
+        self.capture, self.source, self.journal = capture, source, journal
+        self.timeout_s, self.pose_provider = timeout_s, pose_provider
+
+    def __call__(self, frame):
+        try:
+            sweep = self.capture.read(frame.frame_id, timeout_s=self.timeout_s)
+            if self.capture.callback_errors:
+                raise RuntimeError("LiDAR sensor callback failed")
+            pose, progress = self.pose_provider(frame)
+            self.source.observe(sweep, ego_pose=pose, ego_s_m=progress)
+        except Exception as error:
+            self.source.reset(episode_id=frame.episode_id)
+            self.journal.write(dict(event="lidar_input_invalid", frame_id=frame.frame_id,
+                                    error=f"{type(error).__name__}: {error}"))

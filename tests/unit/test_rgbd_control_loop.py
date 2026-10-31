@@ -577,3 +577,25 @@ def test_latched_watchdog_cannot_be_rearmed_by_warmup(warmed_rig):
         loop.warm_up_backend(calls=2, hold_brake=brake)
     assert backend.calls == 0 and not actuator.packets
     assert not loop.warmup_ready
+
+
+def test_additional_sensor_input_runs_before_policy_without_an_extra_tick(tmp_path):
+    loop, owner, stack, actuator, _ = rig(tmp_path)
+    seen = []
+    def joined(frame):
+        assert not hasattr(stack, "frame")
+        seen.append(frame.frame_id)
+    loop.frame_inputs = (joined,)
+    loop.step()
+    assert seen == [1] and owner.ticks == 1 and len(actuator.packets) == 1
+    loop.close()
+
+
+def test_mandatory_input_failure_stops_before_dispatch(tmp_path):
+    loop, owner, stack, actuator, _ = rig(tmp_path)
+    def broken(frame):
+        raise RuntimeError("sensor input failed")
+    loop.frame_inputs = (broken,)
+    with pytest.raises(RuntimeError, match="sensor input failed"):
+        loop.step()
+    assert not actuator.packets and actuator.stops >= 2
