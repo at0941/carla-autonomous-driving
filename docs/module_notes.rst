@@ -174,6 +174,17 @@ Why: Keep frame, detector and command contracts independent of the world impleme
 
 Declared public classes/functions: ``EgoPose``, ``CameraCalibration``, ``FrameBundle``, ``GraphNode``, ``GraphEdge``, ``LaneGraph``, ``Diagnostics``, ``ControlPacket``, ``World``, ``AutonomyStack``.
 
+autonomy/joined_lidar.py
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Overlap LiDAR processing; consume only completed results from the current frame.
+
+Why: Keep frame, detector and command contracts independent of the world implementation.
+
+Declared public classes/functions: ``JoinedLidarSource``.
+
 autonomy/lidar_fusion.py
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -447,7 +458,7 @@ Role (source summary)::
 
 Why: Contain simulator ownership and coordinate conversion at the boundary; keep the core reusable.
 
-Declared public classes/functions: ``ParkedStack``, ``execute``, ``main``.
+Declared public classes/functions: ``ParkedStack``, ``require_parked_pose``, ``execute``, ``main``.
 
 carla_adapter/rgbd_control_loop.py
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1646,4 +1657,4 @@ Role (source summary)::
 
 Why: Reserve the visualisation namespace; existing overlays still live in legacy helper modules.
 
-Declared public classes/functions: ``ReleaseHudObserver``.
+Declared public classes/functions: ``ReleaseHudObserver``, ``AsyncHudObserver``, ``ProcessHudObserver``.

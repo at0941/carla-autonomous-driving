@@ -36,7 +36,8 @@
   "callable_modes": {
     "parking": "synthetic P1 harness only",
     "weather": "offline matrix/evaluation",
-    "inference": "optional service; local detector default"
+    "inference": "optional service; local detector default",
+    "navigation": "existing frozen S0 navigation component; mission runtime RGB 320x180; no obstacle perception or full-stack S0 claim"
   },
   "deferred": [
     "autonomous_resume",
@@ -52,5 +53,7 @@
   "live_mode": "parked_full_brake_only",
   "diagnostic_execution": "bounded asynchronous snapshots; source frame retained; no control authority",
   "diagnostic_device": "cpu",
-  "diagnostic_isolation": "spawned CPU process"
+  "diagnostic_isolation": "spawned CPU process",
+  "live_diagnostic_hud_enabled": false,
+  "live_diagnostic_hud_disabled_reason": "Full live HUD workload did not meet unchanged 100 ms watchdog on this host; offline/recorded snapshots only."
 }

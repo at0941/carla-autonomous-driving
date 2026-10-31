@@ -31,7 +31,7 @@ from carla_adapter.vehicle import FixedVehicleAdapter
 from carla_adapter.world import SynchronousWorldSession, WorldTiming
 from navigation_control.types import ControlCommand, ControllerConfig
 from obstacle_perception.box_depth import DepthPolicy
-from obstacle_perception.lidar_obstacles import EgoRoutePose
+from obstacle_perception.lidar_obstacles import EgoBody, EgoRoutePose
 from obstacle_perception.tracking import TrackDepthFilter, TrackPolicy
 from planning.corridor import RouteGeometry
 from planning.lane_graph import LaneTopology
@@ -117,11 +117,11 @@ def execute(root, baseline, config, args, report):
         episode = "release-parked-" + str(uuid.uuid4())
         depth_policy = DepthPolicy(**freeze["depth_policy"])
         route_geometry = RouteGeometry([(p.x_m, p.y_m) for p in waypoints])
-        lidar = JoinedLidarSource(LidarCorridorSource(route_geometry),
+        front = ego.bounding_box.location.x + ego.bounding_box.extent.x + adapter.geometry.rear_axle_offset_m
+        lidar = JoinedLidarSource(LidarCorridorSource(route_geometry, body=EgoBody(front_m=front)),
                                   budget_s=freeze["operational_gate"]["max_step_wall_s"], process=True)
         resources.callback(lidar.close)
         lidar.reset(episode_id=episode)
-        front = ego.bounding_box.location.x + ego.bounding_box.extent.x + adapter.geometry.rear_axle_offset_m
         provider = FusedObservationProvider(TrackedSurfaceProvider(
             front_from_rear_m=front, depth_policy=depth_policy), lidar)
         controller = RouteController(ControllerConfig(**baseline["controller"]), waypoints,
@@ -161,7 +161,13 @@ def execute(root, baseline, config, args, report):
         # Evidence retention is mandatory; errors stop rather than disappear.
         def retain_input(frame):
             retain(frame, None)
-        if args.hud:
+        report["hud_requested"] = args.hud
+        report["hud_live_enabled"] = bool(args.hud and config["live_diagnostic_hud_enabled"])
+        if args.hud and not config["live_diagnostic_hud_enabled"]:
+            journal.write(dict(event="optional_hud_unavailable",
+                               reason=config["live_diagnostic_hud_disabled_reason"],
+                               baseline_continues=True))
+        if args.hud and config["live_diagnostic_hud_enabled"]:
             try:
                 import cv2
 

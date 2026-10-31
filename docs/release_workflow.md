@@ -1,3 +1,53 @@
+# Selected live freeze profile — 31 October 2026
+
+This section supersedes the earlier proposed workflow below. The supported live
+profile is full-brake-only RGB-D/local YOLO/tracking plus mandatory-source LiDAR,
+route/governor state, wayfinder and logging. A separate navigation component mode
+executes the unchanged frozen S0 route. It is not full-perception moving S0.
+
+```bash
+# Supported full-stack parked collection (already running empty CARLA 0.9.16):
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/run_release.py observe --execute --host 172.28.176.1 --output runs/release/parked-final
+# Explicit optional-unavailable fallback; HUD computation remains disabled:
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/run_release.py observe --execute --hud --host 172.28.176.1 --output runs/release/fallback-final
+# Separate frozen navigation component; omit --execute for offline preflight:
+PYTHONPATH=src python scripts/run_release.py navigation --execute --host 172.28.176.1 --output runs/release/navigation-final
+```
+
+Use a new output directory each time. Current exact source/config identities and
+results are recorded by each run and in the official PR117 live handoff. Native
+host endpoint is environment-specific; no map/rig/model is silently substituted.
+Observe uses the measured 640x360 RGB-D rig and validated #115 LiDAR; navigation
+uses the existing mission's RGB 320x180 navigation profile, explicitly separate.
+
+LiDAR CPU work runs in one spawned CPU-only worker. Only a completed result from
+the exact current frame can enter fusion; pending/busy work immediately gives
+UNKNOWN/HOLD, with no backlog, stale reuse or deadline extension. Same-frame
+readiness/drop counts are logged. Exact global projection semantics and corridor
+clipping are retained, with conservative allocation/bounding-box optimizations.
+Raw NPZ capture is uncompressed on the control path; evidence compression happens
+after collection. Startup primes then discards LiDAR outputs while physically
+braked; operational tracking requires fresh source confirmation.
+
+Live diagnostic HUD is explicitly **disabled** in the selected release config:
+serial, threaded and isolated diagnostic workloads produced retained 100 ms
+watchdog failures on this host. --hud logs that limitation and continues the
+supported baseline. Offline/recorded lane and semantic snapshots remain callable;
+partial live PNGs are diagnostic evidence only. No full-HUD timing PASS is claimed.
+The bounded experimental snapshot code is retained for traceability, not admitted
+by silently changing a flag (the config is part of source admission inventory).
+
+Stationarity is checked on the fresh owned-tick pose before processing. Every
+applied packet is acknowledged full brake; duplicate post-ack apply/get RPCs are
+removed. The original watchdog, both clock checks, TTL and sensor/clearance rules
+remain unchanged. No target-induced stopping, autonomous RESUME, live P1 parking,
+weather robustness or cloud performance acceptance follows from parked collection.
+
+All new live-session fixes are AI-assisted and **human review PENDING**. The prior
+human review of #99 does not approve these fixes or #41 completion/merge.
+
+## Earlier offline/proposed workflow (historical context)
+
 # Release workflow — candidate, human review pending
 
 Owner: #41 / PR #99 runtime; #64 reproduction; #73 presentation.

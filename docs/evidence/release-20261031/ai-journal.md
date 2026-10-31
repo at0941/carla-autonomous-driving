@@ -14,3 +14,14 @@ to that human review. Record actual reviewer/date/evidence only when it happens.
 Private individual journals/reflections are not copied into the shared repository.
 
 PR101 continuation: Codex composed rate-limited lane/semantic diagnostics with the shared runtime, retained model failure/disagreement states and added tests. Human review of this new continuation remains PENDING.
+
+## Live-session continuation
+
+Codex diagnosed retained live deadline failures and implemented conservative
+projection/corridor optimizations, raw capture cost reduction, bounded CPU-worker
+LiDAR processing with exact-frame nonblocking UNKNOWN/HOLD, diagnostic isolation
+and truthful live-HUD deferral, and pre-control parked pose verification. The
+canonical CLI now exposes the existing navigation component as a distinct mode.
+All changes in this live session are AI-assisted; human review is PENDING. The
+previous #99 review is not generalized to these changes. No clearance, TTL,
+mission, sensor, model or historical positive-motion admission was relaxed.

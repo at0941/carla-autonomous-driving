@@ -14,21 +14,35 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", nargs="?", default="demo",
                         choices=("demo", "parking", "lidar", "wayfinder", "weather",
-                                 "faults", "service", "hud", "observe"))
+                                 "faults", "service", "hud", "observe", "navigation"))
     parser.add_argument("--output", type=Path, default=ROOT / "runs/release")
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/detect")
-    parser.add_argument("--execute", action="store_true", help="observe only: connect to an already running server")
+    parser.add_argument("--execute", action="store_true", help="live modes only: connect to an already running server")
     parser.add_argument("--hud", action="store_true", help="observe only: optional diagnostics")
     parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args(argv)
-    if args.execute and args.mode != "observe":
-        parser.error("--execute is only supported by parked observe mode")
+    if args.execute and args.mode not in ("observe", "navigation"):
+        parser.error("--execute is only supported by observe/navigation modes")
     config = json.loads((ROOT / "configs/release_demo.json").read_text())
     if config["live_motion_admission"] != "NOT_GRANTED_BY_THIS_CONFIGURATION":
         parser.error("Release workflow cannot grant live motion admission")
     output = args.output.resolve()
     if output.exists():
         parser.error("Choose a new output directory to preserve previous evidence")
+    if args.mode == "navigation":
+        if args.hud:
+            parser.error("Navigation mode does not supply the unadmitted live HUD workload")
+        if not args.execute:
+            from planning.baseline_mission import load_frozen_mission
+            mission = load_frozen_mission(ROOT / config["baseline"])
+            output.mkdir(parents=True)
+            (output / "preflight.json").write_text(json.dumps(dict(
+                status="NAVIGATION_PREFLIGHT_ONLY", motion_authorized=False,
+                scope="existing frozen navigation component; no obstacle perception",
+                mission=mission.config), indent=2) + "\n")
+            return 0
+        return subprocess.call([sys.executable, str(ROOT / "scripts/run_scenario.py"),
+            "--runs", "1", "--host", args.host, "--output", str(output)], cwd=ROOT)
     if args.mode == "observe":
         command = [sys.executable, "-m", "carla_adapter.release_runner", "--output", str(output),
                    "--host", args.host]
