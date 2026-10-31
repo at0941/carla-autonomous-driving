@@ -11,6 +11,10 @@ demonstration for the autonomous perception and navigation library.
    :caption: Contents
 
    getting_started
+   reproduction
+   module_notes
+   report_outline
+   evidence_index
    api
    examples
    carla_demo
@@ -25,12 +29,14 @@ demonstration for the autonomous perception and navigation library.
    assets
    acceptance
    acceptance-logging
+   evidence/TEST-18/README
    scenarios
    depth-association
    interfaces
    geometry
    lane-topology
    baseline_route
+   wayfinder
    behaviour
    baseline_threshold_freeze
 
@@ -49,11 +55,17 @@ demonstration for the autonomous perception and navigation library.
    issue41_control_cycle
    issue41_first_stop_runner
    kinematic_world
+   parking
+   evidence/E5-P1/README
+   evidence/E5-P1/ai-journal
+   evidence/E5-P1/phase-j-20261028/README
    simulator_boundary
    vehicle_adapter
    world_lifecycle
    detector_lifecycle
    track_stabilisation
+   lidar_obstacles
+   lidar_geometry_issue40
    test01_a1_baseline
    evidence/TEST-01-baseline
    evidence/TEST-03/README
@@ -65,3 +77,39 @@ demonstration for the autonomous perception and navigation library.
    evidence/BL-E-02/README
    evidence/baseline-batch/README
    evidence/TEST-13/README
+   evidence/E3-wayfinder/README
+   remote_inference
+   evidence/TEST-08/README
+   evidence/TEST-08/current/baseline_table
+
+.. toctree::
+   :maxdepth: 1
+
+   phase_j_execution
+   inference_service
+   weather_experiment
+
+.. toctree::
+   :hidden:
+
+   evidence/phase-j-88/README
+
+.. toctree::
+   :hidden:
+
+   evidence/E3-wayfinder/recorded-test02/README
+
+.. toctree::
+   :hidden:
+
+   evidence/E3-wayfinder/phase-j-20261028/README
+
+.. toctree::
+   :hidden:
+
+   evidence/E2-01-04/live-20261029/README
+
+.. toctree::
+   :maxdepth: 1
+
+   live_session_20261029
