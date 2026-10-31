@@ -83,6 +83,7 @@
         "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
         "src/carla_adapter/lidar.py": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
         "src/carla_adapter/longitudinal.py": "43198304502eb607d929efcebb47a5e07157d272deacf5221449e72562e03802",
+        "src/carla_adapter/release_runner.py": "7d7ef9a489fee91870330ff4d95813284f048d4b545608ac22cce73a8a66baec",
         "src/carla_adapter/rgbd_control_loop.py": "e6555312c25f3af26441ccf77248c6ec1e1483b2edff1385d9eafbbfafeec267",
         "src/carla_adapter/s0_runner.py": "f25eb879515d66d47fa7e67fb83ac9a555824d577dab6479778860b98c664542",
         "src/carla_adapter/scenario_verification.py": "03a5e1b72105476a07c9007f34fb4b3c599fe66a21a56a132f34b579cde3bbd2",
@@ -197,7 +198,7 @@
         "configs/lidar_issue40.json": "5e7dd673b6d279bfb8307dd75975c9e86f68a4e68fbba0dec164768aedd7cd8e",
         "configs/models.yaml": "a8e1a7956ed5646593167694264235dcd106c4d4eb4cb0cf97f4527191117533",
         "configs/parking_p1.json": "ba4f08fb57cc3f186c990c0b215f0ded8c9992f8ea4957c1b5d9dd3bb4b47f07",
-        "configs/release_demo.json": "47653860bf45113ff50d8e643b46eab5205481991f064f4e8742347ba7f2d675",
+        "configs/release_demo.json": "387c9f3b4ddcb32f3f2a06e3f6b76487a14d5ab90d362d67a091bbac2e8ad0f5",
         "configs/reproduction.json": "20a6bdd82da79a3bb77a92ca9437d70ba38169358721741274be61227fbdad05",
         "configs/routes/town10hd_baseline_v1.json": "ceb97ada3abef563c12bbcc15395f6fc272e0e4c90795a7e147eab0835325bf2",
         "configs/scenarios/S1.json": "938940c899d7236ca86b142d78a0490b471273ff357ea5fbc5a23df96be4cae9",
@@ -215,7 +216,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "8e5a28b27338b6469e43056e5dda69a4fc55cbd5e8c4fca8321639a50f320538"
+      "scope_sha256": "8ef93e18c0ac29c5d29e6dfcd98e18ce9b2aefba978b0b60cc93067181793206"
     },
     "issue41_runner": {
       "kind": "issue41_runner",

@@ -47,5 +47,7 @@
   ],
   "output": "runs/release",
   "live_motion_admission": "NOT_GRANTED_BY_THIS_CONFIGURATION",
-  "diagnostic_cadence_ticks": 10
+  "diagnostic_cadence_ticks": 10,
+  "map_asset": "Town10HD_Opt",
+  "live_mode": "parked_full_brake_only"
 }

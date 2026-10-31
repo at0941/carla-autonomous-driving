@@ -86,3 +86,28 @@ The recorded 573-frame lane result is still partial, including the known outer
 road-marking selection defect. No independent pristine lane labels or validated
 model correction appeared in the refresh. The observer exposes the defect and
 never steers from it; #42/#45 and PR101 remain open for their actual criteria.
+
+## Canonical parked live entry point — NOT RUN in this pass
+
+```bash
+PYTHONPATH=src python -m carla_adapter.release_runner --output runs/release/preflight-01
+# Only in the later authorized live session, with an already running empty server:
+PYTHONPATH=src python -m carla_adapter.release_runner --execute --hud --host 172.28.176.1 --output runs/release/parked-01
+```
+
+The default performs offline identity preflight and never connects. Explicit
+execution requires matching 0.9.16 client/server, measured Town10HD_Opt OpenDRIVE,
+empty world/exclusive tick owner, frozen RGB-D calibration and validated LiDAR.
+It builds the admitted baseline stack, joins both sensors, runs the actual local
+YOLO/tracker, fused policy, route controller, wayfinder and optional lane/semantic
+HUD. `ParkedStack` forces zero steering/throttle and full brake on every packet
+without extending expiry. Watchdog and acknowledged application remain active.
+Every tick verifies the ego is stopped; failures brake and terminate with retained
+failure evidence. Raw RGB-D, LiDAR bytes/metadata, diagnostic images and cycle
+journals are retained. It restores owned resources/settings on exit.
+
+This is a parked composition smoke/measurement profile, not a driving mission or
+new first-stop admission. It cannot demonstrate target-induced stopping, route
+completion, positive clearance or RESUME. Full HUD map-CTE comparison is marked
+unavailable in this parked profile rather than guessed. Actual live execution,
+transport timing and cleanup observation remain NOT_RUN until the later session.
