@@ -209,6 +209,9 @@ def execute(root, baseline, config, args, report):
             if result.packet.command.throttle != 0 or result.packet.command.brake != 1:
                 raise RuntimeError("Parked-only invariant violated")
             hold_startup_brake(adapter, client, .1)
+            journal.write(dict(event="lidar_join_status", frame_id=result.packet.source_frame_id,
+                               query_frame_id=lidar.last_report_frame, reason=lidar.last_reason,
+                               dropped_current_sweeps=lidar.dropped))
             report["cycles"] += 1
         report["observer_errors"] = loop.cycle.observer_errors
 

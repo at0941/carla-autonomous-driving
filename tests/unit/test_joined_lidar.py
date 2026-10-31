@@ -29,6 +29,7 @@ def test_same_frame_is_joined_and_no_other_frame_can_reuse_it():
         source.reset(episode_id="e")
         f=frame()
         source.observe(f)
+        source.pending[3].result(timeout=2)
         assert source.report(f).valid
         assert not source.report(frame(2)).valid
     finally:
@@ -79,6 +80,31 @@ def test_spawned_worker_matches_serial_source_across_frames():
             serial.observe(sweep)
             f = frame(i)
             parallel.observe(sweep)
+            parallel.pending[3].result(timeout=2)
             assert parallel.report(f) == serial.report(f)
     finally:
         parallel.close()
+
+
+def test_pending_processor_returns_hold_without_waiting_or_queueing():
+    import threading
+    entered, release = threading.Event(), threading.Event()
+    class Slow(Source):
+        def observe(self, sweep, **kwargs):
+            entered.set()
+            assert release.wait(2)
+            super().observe(sweep, **kwargs)
+    source = JoinedLidarSource(Slow(), budget_s=.1)
+    try:
+        source.reset(episode_id="e")
+        f = frame()
+        source.observe(f)
+        assert entered.wait(2)
+        assert source.report(f).invalid_reason == "processing_pending_hold"
+        assert source.observe(frame(2)) is False
+        assert not source.report(frame(2)).valid
+        assert source.dropped == 1
+        assert source.pending[1] == 1
+    finally:
+        release.set()
+        source.close()
