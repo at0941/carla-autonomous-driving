@@ -65,6 +65,6 @@
   "dispatch_reserve_reason": "All sensor/worker joins stop at capture+60 ms; reserve 40 ms within unchanged 100 ms watchdog for measured policy/copies/ack and scheduling.",
   "local_inference_device": "cuda:0",
   "local_inference_device_scope": "Same CUDA detector as frozen provenance. CPU attempt retained but did not fix renderer jitter.",
-  "server_launch_arguments": "-dx11 -windowed -ResX=640 -ResY=360 -quality-level=Low -nosound",
-  "server_launch_scope": "Existing docs/carla_rgb_readback_fix.md renderer profile; spectator-window resolution changes, sensor identities unchanged. No first-stop admission."
+  "server_launch_arguments": "-dx12 -windowed -ResX=640 -ResY=360 -quality-level=Low -nosound",
+  "server_launch_scope": "Explicit Low renderer and 640x360 spectator window; retains working DX12 backend on this unmodified server. DX11 attempt failed camera readback and is retained. Sensor identities unchanged; no motion admission."
 }
