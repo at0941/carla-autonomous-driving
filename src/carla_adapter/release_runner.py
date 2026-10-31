@@ -155,8 +155,14 @@ def execute(root, baseline, config, args, report):
                     journal.write(dict(event="hud", **row))
                     if row["computed"]:
                         cv2.imwrite(str(args.output / f"hud-{row['frame_id']}.png"), cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
-                observers.append(ReleaseHudObserver(LaneSegmenter(model_path("lane")),
-                    SemanticSegmenter(str(model_path("segmentation"))),
+                lane = LaneSegmenter(model_path("lane"))
+                semantic = SemanticSegmenter(str(model_path("segmentation")))
+                for _ in range(2):
+                    blank = np.zeros((rig.height, rig.width, 3), dtype=np.uint8)
+                    lane.predict(blank)
+                    semantic.predict(blank)
+                journal.write(dict(event="diagnostic_warmup_discarded", calls_per_model=2))
+                observers.append(ReleaseHudObserver(lane, semantic,
                     map_cte=lambda frame: None, sink=sink,
                     period_ticks=config["diagnostic_cadence_ticks"]))
             except Exception as error:
