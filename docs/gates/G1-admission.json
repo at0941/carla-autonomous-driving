@@ -83,7 +83,7 @@
         "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
         "src/carla_adapter/lidar.py": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
         "src/carla_adapter/longitudinal.py": "43198304502eb607d929efcebb47a5e07157d272deacf5221449e72562e03802",
-        "src/carla_adapter/release_runner.py": "7d7ef9a489fee91870330ff4d95813284f048d4b545608ac22cce73a8a66baec",
+        "src/carla_adapter/release_runner.py": "7ba560cf091e2a1a7b981b73a6a754dfa8c03574be4a7d9eea30ec6b2812e504",
         "src/carla_adapter/rgbd_control_loop.py": "e6555312c25f3af26441ccf77248c6ec1e1483b2edff1385d9eafbbfafeec267",
         "src/carla_adapter/s0_runner.py": "f25eb879515d66d47fa7e67fb83ac9a555824d577dab6479778860b98c664542",
         "src/carla_adapter/scenario_verification.py": "03a5e1b72105476a07c9007f34fb4b3c599fe66a21a56a132f34b579cde3bbd2",
@@ -216,7 +216,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "8ef93e18c0ac29c5d29e6dfcd98e18ce9b2aefba978b0b60cc93067181793206"
+      "scope_sha256": "21abfa4f04955bf14262249562937b781ed6650d38a1f73f87b6e283bb77f98f"
     },
     "issue41_runner": {
       "kind": "issue41_runner",
