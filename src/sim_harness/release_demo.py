@@ -32,7 +32,7 @@ class SyntheticClock:
         return self.value
 
 
-def run_demo(output, *, observers=()):
+def run_demo(output, *, observers=(), missing_lidar_frames=()):
     output.mkdir(parents=True, exist_ok=False)
     clock = SyntheticClock()
     box = PixelBox(60, 20, 100, 70)
@@ -103,7 +103,7 @@ def run_demo(output, *, observers=()):
                               if i < 40 else ())
                 sweep = synthetic_sweep(scene, episode_id=frame.episode_id,
                                         frame_id=i, sim_time_s=frame.sim_time_s)
-                result = app.step(frame, sweep)
+                result = app.step(frame, None if i in missing_lidar_frames else sweep)
                 rows.append(dict(frame=i, throttle=result.packet.command.throttle,
                                  brake=result.packet.command.brake,
                                  target_mps=policy.last_target_mps))

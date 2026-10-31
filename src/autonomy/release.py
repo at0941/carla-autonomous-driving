@@ -8,6 +8,7 @@ import json
 from dataclasses import asdict
 
 from autonomy.control_cycle import ControlCycle
+from planning.wayfinder import RouteTracker
 
 
 class ReleaseApplication:
@@ -29,6 +30,8 @@ class ReleaseApplication:
 
     def reset(self, *, episode_id, graph):
         self.cycle.actuator.stop()
+        self.guidance = RouteTracker(self.guidance.route, self.guidance.policy,
+                                     self.guidance.search_window_m)
         self.lidar.reset(episode_id=episode_id)
         self.cycle.reset(episode_id=episode_id, graph=graph)
         self.episode_id = episode_id

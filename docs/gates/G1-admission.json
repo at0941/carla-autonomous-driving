@@ -67,7 +67,7 @@
         "src/autonomy/parking.py": "e546f76baa872f9d269f549146cb788d95145f96b32c211feaa7b9054d79f0e5",
         "src/autonomy/parking_contracts.py": "ac7778f179cfaf8fc8a64be215f42e2ac893ed071bd3e0bd82b8ba7d98004426",
         "src/autonomy/paths.py": "6dc7c21873009e7b71ff8d0c39a64e2eb6c0e4a4a3abc26294dbf5a1af3dc320",
-        "src/autonomy/release.py": "5c01771ab74d8fbf2ac3a63559c7eb9d60c5f71f8cb7f3b9263b4452a117b350",
+        "src/autonomy/release.py": "e583662913fc4d2beaa67840c57e2d5105f5e865e61ce28d4b5aafc1cfee8360",
         "src/autonomy/route_controller.py": "aa385276535a90e6c7165a487bbe7f65a8684c24d145543211f6ca24cc1462f2",
         "src/autonomy/stack.py": "73225409d124e10c60fddadb95568fd945d52834b939ffbfad02b2bb19026b95",
         "src/autonomy/surface_provider.py": "65fe72a9b6116c4a7b54948c6ab4be5487d548a50f731d1432079256f7248c2b",
@@ -174,7 +174,7 @@
         "src/sim_harness/issue41_contracts.py": "4bc761743df453f4d0a1225eff8ebc89594c04e7353519bc4fe10f4d11575992",
         "src/sim_harness/kinematic.py": "75bec9d9b89bd6eb827f3c70026ff88a441c2b3aa49129c651f7d8fca7b21897",
         "src/sim_harness/parking.py": "f3fb75569cece19e47d8aba6d6c2250adc573a52a99562817d9afb029986efbd",
-        "src/sim_harness/release_demo.py": "3336487454febbbb65e26a0bb1414a5b905279b371c8e8e27468e6369256a0d7",
+        "src/sim_harness/release_demo.py": "708c70093fcd62598c2dace34d22ac7d1f1b8ff9d23b4d4dc1532ad54f22c32c",
         "src/sim_harness/s0_acceptance.py": "5f2d2e5e45ad9847145873e2f7fc02157986f0f998cbbec160eaeabf61097800",
         "src/sim_harness/skeleton.py": "6c603cf438a59a36095c5f8c4152f7e29dbb2735602f672d55d6b139ecc504a1",
         "src/sim_harness/synthetic.py": "d500cf6efd97d75ad75091b5b1f2bf2d590cf325edd6d235a7010b3c98fea2d7",
@@ -209,7 +209,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "dbf1b88eb290e2ed7dd7ea7a50395f342a46589889ce15c658c112a60825a133"
+      "scope_sha256": "7feb65967c641d02390275fee24a97bc986854b76b90fb96c760a0ff1023b029"
     },
     "issue41_runner": {
       "kind": "issue41_runner",
