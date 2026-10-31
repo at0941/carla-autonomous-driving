@@ -1,0 +1,11 @@
+{
+  "base_commit": "0c27fd665403d08086441297fca36ac065fa9598",
+  "files": {
+    "src/carla_adapter/restart_calibration.py": "8eb15696a2e3570f61a4661631b7f307848eb32f5e507937cee47aa978585cc0",
+    "src/obstacle_perception/lidar_rays.py": "fcbb5a72c07961c221318c6b8d522a3aa7b92d8139889ecb5328b96cccbfb794",
+    "scripts/replay_issue40_rays.py": "d82fb120999b5231e7ba7813750e9bd4d20ede43b90a5b6ff4f1e6f1c3f674c6",
+    "scripts/audit_issue40_acceleration.py": "2f1835b0518cbc89d1ba818a77ffd8b362baa790bde67301edde180471fd468e"
+  },
+  "recordings": "Unmodified #115 qualification-01 and nearfield-01",
+  "carla_connected": false
+}

@@ -1,0 +1,476 @@
+{
+  "files": [
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-02/mission_baseline.json",
+      "sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-stop-01/mission_baseline.json",
+      "sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/approach-survey-04/mission_baseline.json",
+      "sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-C-05-refresh/20261021-wait-aware-02/evidence-baseline.json",
+      "sha256": "fa8991eee458e28a84add6feb10d0a987fba22a031aa429e0b83954a78284c41",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-missing-depth-01/mission_baseline.json",
+      "sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/approach-survey-03/mission_baseline.json",
+      "sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/TEST-18/continuation/fixture-report/report.json",
+      "sha256": "32474632d895dc54b7715a4a93b7e6a4cbabbea646701a07d54d98e8eb4ce724",
+      "matches": [
+        {
+          "line": 17,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 20,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/issue40-regional-20261030/admission-review.json",
+      "sha256": "bd7e214a7d58d8a2b75ae719cf42f09eb359add650425cced74fecf050292b87",
+      "matches": [
+        {
+          "line": 12,
+          "text": "    \"src/planning/restart_envelope.py\": \"Conditional physical equations; no assumed actual acceleration bound or permission to move\""
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/issue40-regional-20261030/recorded-contract-review.json",
+      "sha256": "598ee3002653c1ba27527bf8b193862fd4d6f3f2b0a445ad1752087f90656104",
+      "matches": [
+        {
+          "line": 49690,
+          "text": "    \"target_acceleration_policy_mps2\": 1.0,"
+        },
+        {
+          "line": 49691,
+          "text": "    \"physical_acceleration_bound_mps2\": null,"
+        },
+        {
+          "line": 49705,
+          "text": "    \"No supported actual throttle/vehicle acceleration or overshoot bound\","
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/BL-D-06/operational-approach/same-frame-03-report.json",
+      "sha256": "bfb8fb28022885c5fcc4430b875e67b337eaa9b78fa59296b55ab34eebaf1926",
+      "matches": [
+        {
+          "line": 71,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 72,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 81,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/BL-D-06/operational-approach/background-preflight-01-report.json",
+      "sha256": "8f2d9baaa73f3fc6de6131b6466cf4e120ed54f28b3dc74aaa6eb20259eea6e9",
+      "matches": [
+        {
+          "line": 71,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 72,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 81,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/BL-D-06/operational-approach/review.json",
+      "sha256": "8491a57f30a836e9abd74f74bcfaa9e4d907bab610daeb0b6d36b5d7288f0514",
+      "matches": [
+        {
+          "line": 35,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 36,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 45,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/BL-D-06/operational-approach/same-frame-02-report.json",
+      "sha256": "6c5d4c9c006370950f7263d185353ea64764a1e08a1754a9927bdd3d82efecc4",
+      "matches": [
+        {
+          "line": 71,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 72,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 81,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/BL-D-06/operational-range-review.json",
+      "sha256": "6ceeff462d064bafe472b58dc631ef564e9e57fdbc111570884416c24e22fd71",
+      "matches": [
+        {
+          "line": 78,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 79,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-timeout-01/mission_baseline.json",
+      "sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/report.json",
+      "sha256": "f90e94b2a8a112d8bdbb70bb7c2941c9e8d14bb298845270e354ff37aea6b79b",
+      "matches": [
+        {
+          "line": 71,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 72,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 81,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-02/source/configs/mission_baseline.json",
+      "sha256": "c85a38cb1640e36b7b2617fa968b20ddfa2af78250694f193647c558164b5f61",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-02/report.json",
+      "sha256": "6c5d4c9c006370950f7263d185353ea64764a1e08a1754a9927bdd3d82efecc4",
+      "matches": [
+        {
+          "line": 71,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 72,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 81,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-03/source/configs/mission_baseline.json",
+      "sha256": "c85a38cb1640e36b7b2617fa968b20ddfa2af78250694f193647c558164b5f61",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-03/report.json",
+      "sha256": "bfb8fb28022885c5fcc4430b875e67b337eaa9b78fa59296b55ab34eebaf1926",
+      "matches": [
+        {
+          "line": 71,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 72,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 81,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-04/source/configs/mission_baseline.json",
+      "sha256": "c85a38cb1640e36b7b2617fa968b20ddfa2af78250694f193647c558164b5f61",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/approach-survey-02/mission_baseline.json",
+      "sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-01/source/configs/mission_baseline.json",
+      "sha256": "44283bee4137e3e9f512278cb848363c9c029da4645537128a3c2ed731dbddf5",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/issue41-live/runs/issue41/recovery-invalid-depth-01/mission_baseline.json",
+      "sha256": "951e0d9b6dee5cf892a1c15e6c0ac73efc7c14a086dcd9d358199804d5de5a1d",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/background-preflight-01/source/configs/mission_baseline.json",
+      "sha256": "44283bee4137e3e9f512278cb848363c9c029da4645537128a3c2ed731dbddf5",
+      "matches": [
+        {
+          "line": 90,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 91,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 100,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/same-frame-01/report.json",
+      "sha256": "564cc30689a936f235983bb6361f678d8ea86ece817e4f53c78f9e3a2b72cba5",
+      "matches": [
+        {
+          "line": 71,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 72,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 81,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-D-06/operational-approach/background-preflight-01/report.json",
+      "sha256": "8f2d9baaa73f3fc6de6131b6466cf4e120ed54f28b3dc74aaa6eb20259eea6e9",
+      "matches": [
+        {
+          "line": 71,
+          "text": "      \"acceleration_mps2\": 1.0,"
+        },
+        {
+          "line": 72,
+          "text": "      \"lateral_acceleration_mps2\": 1.5,"
+        },
+        {
+          "line": 81,
+          "text": "      \"lateral_acceleration_mps2\": \"Existing implementation policy, not physical calibration\","
+        }
+      ]
+    }
+  ],
+  "raw_instantaneous_resume_acceleration_log_found": false,
+  "classification": "Matches are configuration policies, synthetic fixtures or historical review metadata; not a calibrated physical RESUME upper bound"
+}

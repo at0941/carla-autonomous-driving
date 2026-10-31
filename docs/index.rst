@@ -65,6 +65,7 @@ demonstration for the autonomous perception and navigation library.
    lidar_obstacles
    lidar_geometry_issue40
    issue40_regional_contract
+   issue40_ray_contract
    test01_a1_baseline
    evidence/TEST-01-baseline
    evidence/TEST-03/README

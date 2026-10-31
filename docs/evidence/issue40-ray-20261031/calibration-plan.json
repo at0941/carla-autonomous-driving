@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "server": "0.9.16",
+  "map": "Town10HD_Opt",
+  "vehicle": "vehicle.tesla.model3",
+  "control_dt_s": 0.05,
+  "sample_dt_s": [
+    0.01,
+    0.05
+  ],
+  "seeds": [
+    5308,
+    5309,
+    5310,
+    5311,
+    5312
+  ],
+  "hold_s": 2.0,
+  "release_s": 1.0,
+  "brake_s": 2.0,
+  "command_path": "Frozen SpeedGovernor -> canonical PathFollower -> FixedVehicleAdapter acknowledged apply",
+  "high_rate_caveat": ".01s world tick is a dynamics variant; paired .05s production-tick trials are mandatory",
+  "repeat_seed_caveat": "Repeat labels do not assert physics-engine stochastic seed coverage",
+  "no_obstacle_clearance_claim": true,
+  "adopted_physical_bound_mps2": null
+}

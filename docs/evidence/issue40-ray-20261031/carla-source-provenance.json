@@ -1,0 +1,20 @@
+[
+  {
+    "path": "Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/RayCastSemanticLidar.cpp",
+    "git_blob": "18b1079edd5d388905966dd42b8afb564e86cb68",
+    "sha256": "c47a38d990e31f2d08c2903baeb89442e126b9e2c096d9ca8b626dbe998ad55c",
+    "url": "https://github.com/carla-simulator/carla/blob/0.9.16/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/RayCastSemanticLidar.cpp"
+  },
+  {
+    "path": "Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/RayCastLidar.cpp",
+    "git_blob": "e5a639495c416180ae62e0e019d64e281732ef3b",
+    "sha256": "a6e6b092e8c998a449bb1529af0c1600fa78fdada02efa38685f402ef93d0cd8",
+    "url": "https://github.com/carla-simulator/carla/blob/0.9.16/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/RayCastLidar.cpp"
+  },
+  {
+    "path": "Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/RayCastLidar.h",
+    "git_blob": "0746b563f2fd3a60f570d83d72d22f94efc707e0",
+    "sha256": "1199ce8e1c6a83e2736b9c92f76844d4c3f8668e63e8a14a924622977ee615b0",
+    "url": "https://github.com/carla-simulator/carla/blob/0.9.16/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/RayCastLidar.h"
+  }
+]

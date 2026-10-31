@@ -122,3 +122,5 @@ ignore = ["E501"]
 
 "scripts/screen_lidar_geometry.py" = ["TID251"]
 "scripts/audit_issue40_geometry.py" = ["TID251"]
+
+"tests/unit/test_restart_calibration.py" = ["TID251"]

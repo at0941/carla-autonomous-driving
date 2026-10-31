@@ -1,0 +1,2713 @@
+{
+  "records": [
+    {
+      "path": "docs/evidence/BL-E-02/first/samples.csv",
+      "sha256": "f0ea17021b51a3539029f2748669045e23ae39ba17dcf31c3c1ed755f3c9b8ef",
+      "rows": 1203,
+      "intervals": 1185,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.011580622546944,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 6275.164764981717,
+        "end_time_s": 6275.214764982462,
+        "start_speed_mps": 0.3806577572459064,
+        "end_speed_mps": 1.231236801047869,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "5.0",
+        "group": [
+          "7",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/BL-E-02/repeat/samples.csv",
+      "sha256": "46f0048d28141e8a0e5479469e4c98d41fa481ae35fc89414c4925fc266b27e1",
+      "rows": 1211,
+      "intervals": 1193,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.011580622546944,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 6565.445722866803,
+        "end_time_s": 6565.4957228675485,
+        "start_speed_mps": 0.3806577572459064,
+        "end_speed_mps": 1.231236801047869,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "5.0",
+        "group": [
+          "7",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/BL-E-03/longitudinal.csv",
+      "sha256": "82d8b9137ba2a4dcc4e7e8b85585a1402a09517f1376d4556dabbf3ca114ec0d",
+      "rows": 430,
+      "intervals": 421,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 14.694819055001595,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 196.38482385501266,
+        "end_time_s": 196.4348238557577,
+        "start_speed_mps": 0.41882912221505464,
+        "end_speed_mps": 1.1535700859136278,
+        "preceding_throttle": "0.6",
+        "preceding_brake": "0",
+        "target": "5",
+        "group": [
+          "5",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-01-samples.csv",
+      "sha256": "8b4d805ac4fa39ad1e306db20f145f72e8c9cbf11b764dbd4e977a92bece624c",
+      "rows": 274,
+      "intervals": 270,
+      "excluded_or_discontinuous": 3,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 4.291974176872157,
+        "dt_s": 0.5036507993936539,
+        "start_time_s": 1066.6363983340561,
+        "end_time_s": 1067.1400491334498,
+        "start_speed_mps": 8.174247672392059e-06,
+        "end_speed_mps": 2.161664399406254,
+        "preceding_throttle": "0.7806261122255262",
+        "preceding_brake": "0.0",
+        "target": "3.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/BL-E-03/longitudinal/longitudinal.csv",
+      "sha256": "82d8b9137ba2a4dcc4e7e8b85585a1402a09517f1376d4556dabbf3ca114ec0d",
+      "rows": 430,
+      "intervals": 421,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 14.694819055001595,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 196.38482385501266,
+        "end_time_s": 196.4348238557577,
+        "start_speed_mps": 0.41882912221505464,
+        "end_speed_mps": 1.1535700859136278,
+        "preceding_throttle": "0.6",
+        "preceding_brake": "0",
+        "target": "5",
+        "group": [
+          "5",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/acceptance-five/run-01/samples.csv",
+      "sha256": "79c061b2b41881c9fb4fb5f7a8c6fbb068f754ec5653ea6b62a9bd21152e389f",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/acceptance-five/run-02/samples.csv",
+      "sha256": "e9dfd3755fff62ebba3e16a24832cd8d07172dbacc1fc4bfdae4b21ff223e5d9",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/acceptance-five/run-03/samples.csv",
+      "sha256": "674929559756ec8b14c5fcd08c183ee245f3128bb7056ad22622d564443d2583",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/acceptance-five/run-04/samples.csv",
+      "sha256": "531bacaafb5864afc83fe3f293449f302c02e068390496a59acf7547c9c1b03c",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/acceptance-five/run-05/samples.csv",
+      "sha256": "573cbcf93f403ca8ae188c9bbab74680172afa43f959103add55975362186130",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-a/run-01/samples.csv",
+      "sha256": "2f7d0a4948a225fce6da71e44b9998b81beb9d2895a8bfb3067d94b0e06afd98",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-a/run-02/samples.csv",
+      "sha256": "5d059af778f0133da1153b87566525978c78d1e45e8e40ce6f8c0ae33a60a1c0",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-a/run-03/samples.csv",
+      "sha256": "2126cbe06eed717c80bd9970804de0fe4f002f7b0277b369851f5a0b4cdc7037",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-a/run-04/samples.csv",
+      "sha256": "6271bc98b65d6ee54bea5103c1415314197467951c73f6ba4bd01df68b5857e0",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-a/run-05/samples.csv",
+      "sha256": "375b0bbe47dd9fb66e7c2f9e1ad3d708893b19d8db8d43d834d8363f32a1d6c3",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-b/run-01/samples.csv",
+      "sha256": "2455a43d06c92fb4db94fd42e9a39a21c64f5e17f3e03aaee067d45683a62cf9",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-b/run-02/samples.csv",
+      "sha256": "3ddb31a18e0e6f5c653777a4e617b802b5fc43112f4a90c76263e0b2c81c94c9",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-b/run-03/samples.csv",
+      "sha256": "134e510ddb984f27f2b1672717050f80dda8f9f44d05eaa77a61269614b72e36",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-b/run-04/samples.csv",
+      "sha256": "279051f2ef529d67d6fdddddd6eb2a9cf16428675ca9af367fb11f8f7d64a15f",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-acceptance-b/run-05/samples.csv",
+      "sha256": "699f641845dab7efc9723b403af9c39b4ad079ac31be8a71fdff58e0f60fe071",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-hold-curve/run-01/samples.csv",
+      "sha256": "c96433a4645268717ccf177206e7fe9585d31885ef4c9eb7f7a0f6003f52d069",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-hold-near-goal/run-01/samples.csv",
+      "sha256": "2d5e538ba3325d79631fe8c595a85338606034bfaca39da98566d9c17f38ecd1",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/guard-hold-straight/run-01/samples.csv",
+      "sha256": "b7a1396ce86e520ebe95c4912e1a31ae63987d06a001086387c5201827551e6f",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/packaged-acceptance/run-01/samples.csv",
+      "sha256": "c953c9bcf72845beb8d68c86b862426e740adde1ebefe8018985d4fb16fb47e5",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/packaged-acceptance/run-02/samples.csv",
+      "sha256": "45347eb49caa891e0b1d1775c5a3a044346e8fd650d2ebd20d1176ca57afaf19",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/packaged-acceptance/run-03/samples.csv",
+      "sha256": "87e23990e15298f321712c61105281dd2e501a7e1f988e1b19783c4685c2269a",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/packaged-acceptance/run-04/samples.csv",
+      "sha256": "f0d8c3e6b5e20ae634605a253cffe3ee07799d291545952fb9a756aa1730de04",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/packaged-acceptance/run-05/samples.csv",
+      "sha256": "70d6e3471d82c80e28f7138c72d482f7842910eb98b30389a17e574087688ff7",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rgb-hold-curve/run-01/samples.csv",
+      "sha256": "4ed3acea5a419dd7a3516c44a9b4c5809bbde820d49b71fede3c92bd88bc3240",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rgb-hold-near-goal/run-01/samples.csv",
+      "sha256": "2162a786c3998f68e83cf63f9247c02e65cca6ab495570899c0c06f8db2d5258",
+      "rows": 439,
+      "intervals": 438,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rgb-hold-straight/run-01/samples.csv",
+      "sha256": "1891448cf1094ba5976bcc0f319e5c3640c2405a879e38c3c45b1ed3b4bd0d45",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rgbfix-single/run-01/samples.csv",
+      "sha256": "d420806dae04a6840a08b50b64520d3c19ae2252ae9d8d99f47099b4395f2532",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rhi-acceptance-a/run-01/samples.csv",
+      "sha256": "4851ac0b0432d7043799f4adc19d4a5574194e0fb7892cd9cadf7342d34b2cc2",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rhi-acceptance-a/run-02/samples.csv",
+      "sha256": "6e3979f22924fbb037b93f5b5a7b6f19db67a06ca767c8727b426bf35fff9ce1",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rhi-acceptance-a/run-03/samples.csv",
+      "sha256": "5e69e8ceb19198b42174e10f7bd9b405b32c3f63ec24581bdc652a6d2c3152d6",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rhi-acceptance-a/run-04/samples.csv",
+      "sha256": "44962225f4c48648215f5864dbbd0c6d386e82c23c6d1c08374a58fb224f7f98",
+      "rows": 709,
+      "intervals": 708,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rhi-hold-curve/run-01/samples.csv",
+      "sha256": "e43aaf6d4dcff773e57fb802115aa063d4f8536b03821490fb2ecdb26bf22c06",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rhi-hold-near-goal/run-01/samples.csv",
+      "sha256": "0e543f2a18d06af48fcde61902c5971e2e96a9208eea8fadf2e1a9f69c0ca2e0",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-rgb-repair/runs/rgb-repair/20261017-035730/rhi-hold-straight/run-01/samples.csv",
+      "sha256": "75270a2deb65689a81335b7478954529001c15134687cf01bdcbc28e90ee2db5",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/hold-curve-01/run-01/samples.csv",
+      "sha256": "ba1545948bf9bd4eaa3d548435425a8cad92576a6d95e13b7fbae97499f8a7cc",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/hold-curve-02/run-01/samples.csv",
+      "sha256": "17b732189ae2f1f938d816c8a150de5ea6d7ec8a506cceb7ac9a639b517533ed",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/hold-curve-proof/run-01/samples.csv",
+      "sha256": "9419eb63efb50eee94a58aeb8bd99ce78862b882fcc36504afa4da0080acb5ca",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/hold-near-goal-01/run-01/samples.csv",
+      "sha256": "c6bdd3cc73f1fcdafc7f9126150f457d47d49ce6c2b8ae77fe2126fa752a0a5f",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/hold-near-goal-02/run-01/samples.csv",
+      "sha256": "37dfd7ae66c1c63e704fb2e7b5217ae4aa0046e9b3ca138e72a78fc9758f6821",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/hold-near-goal-proof/run-01/samples.csv",
+      "sha256": "387d8cc02af35d937cb2266bbbbd6930d8e7d6224742039752bdba42fd315d8c",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/hold-straight-01/run-01/samples.csv",
+      "sha256": "e230dce69a0096680786ae5490486f6df3ea88d0b514e99515f67cbfb890c6ee",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/hold-straight-02/run-01/samples.csv",
+      "sha256": "1a1d9cded24211d6a9572788cf8146ed8eac4e2c1710305431bd720e61045b22",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/hold-straight-proof/run-01/samples.csv",
+      "sha256": "70b64b83326e4d4ed0559ae6351805de5aca1462070238f578bb6281f13d7569",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/navigation-final/run-01/samples.csv",
+      "sha256": "cbe6fed6647e0d54af29a336bde860833bb9d5e2b82bffd0acadd363dcc2c6a9",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/navigation-proof/run-01/samples.csv",
+      "sha256": "7493838a183bdd79b3478af369e35c761d3c5fc30b9eee5d7e7d29dc646a68e6",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/navigation-smoke-01/run-01/samples.csv",
+      "sha256": "4bfe5405f1ce8c6af569fdbf034fad0d3ccf47d73fd63265bae4b80dd31973bd",
+      "rows": 240,
+      "intervals": 239,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "/home/alan/26-S2-Assignment2-Group7/runs/TEST-03/source-test02/runs/S0/navigation-tuning-01/run-01/samples.csv",
+      "sha256": "174a4fee61df55ef4b3b2741a053321af8dc08094c17e4562981eff516c915c3",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/E5-P1/phase-j-20261028/final-offline-acceptance.zip!P1/blocked/samples.csv",
+      "sha256": "ed2b5e31e6b3d4d4efddc54b94f0d5a89ef07cf072ab1c86e80ac1e25e6c1769",
+      "rows": 700,
+      "intervals": 699,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 0.4916359713236469,
+        "dt_s": 0.050000000000000044,
+        "start_time_s": 1.55,
+        "end_time_s": 1.6,
+        "start_speed_mps": 0.5951516786151474,
+        "end_speed_mps": 0.6197334771813298,
+        "preceding_throttle": "0.24581798566182317",
+        "preceding_brake": "0.0",
+        "target": "0.8",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/E5-P1/phase-j-20261028/final-offline-acceptance.zip!P1/depth_dropout/samples.csv",
+      "sha256": "8735b6e885cb2af52c41d373854de32087a7530d4f9ecd5925669a39a1767e64",
+      "rows": 491,
+      "intervals": 490,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 0.4916359713236469,
+        "dt_s": 0.050000000000000044,
+        "start_time_s": 1.55,
+        "end_time_s": 1.6,
+        "start_speed_mps": 0.5951516786151474,
+        "end_speed_mps": 0.6197334771813298,
+        "preceding_throttle": "0.24581798566182317",
+        "preceding_brake": "0.0",
+        "target": "0.8",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/E5-P1/phase-j-20261028/final-offline-acceptance.zip!P1/left/samples.csv",
+      "sha256": "91db04beb95878b016f22ba9c68540361e82a3b18e1149f528306442282dd2a5",
+      "rows": 844,
+      "intervals": 843,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 0.4916359713236469,
+        "dt_s": 0.050000000000000044,
+        "start_time_s": 1.55,
+        "end_time_s": 1.6,
+        "start_speed_mps": 0.5951516786151474,
+        "end_speed_mps": 0.6197334771813298,
+        "preceding_throttle": "0.24581798566182317",
+        "preceding_brake": "0.0",
+        "target": "0.8",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/E5-P1/phase-j-20261028/final-offline-acceptance.zip!P1/resume/samples.csv",
+      "sha256": "a0d83f330b96d2573301fe653ad527201aeb8dd50594fcb1372620d2323e1357",
+      "rows": 617,
+      "intervals": 616,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 0.4916359713236469,
+        "dt_s": 0.050000000000000044,
+        "start_time_s": 1.55,
+        "end_time_s": 1.6,
+        "start_speed_mps": 0.5951516786151474,
+        "end_speed_mps": 0.6197334771813298,
+        "preceding_throttle": "0.24581798566182317",
+        "preceding_brake": "0.0",
+        "target": "0.8",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/E5-P1/phase-j-20261028/final-offline-acceptance.zip!P1/right/samples.csv",
+      "sha256": "0e8765f7d3c534d344e48397991290ea68200d8d9ef50b4876741249b8963235",
+      "rows": 844,
+      "intervals": 843,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 0.4916359713236469,
+        "dt_s": 0.050000000000000044,
+        "start_time_s": 1.55,
+        "end_time_s": 1.6,
+        "start_speed_mps": 0.5951516786151474,
+        "end_speed_mps": 0.6197334771813298,
+        "preceding_throttle": "0.24581798566182317",
+        "preceding_brake": "0.0",
+        "target": "0.8",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/E5-P1/phase-j-20261028/final-offline-acceptance.zip!P1/rotated/samples.csv",
+      "sha256": "db9b368465c4905b8f71d9abbc5c4d717a8ec69de9fc189c81b3184a4c875bf6",
+      "rows": 844,
+      "intervals": 843,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 0.4916359713236469,
+        "dt_s": 0.050000000000000044,
+        "start_time_s": 1.55,
+        "end_time_s": 1.6,
+        "start_speed_mps": 0.5951516786151474,
+        "end_speed_mps": 0.6197334771813298,
+        "preceding_throttle": "0.24581798566182317",
+        "preceding_brake": "0.0",
+        "target": "0.8",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/E5-P1/phase-j-20261028/final-offline-acceptance.zip!P1/side_blocked/samples.csv",
+      "sha256": "e40a746aa3632cc1f9c775325e6bda7e72e15825591f910e70b95bb3793aabec",
+      "rows": 700,
+      "intervals": 699,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 0.4916359713236469,
+        "dt_s": 0.050000000000000044,
+        "start_time_s": 1.55,
+        "end_time_s": 1.6,
+        "start_speed_mps": 0.5951516786151474,
+        "end_speed_mps": 0.6197334771813298,
+        "preceding_throttle": "0.24581798566182317",
+        "preceding_brake": "0.0",
+        "target": "0.8",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/E5-P1/phase-j-20261028/final-offline-acceptance.zip!P1/straight/samples.csv",
+      "sha256": "30d55b1fb732cf2a5bc93776479be0ece0f5abdabd453815f87873cc6ed4b19a",
+      "rows": 435,
+      "intervals": 434,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 0.4916359713236469,
+        "dt_s": 0.050000000000000044,
+        "start_time_s": 1.55,
+        "end_time_s": 1.6,
+        "start_speed_mps": 0.5951516786151474,
+        "end_speed_mps": 0.6197334771813298,
+        "preceding_throttle": "0.24581798566182317",
+        "preceding_brake": "0.0",
+        "target": "0.8",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/hold-curve-01/run-01/samples.csv",
+      "sha256": "ba1545948bf9bd4eaa3d548435425a8cad92576a6d95e13b7fbae97499f8a7cc",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/hold-curve-02/run-01/samples.csv",
+      "sha256": "17b732189ae2f1f938d816c8a150de5ea6d7ec8a506cceb7ac9a639b517533ed",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/hold-curve-proof/run-01/samples.csv",
+      "sha256": "9419eb63efb50eee94a58aeb8bd99ce78862b882fcc36504afa4da0080acb5ca",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/hold-near-goal-01/run-01/samples.csv",
+      "sha256": "c6bdd3cc73f1fcdafc7f9126150f457d47d49ce6c2b8ae77fe2126fa752a0a5f",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/hold-near-goal-02/run-01/samples.csv",
+      "sha256": "37dfd7ae66c1c63e704fb2e7b5217ae4aa0046e9b3ca138e72a78fc9758f6821",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/hold-near-goal-proof/run-01/samples.csv",
+      "sha256": "387d8cc02af35d937cb2266bbbbd6930d8e7d6224742039752bdba42fd315d8c",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/hold-straight-01/run-01/samples.csv",
+      "sha256": "e230dce69a0096680786ae5490486f6df3ea88d0b514e99515f67cbfb890c6ee",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/hold-straight-02/run-01/samples.csv",
+      "sha256": "1a1d9cded24211d6a9572788cf8146ed8eac4e2c1710305431bd720e61045b22",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/hold-straight-proof/run-01/samples.csv",
+      "sha256": "70b64b83326e4d4ed0559ae6351805de5aca1462070238f578bb6281f13d7569",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/navigation-final/run-01/samples.csv",
+      "sha256": "cbe6fed6647e0d54af29a336bde860833bb9d5e2b82bffd0acadd363dcc2c6a9",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/navigation-proof/run-01/samples.csv",
+      "sha256": "7493838a183bdd79b3478af369e35c761d3c5fc30b9eee5d7e7d29dc646a68e6",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/navigation-smoke-01/run-01/samples.csv",
+      "sha256": "4bfe5405f1ce8c6af569fdbf034fad0d3ccf47d73fd63265bae4b80dd31973bd",
+      "rows": 240,
+      "intervals": 239,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/raw-evidence.zip!runs/S0/navigation-tuning-01/run-01/samples.csv",
+      "sha256": "174a4fee61df55ef4b3b2741a053321af8dc08094c17e4562981eff516c915c3",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/acceptance-five/run-01/samples.csv",
+      "sha256": "79c061b2b41881c9fb4fb5f7a8c6fbb068f754ec5653ea6b62a9bd21152e389f",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/acceptance-five/run-02/samples.csv",
+      "sha256": "e9dfd3755fff62ebba3e16a24832cd8d07172dbacc1fc4bfdae4b21ff223e5d9",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/acceptance-five/run-03/samples.csv",
+      "sha256": "674929559756ec8b14c5fcd08c183ee245f3128bb7056ad22622d564443d2583",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/acceptance-five/run-04/samples.csv",
+      "sha256": "531bacaafb5864afc83fe3f293449f302c02e068390496a59acf7547c9c1b03c",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/acceptance-five/run-05/samples.csv",
+      "sha256": "573cbcf93f403ca8ae188c9bbab74680172afa43f959103add55975362186130",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-a/run-01/samples.csv",
+      "sha256": "2f7d0a4948a225fce6da71e44b9998b81beb9d2895a8bfb3067d94b0e06afd98",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-a/run-02/samples.csv",
+      "sha256": "5d059af778f0133da1153b87566525978c78d1e45e8e40ce6f8c0ae33a60a1c0",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-a/run-03/samples.csv",
+      "sha256": "2126cbe06eed717c80bd9970804de0fe4f002f7b0277b369851f5a0b4cdc7037",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-a/run-04/samples.csv",
+      "sha256": "6271bc98b65d6ee54bea5103c1415314197467951c73f6ba4bd01df68b5857e0",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-a/run-05/samples.csv",
+      "sha256": "375b0bbe47dd9fb66e7c2f9e1ad3d708893b19d8db8d43d834d8363f32a1d6c3",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-b/run-01/samples.csv",
+      "sha256": "2455a43d06c92fb4db94fd42e9a39a21c64f5e17f3e03aaee067d45683a62cf9",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-b/run-02/samples.csv",
+      "sha256": "3ddb31a18e0e6f5c653777a4e617b802b5fc43112f4a90c76263e0b2c81c94c9",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-b/run-03/samples.csv",
+      "sha256": "134e510ddb984f27f2b1672717050f80dda8f9f44d05eaa77a61269614b72e36",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-b/run-04/samples.csv",
+      "sha256": "279051f2ef529d67d6fdddddd6eb2a9cf16428675ca9af367fb11f8f7d64a15f",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-acceptance-b/run-05/samples.csv",
+      "sha256": "699f641845dab7efc9723b403af9c39b4ad079ac31be8a71fdff58e0f60fe071",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-hold-curve/run-01/samples.csv",
+      "sha256": "c96433a4645268717ccf177206e7fe9585d31885ef4c9eb7f7a0f6003f52d069",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-hold-near-goal/run-01/samples.csv",
+      "sha256": "2d5e538ba3325d79631fe8c595a85338606034bfaca39da98566d9c17f38ecd1",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/guard-hold-straight/run-01/samples.csv",
+      "sha256": "b7a1396ce86e520ebe95c4912e1a31ae63987d06a001086387c5201827551e6f",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/packaged-acceptance/run-01/samples.csv",
+      "sha256": "c953c9bcf72845beb8d68c86b862426e740adde1ebefe8018985d4fb16fb47e5",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/packaged-acceptance/run-02/samples.csv",
+      "sha256": "45347eb49caa891e0b1d1775c5a3a044346e8fd650d2ebd20d1176ca57afaf19",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/packaged-acceptance/run-03/samples.csv",
+      "sha256": "87e23990e15298f321712c61105281dd2e501a7e1f988e1b19783c4685c2269a",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/packaged-acceptance/run-04/samples.csv",
+      "sha256": "f0d8c3e6b5e20ae634605a253cffe3ee07799d291545952fb9a756aa1730de04",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/packaged-acceptance/run-05/samples.csv",
+      "sha256": "70d6e3471d82c80e28f7138c72d482f7842910eb98b30389a17e574087688ff7",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rgb-hold-curve/run-01/samples.csv",
+      "sha256": "4ed3acea5a419dd7a3516c44a9b4c5809bbde820d49b71fede3c92bd88bc3240",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rgb-hold-near-goal/run-01/samples.csv",
+      "sha256": "2162a786c3998f68e83cf63f9247c02e65cca6ab495570899c0c06f8db2d5258",
+      "rows": 439,
+      "intervals": 438,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rgb-hold-straight/run-01/samples.csv",
+      "sha256": "1891448cf1094ba5976bcc0f319e5c3640c2405a879e38c3c45b1ed3b4bd0d45",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rgbfix-single/run-01/samples.csv",
+      "sha256": "d420806dae04a6840a08b50b64520d3c19ae2252ae9d8d99f47099b4395f2532",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rhi-acceptance-a/run-01/samples.csv",
+      "sha256": "4851ac0b0432d7043799f4adc19d4a5574194e0fb7892cd9cadf7342d34b2cc2",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rhi-acceptance-a/run-02/samples.csv",
+      "sha256": "6e3979f22924fbb037b93f5b5a7b6f19db67a06ca767c8727b426bf35fff9ce1",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rhi-acceptance-a/run-03/samples.csv",
+      "sha256": "5e69e8ceb19198b42174e10f7bd9b405b32c3f63ec24581bdc652a6d2c3152d6",
+      "rows": 1016,
+      "intervals": 1015,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rhi-acceptance-a/run-04/samples.csv",
+      "sha256": "44962225f4c48648215f5864dbbd0c6d386e82c23c6d1c08374a58fb224f7f98",
+      "rows": 709,
+      "intervals": 708,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rhi-hold-curve/run-01/samples.csv",
+      "sha256": "e43aaf6d4dcff773e57fb802115aa063d4f8536b03821490fb2ecdb26bf22c06",
+      "rows": 1071,
+      "intervals": 1070,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rhi-hold-near-goal/run-01/samples.csv",
+      "sha256": "0e543f2a18d06af48fcde61902c5971e2e96a9208eea8fadf2e1a9f69c0ca2e0",
+      "rows": 1047,
+      "intervals": 1046,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    },
+    {
+      "path": "docs/evidence/TEST-02/rgb-repair-evidence.zip!runs/rgb-repair/20261017-035730/rhi-hold-straight/run-01/samples.csv",
+      "sha256": "75270a2deb65689a81335b7478954529001c15134687cf01bdcbc28e90ee2db5",
+      "rows": 1069,
+      "intervals": 1068,
+      "excluded_or_discontinuous": 0,
+      "maximum": {
+        "interval_mean_acceleration_mps2": 17.70685695031007,
+        "dt_s": 0.05000000074505806,
+        "start_time_s": 1.8500000275671482,
+        "end_time_s": 1.9000000283122063,
+        "start_speed_mps": 0.3803039442746953,
+        "end_speed_mps": 1.2656468049828353,
+        "preceding_throttle": "1.0",
+        "preceding_brake": "0.0",
+        "target": "4.0",
+        "group": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "exact_resume_envelope_validated": false,
+      "instantaneous_upper_bound_established": false
+    }
+  ],
+  "archives_scanned": [
+    "docs/evidence/BL-B-06-07/accepted-20261025.zip",
+    "docs/evidence/BL-B-06-07/live-20261025.zip",
+    "docs/evidence/BL-D-06/history/runtime-before-issue40-regional.zip",
+    "docs/evidence/BL-D-06/operational-approach/measured-source.zip",
+    "docs/evidence/BL-D-06/operational-approach/raw-evidence.zip",
+    "docs/evidence/BL-D-06/warm-source.zip",
+    "docs/evidence/BL-D-08-09/coverage-followup/validation-logs.zip",
+    "docs/evidence/BL-D-08-09/depth-audit-20261027/validation-logs.zip",
+    "docs/evidence/BL-D-08-09/offline-validation.zip",
+    "docs/evidence/E2-01-04/live-20261029/attempt-01.zip",
+    "docs/evidence/E2-01-04/live-20261029/attempt-02.zip",
+    "docs/evidence/E2-01-04/live-20261029/attempt-03.zip",
+    "docs/evidence/E2-01-04/live-20261029/attempt-04.zip",
+    "docs/evidence/E5-P1/phase-j-20261028/final-offline-acceptance.zip",
+    "docs/evidence/TEST-02/raw-evidence.zip",
+    "docs/evidence/TEST-02/rgb-repair-evidence.zip",
+    "docs/evidence/TEST-18/development-evidence.zip",
+    "docs/evidence/TEST-18/windows-local-01.zip",
+    "docs/evidence/issue40-geometry-20261029/nearfield-01.tar.xz",
+    "docs/evidence/issue40-geometry-20261029/qualification-01.tar.xz",
+    "docs/evidence/issue40-geometry-20261029/screen-01.tar.xz",
+    "docs/evidence/issue40-geometry-20261029/site66-01.tar.xz",
+    "docs/evidence/issue40-geometry-20261029/tolerance-01.tar.xz",
+    "docs/evidence/issue40-regional-20261030/preserved-original-files.tar.xz"
+  ],
+  "status": "NO_VALIDATED_EXACT_RESUME_PHYSICAL_UPPER_BOUND",
+  "physical_acceleration_bound_mps2": null,
+  "carla_connected": false,
+  "finite_difference_is_interval_average_not_instantaneous_peak": true,
+  "production_actuation": "SpeedPID pedal effort + target governor; no measured plant-gain/overshoot enforcement",
+  "calibration_needed_for_positive_acceleration_binding": true,
+  "calibration_can_start_now": false,
+  "reason": "Regional positive-clear prerequisite remains unestablished"
+}

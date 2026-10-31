@@ -1,0 +1,63 @@
+{
+  "horizontal_step_deg": 0.72,
+  "vertical_step_deg": 0.7480314960629921,
+  "rays_per_channel": 500,
+  "channels": 128,
+  "beam_radius_m": 0.0,
+  "horizontal_spacing_at_elevation": "2*r*cos(elevation)*sin(delta_azimuth/2)",
+  "ground_ring_formula": "rho = h/tan(-elevation)",
+  "nominal_flat_ground_height_m": 1.5,
+  "flat_ground_assumption_is_diagnostic_not_clearance": true,
+  "rows": [
+    {
+      "nominal_range_m": 1.0,
+      "horizontal_equatorial_chord_m": 0.0125662879311179,
+      "vertical_chord_m": 0.013055519793601835,
+      "flat_ground_inner_ring_m": 0.9900144949718008,
+      "flat_ground_outer_ring_m": 1.018374687067612,
+      "flat_ground_gap_m": 0.0283601920958112
+    },
+    {
+      "nominal_range_m": 6.5,
+      "horizontal_equatorial_chord_m": 0.08168087155226636,
+      "vertical_chord_m": 0.08486087865841192,
+      "flat_ground_inner_ring_m": 6.400821796177805,
+      "flat_ground_outer_ring_m": 6.799219864667519,
+      "flat_ground_gap_m": 0.3983980684897137
+    },
+    {
+      "nominal_range_m": 10.0,
+      "horizontal_equatorial_chord_m": 0.125662879311179,
+      "vertical_chord_m": 0.13055519793601836,
+      "flat_ground_inner_ring_m": 9.801643003402397,
+      "flat_ground_outer_ring_m": 10.737288025451942,
+      "flat_ground_gap_m": 0.9356450220495454
+    },
+    {
+      "nominal_range_m": 20.0,
+      "horizontal_equatorial_chord_m": 0.251325758622358,
+      "vertical_chord_m": 0.2611103958720367,
+      "flat_ground_inner_ring_m": 17.281841065341517,
+      "flat_ground_outer_ring_m": 20.364806191813294,
+      "flat_ground_gap_m": 3.082965126471777
+    },
+    {
+      "nominal_range_m": 30.0,
+      "horizontal_equatorial_chord_m": 0.376988637933537,
+      "vertical_chord_m": 0.39166559380805505,
+      "flat_ground_inner_ring_m": 24.77622675311439,
+      "flat_ground_outer_ring_m": 31.613524977389968,
+      "flat_ground_gap_m": 6.837298224275578
+    },
+    {
+      "nominal_range_m": 40.0,
+      "horizontal_equatorial_chord_m": 0.502651517244716,
+      "vertical_chord_m": 0.5222207917440734,
+      "flat_ground_inner_ring_m": 31.613524977389968,
+      "flat_ground_outer_ring_m": 43.64220419947448,
+      "flat_ground_gap_m": 12.02867922208451
+    }
+  ],
+  "minimum_finite_ray_count_for_complete_nonzero_cell": "No finite count is sufficient without an additional validated footprint/object model",
+  "smallest_supported_representation": "Open one-dimensional intervals indexed by returned channel/azimuth; no positive voxel volume certified"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "upstream_source_hashes_verified": true,
+  "original_dirty_32_files_and_status_unchanged": true,
+  "all_pr115_archives_and_member_hashes_verified": [
+    "nearfield-01.tar.xz",
+    "qualification-01.tar.xz",
+    "screen-01.tar.xz",
+    "site66-01.tar.xz",
+    "tolerance-01.tar.xz"
+  ],
+  "carla_started": false,
+  "carla_connected": false
+}

@@ -1,0 +1,29 @@
+{
+  "origin": "Explicit synthetic observational-ambiguity counterexample, NOT recorded actor evidence",
+  "center_ego_m": [
+    10.275966468917435,
+    0.04014732285635482,
+    0.30756510591733055
+  ],
+  "radius_m": 0.02919810833206194,
+  "minimum_distance_to_any_emitted_infinite_line_m": 0.05839621666412388,
+  "beam_count": 64000,
+  "beam_radius_m": 0.0,
+  "changed_first_returns": 0,
+  "inference": "Finite pencil-ray segments have zero area/volume. No nonzero region resolution is fully covered without an additional detectable-footprint/interpolation contract.",
+  "nominal_horizontal_phase_deg": 0.0,
+  "counterexample_is_synthetic_not_a_recorded_actor_test": true,
+  "near_field_example": {
+    "center_ego_m": [
+      4.947409244146952,
+      0.006666569803001456,
+      0.4397043005027095
+    ],
+    "radius_m": 0.005916666721600789,
+    "bumper_gap_m": 1.1358946061469521,
+    "closest_emitted_line_m": 0.011833333443201578,
+    "camera_pixel_row": 422.2580095735801,
+    "camera_height": 360,
+    "source": "Frozen camera geometry; nominal synthetic pencil-ray lattice; no real obstacle fabricated"
+  }
+}

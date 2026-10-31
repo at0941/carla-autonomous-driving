@@ -1,0 +1,19 @@
+{
+  "old_source_fingerprint": "b6fe5f29d4bb8e6062af53db03ecb137f1df9fb927738bd8f35a435df8089a98",
+  "new_source_fingerprint": "79c905bab087a46a6f8ff1833a94a7732c5e84cc9c1326e74c2f2fefb672bffd",
+  "classification": {
+    "src/carla_adapter/restart_calibration.py": "Prepared isolated governor/PID/acknowledged-actuator experiment, plan default; live execution not performed or admitted by this review",
+    "src/obstacle_perception/lidar_rays.py": "Verified standard first-return segments and sampled DDA; no finite-volume CLEAR inference; terminal occupied veto and self-mask preserved"
+  },
+  "configuration_semantic_sha256": "2903124878485c8030e160f3598c381bf0197329f79d74773d84048a96c2e9ef",
+  "configuration_file_sha256": "a4b5e669f9426db24d42d9a1d20114981c95bb15302af006b1196044696fe187",
+  "actual_model_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "lidar_adapter_sha256": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
+  "lidar_config_sha256": "5e7dd673b6d279bfb8307dd75975c9e86f68a4e68fbba0dec164768aedd7cd8e",
+  "original_runner_scope_sha256": "cac8bc9c4f131b16b871191f69562d87517d3f1b956849b9950543e582ff400a",
+  "loader_only": true,
+  "live_runner_admitted": false,
+  "carla_connected": false,
+  "issue40_pass": false,
+  "review_authority": "Explicit user delegation; Codex review; no new human signoff claimed"
+}

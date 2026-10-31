@@ -1,0 +1,7002 @@
+{
+  "summary": {
+    "input_origin": "recorded",
+    "target_cases": {
+      "in_corridor": 90
+    },
+    "target_classification_checks": 90,
+    "target_classification_failures": 0,
+    "episode_id": "lidar-capture-76930bae-ffb6-4d47-bbe0-01c5e36a04e9",
+    "frames": 90,
+    "sweep_valid_frames": 90,
+    "fused_valid_frames": 0,
+    "hold_frames": 90,
+    "hold_reasons": {
+      "front-rgbd:depth_unavailable": 90,
+      "lidar:unconfirmed_tracks": 9
+    },
+    "nearest_source_counts": {},
+    "max_disagreement_m": null,
+    "depth_loss_frames": 90,
+    "depth_loss_frames_treated_clear": 0,
+    "lidar_loss_frames": 9,
+    "lidar_loss_frames_treated_clear": 0,
+    "max_abs_lidar_gap_error_m": 0.09186081818775449,
+    "lidar_track_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "lidar_track_sources": [
+      "lidar"
+    ],
+    "policy": {
+      "min_points": 500,
+      "min_density_fraction": 0.1,
+      "max_range_m": 40.0,
+      "band_length_m": 2.0,
+      "road_window_m": 3.0,
+      "path_window_m": 1.5,
+      "surface_depth_m": 0.05,
+      "band_tolerance_m": 0.07,
+      "band_tolerance_per_m": 0.015,
+      "max_grade": 0.12,
+      "max_band_gap_m": 4.0,
+      "ground_min_m": -0.4,
+      "ground_max_m": 0.1,
+      "obstacle_min_m": 0.3,
+      "overhead_m": 2.4,
+      "min_band_points": 3,
+      "cell_m": 0.5,
+      "cluster_merge_m": 1.5,
+      "min_cluster_points": 6,
+      "max_clusters": 32,
+      "corridor_half_width_m": 1.5,
+      "corridor_ahead_m": 40.0,
+      "raised_corridor_min_points": 12,
+      "clear_bin_m": 0.5,
+      "clear_min_points": 2,
+      "clear_gap_m": 1.0,
+      "clear_gap_per_m": 0.3,
+      "clear_start_m": 8.0,
+      "clear_strips": 3,
+      "clear_min_strips": 2
+    },
+    "body": {
+      "front_m": 3.8115146383710083,
+      "rear_m": -1.0,
+      "half_width_m": 1.05,
+      "height_m": 1.6,
+      "margin_m": 0.3
+    }
+  },
+  "frames": [
+    {
+      "frame_id": 1420120,
+      "sim_time_s": 4085.479655496776,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "invalid_reason": "unconfirmed_tracks",
+        "track_ids": []
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": null,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": null
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable",
+          "lidar:unconfirmed_tracks"
+        ],
+        "track_count": 0
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": false,
+          "current": true,
+          "gap_valid": false,
+          "gap_m": null,
+          "robust_gap_m": null,
+          "invalid_reason": "unconfirmed",
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420121,
+      "sim_time_s": 4085.529655497521,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30000803618953853,
+        "visible_distance_m": 0.30000803618953853,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          0
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": 0.09178319367720178,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30000803618953853
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30000803618953853,
+          "robust_gap_m": 0.30000803618953853,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420122,
+      "sim_time_s": 4085.579655498266,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30000803618953853,
+        "visible_distance_m": 0.30000803618953853,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          0
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": 0.09178319367720178,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30000803618953853
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30000803618953853,
+          "robust_gap_m": 0.30000803618953853,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420123,
+      "sim_time_s": 4085.6296554990113,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30000803618953853,
+        "visible_distance_m": 0.30000803618953853,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          0
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": 0.09178319367720178,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30000803618953853
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30000803618953853,
+          "robust_gap_m": 0.30000803618953853,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420124,
+      "sim_time_s": 4085.6796554997563,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30000803618953853,
+        "visible_distance_m": 0.30000803618953853,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          0
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": 0.09178319367720178,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30000803618953853
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30000803618953853,
+          "robust_gap_m": 0.30000803618953853,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420125,
+      "sim_time_s": 4085.7296555005014,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30000803618953853,
+        "visible_distance_m": 0.30000803618953853,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          0
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": 0.09178319367720178,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30000803618953853
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30000803618953853,
+          "robust_gap_m": 0.30000803618953853,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420126,
+      "sim_time_s": 4085.7796555012465,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30000803618953853,
+        "visible_distance_m": 0.30000803618953853,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          0
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": 0.09178319367720178,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30000803618953853
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30000803618953853,
+          "robust_gap_m": 0.30000803618953853,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420127,
+      "sim_time_s": 4085.8296555019915,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30000803618953853,
+        "visible_distance_m": 0.30000803618953853,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          0
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": 0.09178319367720178,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30000803618953853
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30000803618953853,
+          "robust_gap_m": 0.30000803618953853,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420128,
+      "sim_time_s": 4085.8796555027366,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30000803618953853,
+        "visible_distance_m": 0.30000803618953853,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          0
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": 0.09178319367720178,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30000803618953853
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30000803618953853,
+          "robust_gap_m": 0.30000803618953853,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420129,
+      "sim_time_s": 4085.9296555034816,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55028,
+      "density_fraction": 0.8598125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 13974,
+      "raised_points": 1515,
+      "obstacle_points": 10878,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30000803618953853,
+        "visible_distance_m": 0.30000803618953853,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          0
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822484251233675,
+      "lidar_gap_error_m": 0.09178319367720178,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30000803618953853
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 0,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30000803618953853,
+          "robust_gap_m": 0.30000803618953853,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.111647197250469
+        }
+      ]
+    },
+    {
+      "frame_id": 1420142,
+      "sim_time_s": 4086.5796555131674,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "invalid_reason": "unconfirmed_tracks",
+        "track_ids": []
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": null,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": null
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable",
+          "lidar:unconfirmed_tracks"
+        ],
+        "track_count": 0
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": false,
+          "current": true,
+          "gap_valid": false,
+          "gap_m": null,
+          "robust_gap_m": null,
+          "invalid_reason": "unconfirmed",
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420143,
+      "sim_time_s": 4086.6296555139124,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.3000814691119018,
+        "visible_distance_m": 0.3000814691119018,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          1
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": 0.09186081818775449,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.3000814691119018
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.3000814691119018,
+          "robust_gap_m": 0.3000814691119018,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420144,
+      "sim_time_s": 4086.6796555146575,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.3000814691119018,
+        "visible_distance_m": 0.3000814691119018,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          1
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": 0.09186081818775449,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.3000814691119018
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.3000814691119018,
+          "robust_gap_m": 0.3000814691119018,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420145,
+      "sim_time_s": 4086.7296555154026,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.3000814691119018,
+        "visible_distance_m": 0.3000814691119018,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          1
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": 0.09186081818775449,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.3000814691119018
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.3000814691119018,
+          "robust_gap_m": 0.3000814691119018,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420146,
+      "sim_time_s": 4086.7796555161476,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.3000814691119018,
+        "visible_distance_m": 0.3000814691119018,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          1
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": 0.09186081818775449,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.3000814691119018
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.3000814691119018,
+          "robust_gap_m": 0.3000814691119018,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420147,
+      "sim_time_s": 4086.8296555168927,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.3000814691119018,
+        "visible_distance_m": 0.3000814691119018,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          1
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": 0.09186081818775449,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.3000814691119018
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.3000814691119018,
+          "robust_gap_m": 0.3000814691119018,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420148,
+      "sim_time_s": 4086.8796555176377,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.3000814691119018,
+        "visible_distance_m": 0.3000814691119018,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          1
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": 0.09186081818775449,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.3000814691119018
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.3000814691119018,
+          "robust_gap_m": 0.3000814691119018,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420149,
+      "sim_time_s": 4086.929655518383,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.3000814691119018,
+        "visible_distance_m": 0.3000814691119018,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          1
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": 0.09186081818775449,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.3000814691119018
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.3000814691119018,
+          "robust_gap_m": 0.3000814691119018,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420150,
+      "sim_time_s": 4086.979655519128,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.3000814691119018,
+        "visible_distance_m": 0.3000814691119018,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          1
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": 0.09186081818775449,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.3000814691119018
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.3000814691119018,
+          "robust_gap_m": 0.3000814691119018,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420151,
+      "sim_time_s": 4087.029655519873,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55049,
+      "density_fraction": 0.860140625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 18402,
+      "raised_points": 1464,
+      "obstacle_points": 9805,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.3000814691119018,
+        "visible_distance_m": 0.3000814691119018,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          1
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822065092414732,
+      "lidar_gap_error_m": 0.09186081818775449,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.3000814691119018
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.3000814691119018,
+          "robust_gap_m": 0.3000814691119018,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.115393663188278
+        }
+      ]
+    },
+    {
+      "frame_id": 1420164,
+      "sim_time_s": 4087.6796555295587,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55047,
+      "density_fraction": 0.860109375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1443,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "invalid_reason": "unconfirmed_tracks",
+        "track_ids": []
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": null,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": null
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable",
+          "lidar:unconfirmed_tracks"
+        ],
+        "track_count": 0
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": false,
+          "current": true,
+          "gap_valid": false,
+          "gap_m": null,
+          "robust_gap_m": null,
+          "invalid_reason": "unconfirmed",
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420165,
+      "sim_time_s": 4087.7296555303037,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55047,
+      "density_fraction": 0.860109375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1443,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30001328139827876,
+        "visible_distance_m": 0.30001328139827876,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          2
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": 0.09179187657314003,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30001328139827876
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30001328139827876,
+          "robust_gap_m": 0.30001328139827876,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420166,
+      "sim_time_s": 4087.779655531049,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55047,
+      "density_fraction": 0.860109375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1443,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30001328139827876,
+        "visible_distance_m": 0.30001328139827876,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          2
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": 0.09179187657314003,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30001328139827876
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30001328139827876,
+          "robust_gap_m": 0.30001328139827876,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420167,
+      "sim_time_s": 4087.829655531794,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55046,
+      "density_fraction": 0.86009375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1442,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30001328139827876,
+        "visible_distance_m": 0.30001328139827876,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          2
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": 0.09179187657314003,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30001328139827876
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30001328139827876,
+          "robust_gap_m": 0.30001328139827876,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420168,
+      "sim_time_s": 4087.879655532539,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55047,
+      "density_fraction": 0.860109375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1443,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30001328139827876,
+        "visible_distance_m": 0.30001328139827876,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          2
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": 0.09179187657314003,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30001328139827876
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30001328139827876,
+          "robust_gap_m": 0.30001328139827876,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420169,
+      "sim_time_s": 4087.929655533284,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55047,
+      "density_fraction": 0.860109375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1443,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30001328139827876,
+        "visible_distance_m": 0.30001328139827876,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          2
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": 0.09179187657314003,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30001328139827876
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30001328139827876,
+          "robust_gap_m": 0.30001328139827876,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420170,
+      "sim_time_s": 4087.979655534029,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55047,
+      "density_fraction": 0.860109375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1443,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30001328139827876,
+        "visible_distance_m": 0.30001328139827876,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          2
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": 0.09179187657314003,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30001328139827876
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30001328139827876,
+          "robust_gap_m": 0.30001328139827876,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420171,
+      "sim_time_s": 4088.029655534774,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55047,
+      "density_fraction": 0.860109375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1443,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30001328139827876,
+        "visible_distance_m": 0.30001328139827876,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          2
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": 0.09179187657314003,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30001328139827876
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30001328139827876,
+          "robust_gap_m": 0.30001328139827876,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420172,
+      "sim_time_s": 4088.079655535519,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55047,
+      "density_fraction": 0.860109375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1443,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30001328139827876,
+        "visible_distance_m": 0.30001328139827876,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          2
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": 0.09179187657314003,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30001328139827876
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30001328139827876,
+          "robust_gap_m": 0.30001328139827876,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420173,
+      "sim_time_s": 4088.129655536264,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55047,
+      "density_fraction": 0.860109375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 14581,
+      "raised_points": 1443,
+      "obstacle_points": 11061,
+      "seen_clear_m": 0.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.30001328139827876,
+        "visible_distance_m": 0.30001328139827876,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          2
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.20822140482513873,
+      "lidar_gap_error_m": 0.09179187657314003,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.30001328139827876
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.30001328139827876,
+          "robust_gap_m": 0.30001328139827876,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.1116407998338165
+        }
+      ]
+    },
+    {
+      "frame_id": 1420186,
+      "sim_time_s": 4088.77965554595,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "invalid_reason": "unconfirmed_tracks",
+        "track_ids": []
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": null,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": null
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable",
+          "lidar:unconfirmed_tracks"
+        ],
+        "track_count": 0
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": false,
+          "current": true,
+          "gap_valid": false,
+          "gap_m": null,
+          "robust_gap_m": null,
+          "invalid_reason": "unconfirmed",
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420187,
+      "sim_time_s": 4088.829655546695,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7265465035967651,
+        "visible_distance_m": 0.7265465035967651,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          3
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": 0.0183252096879869,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7265465035967651
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7265465035967651,
+          "robust_gap_m": 0.7265465035967651,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420188,
+      "sim_time_s": 4088.87965554744,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7265465035967651,
+        "visible_distance_m": 0.7265465035967651,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          3
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": 0.0183252096879869,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7265465035967651
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7265465035967651,
+          "robust_gap_m": 0.7265465035967651,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420189,
+      "sim_time_s": 4088.929655548185,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7265465035967651,
+        "visible_distance_m": 0.7265465035967651,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          3
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": 0.0183252096879869,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7265465035967651
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7265465035967651,
+          "robust_gap_m": 0.7265465035967651,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420190,
+      "sim_time_s": 4088.97965554893,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7265465035967651,
+        "visible_distance_m": 0.7265465035967651,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          3
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": 0.0183252096879869,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7265465035967651
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7265465035967651,
+          "robust_gap_m": 0.7265465035967651,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420191,
+      "sim_time_s": 4089.029655549675,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7265465035967651,
+        "visible_distance_m": 0.7265465035967651,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          3
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": 0.0183252096879869,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7265465035967651
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7265465035967651,
+          "robust_gap_m": 0.7265465035967651,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420192,
+      "sim_time_s": 4089.0796555504203,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7265465035967651,
+        "visible_distance_m": 0.7265465035967651,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          3
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": 0.0183252096879869,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7265465035967651
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7265465035967651,
+          "robust_gap_m": 0.7265465035967651,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420193,
+      "sim_time_s": 4089.1296555511653,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7265465035967651,
+        "visible_distance_m": 0.7265465035967651,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          3
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": 0.0183252096879869,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7265465035967651
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7265465035967651,
+          "robust_gap_m": 0.7265465035967651,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420194,
+      "sim_time_s": 4089.1796555519104,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7265465035967651,
+        "visible_distance_m": 0.7265465035967651,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          3
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": 0.0183252096879869,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7265465035967651
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7265465035967651,
+          "robust_gap_m": 0.7265465035967651,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420195,
+      "sim_time_s": 4089.2296555526555,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54995,
+      "density_fraction": 0.859296875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22297,
+      "raised_points": 1531,
+      "obstacle_points": 7062,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7265465035967651,
+        "visible_distance_m": 0.7265465035967651,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          3
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082212939087782,
+      "lidar_gap_error_m": 0.0183252096879869,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7265465035967651
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 3,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7265465035967651,
+          "robust_gap_m": 0.7265465035967651,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.541475647825909
+        }
+      ]
+    },
+    {
+      "frame_id": 1420208,
+      "sim_time_s": 4089.879655562341,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "invalid_reason": "unconfirmed_tracks",
+        "track_ids": []
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": null,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": null
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable",
+          "lidar:unconfirmed_tracks"
+        ],
+        "track_count": 0
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": false,
+          "current": true,
+          "gap_valid": false,
+          "gap_m": null,
+          "robust_gap_m": null,
+          "invalid_reason": "unconfirmed",
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420209,
+      "sim_time_s": 4089.9296555630863,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7257358804278198,
+        "visible_distance_m": 0.7257358804278198,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          4
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": 0.017514963469537292,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7257358804278198
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7257358804278198,
+          "robust_gap_m": 0.7257358804278198,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420210,
+      "sim_time_s": 4089.9796555638313,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7257358804278198,
+        "visible_distance_m": 0.7257358804278198,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          4
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": 0.017514963469537292,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7257358804278198
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7257358804278198,
+          "robust_gap_m": 0.7257358804278198,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420211,
+      "sim_time_s": 4090.0296555645764,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7257358804278198,
+        "visible_distance_m": 0.7257358804278198,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          4
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": 0.017514963469537292,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7257358804278198
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7257358804278198,
+          "robust_gap_m": 0.7257358804278198,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420212,
+      "sim_time_s": 4090.0796555653214,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7257358804278198,
+        "visible_distance_m": 0.7257358804278198,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          4
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": 0.017514963469537292,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7257358804278198
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7257358804278198,
+          "robust_gap_m": 0.7257358804278198,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420213,
+      "sim_time_s": 4090.1296555660665,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7257358804278198,
+        "visible_distance_m": 0.7257358804278198,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          4
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": 0.017514963469537292,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7257358804278198
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7257358804278198,
+          "robust_gap_m": 0.7257358804278198,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420214,
+      "sim_time_s": 4090.1796555668116,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7257358804278198,
+        "visible_distance_m": 0.7257358804278198,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          4
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": 0.017514963469537292,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7257358804278198
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7257358804278198,
+          "robust_gap_m": 0.7257358804278198,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420215,
+      "sim_time_s": 4090.2296555675566,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7257358804278198,
+        "visible_distance_m": 0.7257358804278198,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          4
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": 0.017514963469537292,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7257358804278198
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7257358804278198,
+          "robust_gap_m": 0.7257358804278198,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420216,
+      "sim_time_s": 4090.2796555683017,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7257358804278198,
+        "visible_distance_m": 0.7257358804278198,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          4
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": 0.017514963469537292,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7257358804278198
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7257358804278198,
+          "robust_gap_m": 0.7257358804278198,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420217,
+      "sim_time_s": 4090.3296555690467,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55005,
+      "density_fraction": 0.859453125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 23428,
+      "raised_points": 1507,
+      "obstacle_points": 5952,
+      "seen_clear_m": 3.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7257358804278198,
+        "visible_distance_m": 0.7257358804278198,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          4
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082209169582825,
+      "lidar_gap_error_m": 0.017514963469537292,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7257358804278198
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 4,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7257358804278198,
+          "robust_gap_m": 0.7257358804278198,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.5678132364047705
+        }
+      ]
+    },
+    {
+      "frame_id": 1420230,
+      "sim_time_s": 4090.9796555787325,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "invalid_reason": "unconfirmed_tracks",
+        "track_ids": []
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": null,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": null
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable",
+          "lidar:unconfirmed_tracks"
+        ],
+        "track_count": 0
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": false,
+          "current": true,
+          "gap_valid": false,
+          "gap_m": null,
+          "robust_gap_m": null,
+          "invalid_reason": "unconfirmed",
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420231,
+      "sim_time_s": 4091.0296555794775,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7260482087664428,
+        "visible_distance_m": 0.7260482087664428,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          5
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": 0.017822723269475205,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7260482087664428
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7260482087664428,
+          "robust_gap_m": 0.7260482087664428,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420232,
+      "sim_time_s": 4091.0796555802226,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7260482087664428,
+        "visible_distance_m": 0.7260482087664428,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          5
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": 0.017822723269475205,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7260482087664428
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7260482087664428,
+          "robust_gap_m": 0.7260482087664428,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420233,
+      "sim_time_s": 4091.1296555809677,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7260482087664428,
+        "visible_distance_m": 0.7260482087664428,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          5
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": 0.017822723269475205,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7260482087664428
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7260482087664428,
+          "robust_gap_m": 0.7260482087664428,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420234,
+      "sim_time_s": 4091.1796555817127,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7260482087664428,
+        "visible_distance_m": 0.7260482087664428,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          5
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": 0.017822723269475205,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7260482087664428
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7260482087664428,
+          "robust_gap_m": 0.7260482087664428,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420235,
+      "sim_time_s": 4091.229655582458,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7260482087664428,
+        "visible_distance_m": 0.7260482087664428,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          5
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": 0.017822723269475205,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7260482087664428
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7260482087664428,
+          "robust_gap_m": 0.7260482087664428,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420236,
+      "sim_time_s": 4091.279655583203,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7260482087664428,
+        "visible_distance_m": 0.7260482087664428,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          5
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": 0.017822723269475205,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7260482087664428
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7260482087664428,
+          "robust_gap_m": 0.7260482087664428,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420237,
+      "sim_time_s": 4091.329655583948,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7260482087664428,
+        "visible_distance_m": 0.7260482087664428,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          5
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": 0.017822723269475205,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7260482087664428
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7260482087664428,
+          "robust_gap_m": 0.7260482087664428,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420238,
+      "sim_time_s": 4091.379655584693,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7260482087664428,
+        "visible_distance_m": 0.7260482087664428,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          5
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": 0.017822723269475205,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7260482087664428
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7260482087664428,
+          "robust_gap_m": 0.7260482087664428,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420239,
+      "sim_time_s": 4091.429655585438,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 55002,
+      "density_fraction": 0.85940625,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 22491,
+      "raised_points": 1492,
+      "obstacle_points": 6906,
+      "seen_clear_m": 1.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 0.7260482087664428,
+        "visible_distance_m": 0.7260482087664428,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          5
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 0.7082254854969676,
+      "lidar_gap_error_m": 0.017822723269475205,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 0.7260482087664428
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 5,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 0.7260482087664428,
+          "robust_gap_m": 0.7260482087664428,
+          "invalid_reason": null,
+          "nearest_surface_m": 4.545841122959188
+        }
+      ]
+    },
+    {
+      "frame_id": 1420252,
+      "sim_time_s": 4092.0796555951238,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "invalid_reason": "unconfirmed_tracks",
+        "track_ids": []
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": null,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": null
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable",
+          "lidar:unconfirmed_tracks"
+        ],
+        "track_count": 0
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": false,
+          "current": true,
+          "gap_valid": false,
+          "gap_m": null,
+          "robust_gap_m": null,
+          "invalid_reason": "unconfirmed",
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420253,
+      "sim_time_s": 4092.129655595869,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2263314500384155,
+        "visible_distance_m": 1.2263314500384155,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          6
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": 0.01810616080301486,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2263314500384155
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2263314500384155,
+          "robust_gap_m": 1.2263314500384155,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420254,
+      "sim_time_s": 4092.179655596614,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2263314500384155,
+        "visible_distance_m": 1.2263314500384155,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          6
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": 0.01810616080301486,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2263314500384155
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2263314500384155,
+          "robust_gap_m": 1.2263314500384155,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420255,
+      "sim_time_s": 4092.229655597359,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2263314500384155,
+        "visible_distance_m": 1.2263314500384155,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          6
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": 0.01810616080301486,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2263314500384155
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2263314500384155,
+          "robust_gap_m": 1.2263314500384155,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420256,
+      "sim_time_s": 4092.279655598104,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2263314500384155,
+        "visible_distance_m": 1.2263314500384155,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          6
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": 0.01810616080301486,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2263314500384155
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2263314500384155,
+          "robust_gap_m": 1.2263314500384155,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420257,
+      "sim_time_s": 4092.329655598849,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2263314500384155,
+        "visible_distance_m": 1.2263314500384155,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          6
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": 0.01810616080301486,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2263314500384155
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2263314500384155,
+          "robust_gap_m": 1.2263314500384155,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420258,
+      "sim_time_s": 4092.379655599594,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2263314500384155,
+        "visible_distance_m": 1.2263314500384155,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          6
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": 0.01810616080301486,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2263314500384155
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2263314500384155,
+          "robust_gap_m": 1.2263314500384155,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420259,
+      "sim_time_s": 4092.429655600339,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2263314500384155,
+        "visible_distance_m": 1.2263314500384155,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          6
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": 0.01810616080301486,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2263314500384155
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2263314500384155,
+          "robust_gap_m": 1.2263314500384155,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420260,
+      "sim_time_s": 4092.4796556010842,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2263314500384155,
+        "visible_distance_m": 1.2263314500384155,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          6
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": 0.01810616080301486,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2263314500384155
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2263314500384155,
+          "robust_gap_m": 1.2263314500384155,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420261,
+      "sim_time_s": 4092.5296556018293,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54974,
+      "density_fraction": 0.85896875,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25365,
+      "raised_points": 1535,
+      "obstacle_points": 3961,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2263314500384155,
+        "visible_distance_m": 1.2263314500384155,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          6
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082252892354006,
+      "lidar_gap_error_m": 0.01810616080301486,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2263314500384155
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 6,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2263314500384155,
+          "robust_gap_m": 1.2263314500384155,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.0420025961415655
+        }
+      ]
+    },
+    {
+      "frame_id": 1420274,
+      "sim_time_s": 4093.179655611515,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "invalid_reason": "unconfirmed_tracks",
+        "track_ids": []
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": null,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": null
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable",
+          "lidar:unconfirmed_tracks"
+        ],
+        "track_count": 0
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": false,
+          "current": true,
+          "gap_valid": false,
+          "gap_m": null,
+          "robust_gap_m": null,
+          "invalid_reason": "unconfirmed",
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420275,
+      "sim_time_s": 4093.22965561226,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2258236184649292,
+        "visible_distance_m": 1.2258236184649292,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          7
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": 0.01760252081771796,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2258236184649292
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2258236184649292,
+          "robust_gap_m": 1.2258236184649292,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420276,
+      "sim_time_s": 4093.279655613005,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2258236184649292,
+        "visible_distance_m": 1.2258236184649292,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          7
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": 0.01760252081771796,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2258236184649292
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2258236184649292,
+          "robust_gap_m": 1.2258236184649292,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420277,
+      "sim_time_s": 4093.32965561375,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2258236184649292,
+        "visible_distance_m": 1.2258236184649292,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          7
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": 0.01760252081771796,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2258236184649292
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2258236184649292,
+          "robust_gap_m": 1.2258236184649292,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420278,
+      "sim_time_s": 4093.3796556144953,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2258236184649292,
+        "visible_distance_m": 1.2258236184649292,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          7
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": 0.01760252081771796,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2258236184649292
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2258236184649292,
+          "robust_gap_m": 1.2258236184649292,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420279,
+      "sim_time_s": 4093.4296556152403,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2258236184649292,
+        "visible_distance_m": 1.2258236184649292,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          7
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": 0.01760252081771796,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2258236184649292
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2258236184649292,
+          "robust_gap_m": 1.2258236184649292,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420280,
+      "sim_time_s": 4093.4796556159854,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2258236184649292,
+        "visible_distance_m": 1.2258236184649292,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          7
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": 0.01760252081771796,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2258236184649292
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2258236184649292,
+          "robust_gap_m": 1.2258236184649292,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420281,
+      "sim_time_s": 4093.5296556167305,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2258236184649292,
+        "visible_distance_m": 1.2258236184649292,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          7
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": 0.01760252081771796,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2258236184649292
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2258236184649292,
+          "robust_gap_m": 1.2258236184649292,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420282,
+      "sim_time_s": 4093.5796556174755,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2258236184649292,
+        "visible_distance_m": 1.2258236184649292,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          7
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": 0.01760252081771796,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2258236184649292
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2258236184649292,
+          "robust_gap_m": 1.2258236184649292,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420283,
+      "sim_time_s": 4093.6296556182206,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54978,
+      "density_fraction": 0.85903125,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25726,
+      "raised_points": 1531,
+      "obstacle_points": 3604,
+      "seen_clear_m": 3.5,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2258236184649292,
+        "visible_distance_m": 1.2258236184649292,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          7
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082210976472112,
+      "lidar_gap_error_m": 0.01760252081771796,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2258236184649292
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 7,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2258236184649292,
+          "robust_gap_m": 1.2258236184649292,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.067841567818484
+        }
+      ]
+    },
+    {
+      "frame_id": 1420296,
+      "sim_time_s": 4094.2796556279063,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "invalid_reason": "unconfirmed_tracks",
+        "track_ids": []
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": null,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": null
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable",
+          "lidar:unconfirmed_tracks"
+        ],
+        "track_count": 0
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": false,
+          "current": true,
+          "gap_valid": false,
+          "gap_m": null,
+          "robust_gap_m": null,
+          "invalid_reason": "unconfirmed",
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    },
+    {
+      "frame_id": 1420297,
+      "sim_time_s": 4094.3296556286514,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2274005189471069,
+        "visible_distance_m": 1.2274005189471069,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          8
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": 0.01917866739890428,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2274005189471069
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2274005189471069,
+          "robust_gap_m": 1.2274005189471069,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    },
+    {
+      "frame_id": 1420298,
+      "sim_time_s": 4094.3796556293964,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2274005189471069,
+        "visible_distance_m": 1.2274005189471069,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          8
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": 0.01917866739890428,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2274005189471069
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2274005189471069,
+          "robust_gap_m": 1.2274005189471069,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    },
+    {
+      "frame_id": 1420299,
+      "sim_time_s": 4094.4296556301415,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2274005189471069,
+        "visible_distance_m": 1.2274005189471069,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          8
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": 0.01917866739890428,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2274005189471069
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2274005189471069,
+          "robust_gap_m": 1.2274005189471069,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    },
+    {
+      "frame_id": 1420300,
+      "sim_time_s": 4094.4796556308866,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2274005189471069,
+        "visible_distance_m": 1.2274005189471069,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          8
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": 0.01917866739890428,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2274005189471069
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2274005189471069,
+          "robust_gap_m": 1.2274005189471069,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    },
+    {
+      "frame_id": 1420301,
+      "sim_time_s": 4094.5296556316316,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2274005189471069,
+        "visible_distance_m": 1.2274005189471069,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          8
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": 0.01917866739890428,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2274005189471069
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2274005189471069,
+          "robust_gap_m": 1.2274005189471069,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    },
+    {
+      "frame_id": 1420302,
+      "sim_time_s": 4094.5796556323767,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2274005189471069,
+        "visible_distance_m": 1.2274005189471069,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          8
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": 0.01917866739890428,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2274005189471069
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2274005189471069,
+          "robust_gap_m": 1.2274005189471069,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    },
+    {
+      "frame_id": 1420303,
+      "sim_time_s": 4094.6296556331217,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2274005189471069,
+        "visible_distance_m": 1.2274005189471069,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          8
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": 0.01917866739890428,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2274005189471069
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2274005189471069,
+          "robust_gap_m": 1.2274005189471069,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    },
+    {
+      "frame_id": 1420304,
+      "sim_time_s": 4094.679655633867,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2274005189471069,
+        "visible_distance_m": 1.2274005189471069,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          8
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": 0.01917866739890428,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2274005189471069
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2274005189471069,
+          "robust_gap_m": 1.2274005189471069,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    },
+    {
+      "frame_id": 1420305,
+      "sim_time_s": 4094.729655634612,
+      "note": "live_capture",
+      "target_case": "in_corridor",
+      "target_evaluation": {
+        "expected_in_corridor": true,
+        "matched_clusters": 1,
+        "observed_in_corridor": [
+          true
+        ],
+        "classification_matches": true
+      },
+      "point_count": 54975,
+      "density_fraction": 0.858984375,
+      "sweep_valid": true,
+      "sweep_invalid_reason": null,
+      "clusters": 1,
+      "in_corridor_clusters": 1,
+      "road_points": 25424,
+      "raised_points": 1519,
+      "obstacle_points": 3917,
+      "seen_clear_m": 2.0,
+      "lidar_report": {
+        "valid": true,
+        "nearest_gap_m": 1.2274005189471069,
+        "visible_distance_m": 1.2274005189471069,
+        "clearance_valid": false,
+        "invalid_reason": null,
+        "track_ids": [
+          8
+        ]
+      },
+      "depth_report": {
+        "valid": false,
+        "nearest_gap_m": null,
+        "invalid_reason": "depth_unavailable"
+      },
+      "expected_gap_m": 1.2082218515482026,
+      "lidar_gap_error_m": 0.01917866739890428,
+      "fused": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "nearest_source_id": null,
+        "source_gaps_m": {
+          "front-rgbd": null,
+          "lidar": 1.2274005189471069
+        },
+        "disagreement_m": null,
+        "invalid_reasons": [
+          "front-rgbd:depth_unavailable"
+        ],
+        "track_count": 1
+      },
+      "governor_input": {
+        "valid": false,
+        "obstacle_gap_m": null,
+        "visible_distance_m": null,
+        "clearance_valid": false,
+        "hold": true
+      },
+      "tracks": [
+        {
+          "track_id": 8,
+          "source_id": "lidar",
+          "confirmed": true,
+          "current": true,
+          "gap_valid": true,
+          "gap_m": 1.2274005189471069,
+          "robust_gap_m": 1.2274005189471069,
+          "invalid_reason": null,
+          "nearest_surface_m": 5.045145916366025
+        }
+      ]
+    }
+  ]
+}
