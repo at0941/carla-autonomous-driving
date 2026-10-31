@@ -51,5 +51,6 @@
   "map_asset": "Town10HD_Opt",
   "live_mode": "parked_full_brake_only",
   "diagnostic_execution": "bounded asynchronous snapshots; source frame retained; no control authority",
-  "diagnostic_device": "cpu"
+  "diagnostic_device": "cpu",
+  "diagnostic_isolation": "spawned CPU process"
 }

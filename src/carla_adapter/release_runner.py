@@ -153,10 +153,7 @@ def execute(root, baseline, config, args, report):
                 import cv2
 
                 from autonomy.paths import model_path
-                from evaluation.a1_comparison import LaneCentrelines
-                from perception.lane_inference import LaneSegmenter
-                from segmentation.segmentation import SemanticSegmenter
-                from visualisation.release_observer import AsyncHudObserver, ReleaseHudObserver
+                from visualisation.release_observer import ProcessHudObserver
                 def sink(image, row):
                     journal.write(dict(event="hud", diagnostic_completed_monotonic_s=time.monotonic(),
                                        display_only_async=True, command_apply_dependency=False,
@@ -167,22 +164,12 @@ def execute(root, baseline, config, args, report):
                 for asset in assets:
                     if asset["name"] in ("lane", "segmentation"):
                         verify_local_asset(model_path(asset["name"]), asset["sha256"])
-                lane = LaneSegmenter(model_path("lane"), device=config["diagnostic_device"])
-                semantic = SemanticSegmenter(str(model_path("segmentation")), device=config["diagnostic_device"])
-                for _ in range(2):
-                    blank = np.zeros((rig.height, rig.width, 3), dtype=np.uint8)
-                    lane.predict(blank)
-                    semantic.predict(blank)
-                journal.write(dict(event="diagnostic_warmup_discarded", calls_per_model=2))
-                lane_reference = LaneCentrelines(topology)
-                def map_cte(frame):
-                    state = frame.ego.state
-                    cte, _, junction = lane_reference.signed_offset(state.x_m, state.y_m)
-                    return None if junction else cte
-                hud_worker = AsyncHudObserver(ReleaseHudObserver(lane, semantic,
-                    map_cte=map_cte, sink=sink,
-                    period_ticks=config["diagnostic_cadence_ticks"]),
-                    period_ticks=config["diagnostic_cadence_ticks"])
+                hud_worker = ProcessHudObserver(
+                    lane_path=str(model_path("lane")), semantic_path=str(model_path("segmentation")),
+                    topology_path=str(root / "tests/fixtures/Town10HD.lane_graph.json"),
+                    period_ticks=config["diagnostic_cadence_ticks"], shape=(rig.height, rig.width), sink=sink)
+                journal.write(dict(event="diagnostic_warmup_discarded", calls_per_model=2,
+                                   device="cpu", isolation="spawned_process"))
                 observers.append(hud_worker)
             except Exception as error:
                 journal.write(dict(event="optional_hud_unavailable", error=str(error)))

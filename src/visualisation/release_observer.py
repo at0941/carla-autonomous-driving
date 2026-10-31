@@ -1,6 +1,7 @@
 """Optional lane/semantic HUD composed inside the shared control deadline."""
 
-from concurrent.futures import ThreadPoolExecutor
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 from perception.cadence import RateLimitedWorkload
 from perception.lane_path import extract_ego_path
@@ -86,3 +87,73 @@ class AsyncHudObserver:
             failure = self.pending.exception()
             if failure is not None:
                 self.error = f"{type(failure).__name__}: {failure}"
+
+
+_cpu_observer = None
+_cpu_output = None
+
+
+def _initialize_cpu_hud(lane_path, semantic_path, topology_path, period_ticks, shape):
+    import numpy as np
+    import torch
+
+    from evaluation.a1_comparison import LaneCentrelines
+    from perception.lane_inference import LaneSegmenter
+    from planning.lane_graph import LaneTopology
+    from segmentation.segmentation import SemanticSegmenter
+    global _cpu_observer
+    torch.set_num_threads(1)
+    lane = LaneSegmenter(lane_path, device="cpu")
+    semantic = SemanticSegmenter(semantic_path, device="cpu")
+    reference = LaneCentrelines(LaneTopology.load(topology_path))
+    def map_cte(frame):
+        state = frame.ego.state
+        cte, _, junction = reference.signed_offset(state.x_m, state.y_m)
+        return None if junction else cte
+    def retain(image, record):
+        global _cpu_output
+        _cpu_output = image, record
+    for _ in range(2):
+        blank = np.zeros((*shape, 3), dtype=np.uint8)
+        lane.predict(blank)
+        semantic.predict(blank)
+    _cpu_observer = ReleaseHudObserver(lane, semantic, map_cte=map_cte,
+                                       sink=retain, period_ticks=period_ticks)
+
+
+def _cpu_hud_ready():
+    return _cpu_observer is not None
+
+
+def _compute_cpu_hud(frame, packet):
+    _cpu_observer(frame, packet)
+    return _cpu_output
+
+
+class ProcessHudObserver:
+    """Bound CPU model/Python work away from the mandatory control interpreter."""
+
+    def __init__(self, *, lane_path, semantic_path, topology_path, period_ticks, shape, sink):
+        self.process = ProcessPoolExecutor(max_workers=1,
+            mp_context=multiprocessing.get_context("spawn"),
+            initializer=_initialize_cpu_hud,
+            initargs=(lane_path, semantic_path, topology_path, period_ticks, shape))
+        try:
+            if not self.process.submit(_cpu_hud_ready).result():
+                raise RuntimeError("Diagnostic worker failed startup")
+        except BaseException:
+            self.process.shutdown(wait=True, cancel_futures=True)
+            raise
+        def compute(frame, packet):
+            image, record = self.process.submit(_compute_cpu_hud, frame, packet).result()
+            sink(image, record)
+        self.delegate = AsyncHudObserver(compute, period_ticks=period_ticks)
+        self.error = None
+
+    def __call__(self, frame, packet):
+        self.delegate(frame, packet)
+
+    def close(self):
+        self.delegate.close()
+        self.error = self.delegate.error
+        self.process.shutdown(wait=True, cancel_futures=True)
