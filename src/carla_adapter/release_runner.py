@@ -8,6 +8,7 @@ boundary. This profile grants neither motion admission nor first-stop PASS.
 import argparse
 import hashlib
 import json
+import subprocess
 import time
 import uuid
 from contextlib import ExitStack
@@ -156,6 +157,10 @@ def execute(root, baseline, config, args, report):
                     journal.write(dict(event="hud", **row))
                     if row["computed"]:
                         cv2.imwrite(str(args.output / f"hud-{row['frame_id']}.png"), cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
+                assets = json.loads((root / config["models"]).read_text())["assets"]
+                for asset in assets:
+                    if asset["name"] in ("lane", "segmentation"):
+                        verify_local_asset(model_path(asset["name"]), asset["sha256"])
                 lane = LaneSegmenter(model_path("lane"))
                 semantic = SemanticSegmenter(str(model_path("segmentation")))
                 for _ in range(2):
@@ -214,7 +219,9 @@ def main(argv=None):
     args.output.mkdir(parents=True, exist_ok=False)
     report = dict(status="OFFLINE_PREFLIGHT_PASS", live_acceptance=False,
                   source_hashes=source_inventory(root), config=config, started_monotonic_s=time.monotonic(),
-                  execution_requested=args.execute, motion_authorized=False)
+                  execution_requested=args.execute, motion_authorized=False,
+                  git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
+                  git_status=subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True))
     try:
         if args.execute:
             execute(root, baseline, config, args, report)

@@ -47,6 +47,7 @@ def main(argv=None):
 
                 from autonomy.paths import model_path
                 from perception.lane_inference import LaneSegmenter
+                from perception.recorded_detector import verify_local_asset
                 from segmentation.segmentation import SemanticSegmenter
                 from visualisation.release_observer import ReleaseHudObserver
                 def sink(image, record):
@@ -54,6 +55,9 @@ def main(argv=None):
                     if record["frame_id"] % 10 == 0:
                         cv2.imwrite(str(output / f"hud-{record['frame_id']:04d}.png"),
                                     cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
+                for asset in json.loads((ROOT / config["models"]).read_text())["assets"]:
+                    if asset["name"] in ("lane", "segmentation"):
+                        verify_local_asset(model_path(asset["name"]), asset["sha256"])
                 observers.append(ReleaseHudObserver(
                     LaneSegmenter(model_path("lane")), SemanticSegmenter(str(model_path("segmentation"))),
                     map_cte=lambda frame: frame.ego.state.y_m, sink=sink,
