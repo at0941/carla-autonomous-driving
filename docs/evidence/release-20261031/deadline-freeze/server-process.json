@@ -1,0 +1,12 @@
+[
+  {
+    "Name": "CarlaUE4.exe",
+    "ExecutablePath": "C:\\Users\\alant\\Documents\\CARLA\\CarlaUE4.exe",
+    "CommandLine": "\"C:\\Users\\alant\\Documents\\CARLA\\CarlaUE4.exe\" -dx12 -windowed -ResX=640 -ResY=360 -quality-level=Low -nosound"
+  },
+  {
+    "Name": "CarlaUE4-Win64-Shipping.exe",
+    "ExecutablePath": "C:\\Users\\alant\\Documents\\CARLA\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe",
+    "CommandLine": "\"C:\\Users\\alant\\Documents\\CARLA\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe\" CarlaUE4 -dx12 -windowed -ResX=640 -ResY=360 -quality-level=Low -nosound"
+  }
+]
