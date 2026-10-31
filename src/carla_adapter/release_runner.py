@@ -229,9 +229,14 @@ def execute(root, baseline, config, args, report):
             result = loop.step()
             if result.packet.command.throttle != 0 or result.packet.command.brake != 1:
                 raise RuntimeError("Parked-only invariant violated")
+            current_policy = lidar.last_report_frame == result.packet.source_frame_id
             journal.write(dict(event="lidar_join_status", frame_id=result.packet.source_frame_id,
                                query_frame_id=lidar.last_report_frame, reason=lidar.last_reason,
-                               dropped_current_sweeps=lidar.dropped))
+                               dropped_current_sweeps=lidar.dropped,
+                               fused=asdict(provider.last_fused) if current_policy else None,
+                               tracks=getattr(policy, "track_diagnostics", []) if current_policy else [],
+                               target_mps=policy.last_target_mps, mission_status=controller.mission.status,
+                               route_install_count=controller.mission.route_install_count))
             report["cycles"] += 1
         report["observer_errors"] = loop.cycle.observer_errors
 

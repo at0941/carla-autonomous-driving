@@ -24,6 +24,7 @@ class CycleResult:
     dispatch_sim_time_s: float
     dispatch_monotonic_s: float
     acknowledged_monotonic_s: float
+    decision_monotonic_s: float | None = None
 
 
 class ControlCycle:
@@ -110,6 +111,7 @@ class ControlCycle:
                 raise ValueError("Nonmonotonic observation")
             self._last_frame, self._last_sim_time = frame.frame_id, frame.sim_time_s
             packet = self.stack.step(frame)
+            decision_monotonic_s = self.clock()
             if not isinstance(packet, ControlPacket):
                 raise TypeError("Expected ControlPacket")
             packet = replace(packet, command=replace(packet.command),
@@ -140,7 +142,7 @@ class ControlCycle:
             self.actuator.apply_packet(
                 packet, episode_id=self._episode, sim_time_s=sim_now, clock=self.clock
             )
-            return CycleResult(packet, sim_now, host_now, self.clock())
+            return CycleResult(packet, sim_now, host_now, self.clock(), decision_monotonic_s)
         except Exception as error:
             self._stop(error)
             raise

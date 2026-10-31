@@ -169,3 +169,14 @@ def test_optional_observer_cost_cannot_extend_command_deadline():
         step(1)
     assert len(actuator.packets) == 1 and cycle.fault
     cycle.close()
+
+
+def test_decision_timestamp_precedes_optional_observer_and_dispatch():
+    cycle, backend, _, step = rig()
+    def display(frame, packet):
+        backend.clock.value += .01
+    cycle.observers.append(display)
+    result = step(0)
+    assert result.decision_monotonic_s < result.dispatch_monotonic_s
+    assert result.acknowledged_monotonic_s >= result.dispatch_monotonic_s
+    cycle.close()

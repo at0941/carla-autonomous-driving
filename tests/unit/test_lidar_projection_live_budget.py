@@ -22,3 +22,10 @@ def test_dense_projection_matches_previous_broadcast_reference():
                 distance[rows,index])
     for result, original in zip(actual, expected):
         np.testing.assert_allclose(result, original, atol=1e-12)
+
+
+def test_broad_phase_preserves_existing_round_join_numerical_tolerance():
+    route = RouteGeometry(((0,0),(1,0),(1,1)))
+    x, y, size = 1.00002, -.00002, 1e-8
+    corners = ((x-size,y-size),(x+size,y-size),(x+size,y+size),(x-size,y+size))
+    assert route.footprint_interval(corners, half_width_m=1e-5) == (1.,1.)

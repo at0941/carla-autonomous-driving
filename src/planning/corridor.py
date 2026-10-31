@@ -141,7 +141,7 @@ class RouteGeometry:
         # Expanded bounds contain every rotated strip and round join, including
         # tangencies; exact clipping/intersection below remains authoritative.
         low, high = corners.min(axis=0), corners.max(axis=0)
-        padding = half_width_m + 1e-9
+        padding = math.sqrt(half_width_m**2 + 1e-9) + 2e-9
         for i, length in enumerate(self.lengths):
             segment_end = length + (end_extension_m if i == len(self.lengths) - 1 else 0.0)
             lo = max(0.0, minimum_s - self.arc[i])
