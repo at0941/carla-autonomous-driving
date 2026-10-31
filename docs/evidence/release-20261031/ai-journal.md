@@ -25,3 +25,7 @@ canonical CLI now exposes the existing navigation component as a distinct mode.
 All changes in this live session are AI-assisted; human review is PENDING. The
 previous #99 review is not generalized to these changes. No clearance, TTL,
 mission, sensor, model or historical positive-motion admission was relaxed.
+
+## AI assistance and human review — 31 October 2026
+
+The user reports manual human review of the AI-assisted implementation and supporting evidence accepted through this workflow. Implementation, safety, admission and evidence decisions remain human-reviewed within the stated scope; automated results alone are not authoritative. No named reviewer is invented. This supersedes the prior administrative PENDING status, while all missing technical acceptance criteria remain missing. The new deadline fixes, retained failures, selected renderer profile and five-run supported-scope results are recorded in deadline-freeze. No autonomous RESUME or normal #41 stop acceptance is asserted.

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "decision": "PASS",
-  "publication_state": "LIVE_RELEASE_LOADER_ONLY_FIX_HUMAN_REVIEW_PENDING_20261031",
+  "publication_state": "LIVE_RELEASE_LOADER_ONLY_HUMAN_REVIEW_RECORDED_20261031",
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
-  "final_change_review": "AI-assisted bounded runtime and reuse of documented Windows renderer profile; user reports human review 31 October; no motion admission",
+  "final_change_review": "AI-assisted implementation and supporting evidence manually reviewed per user statement 31 October 2026; only supported parked presentation scope; no motion, normal-stop or RESUME admission",
   "admitted_profile": "stationary_vehicle_g2_only",
   "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
   "frozen_values": {

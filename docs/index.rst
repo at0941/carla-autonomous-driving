@@ -124,3 +124,9 @@ demonstration for the autonomous perception and navigation library.
 
    release_workflow
    evidence/release-20261031/ai-journal
+
+.. toctree::
+   :hidden:
+
+   evidence/release-20261031/live-final-20261031/README
+   evidence/release-20261031/deadline-freeze/README

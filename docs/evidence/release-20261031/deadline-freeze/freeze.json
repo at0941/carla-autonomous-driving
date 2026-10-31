@@ -1,0 +1,39 @@
+{
+  "freeze_tag": "release/presentation-20261031",
+  "branch": "codex/release-candidate-20261031",
+  "tested_production_commit": "9d4fc530eb3e03825885b45e0ea155e99dc18343",
+  "documentation_merge": "61bbf88d4fedfc4c15966112b8a10a4745d2dc3b",
+  "supported_scope": "parked exact-frame RGB-D tracking, LiDAR capture/background processing with mandatory UNKNOWN/HOLD, acknowledged full brake; separate frozen navigation component; offline extensions and recorded diagnostics",
+  "cuts": [
+    "autonomous_resume",
+    "normal_target_induced_stop_acceptance",
+    "timely_current_lidar_fusion",
+    "live_lane_semantic_hud",
+    "full_perception_road_motion",
+    "hybrid_cloud",
+    "live_parking",
+    "reverse"
+  ],
+  "closed_issues": [
+    54,
+    62,
+    73
+  ],
+  "remaining_issue_count": 38,
+  "validation": {
+    "pytest_passed": 1641,
+    "skipped": 1,
+    "subtests": 3,
+    "admission": "PASS",
+    "negative_probes": 19,
+    "live_acceptance_runs": 5,
+    "acknowledged_cycles": 600,
+    "deadline_expiries": 0,
+    "current_local_accepted": 485,
+    "current_lidar_ready": 0
+  },
+  "mission_sha256": "a4b5e669f9426db24d42d9a1d20114981c95bb15302af006b1196044696fe187",
+  "production_inventory_sha256": "807cfa40a98333d4b9b9a8cb4b2622542e9f877756c2e14ef33d4fba9de67e21",
+  "human_review": "Recorded per user statement 31 October; missing technical acceptance remains missing",
+  "github_ci": "Jobs not started: account billing/spending limit; local checks pass; normal PR117 merge, no protection override"
+}

@@ -1,3 +1,5 @@
+> **31 October supported freeze:** Five consecutive parked runs pass 600/600 acknowledgements with zero deadline expiry on the explicitly selected Low/DX12 server profile. See [final evidence](evidence/release-20261031/deadline-freeze/README.md). Current live LiDAR fusion remains unavailable (0/600 ready), and therefore mandatory-source HOLD is demonstrated. No normal stop, RESUME, live HUD or full-stack driving admission is asserted. Human review is recorded per the user's 31 October statement; earlier PENDING/failure statements below are historical.
+
 # Selected live freeze profile — 31 October 2026
 
 This section supersedes the earlier proposed workflow below. The supported live
