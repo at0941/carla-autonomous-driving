@@ -59,7 +59,8 @@ def main(argv=None):
                     if asset["name"] in ("lane", "segmentation"):
                         verify_local_asset(model_path(asset["name"]), asset["sha256"])
                 observers.append(ReleaseHudObserver(
-                    LaneSegmenter(model_path("lane")), SemanticSegmenter(str(model_path("segmentation"))),
+                    LaneSegmenter(model_path("lane"), device=config["diagnostic_device"]),
+                    SemanticSegmenter(str(model_path("segmentation")), device=config["diagnostic_device"]),
                     map_cte=lambda frame: frame.ego.state.y_m, sink=sink,
                     period_ticks=config["diagnostic_cadence_ticks"]))
             except Exception as error:

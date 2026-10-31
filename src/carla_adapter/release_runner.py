@@ -159,15 +159,16 @@ def execute(root, baseline, config, args, report):
                 from visualisation.release_observer import AsyncHudObserver, ReleaseHudObserver
                 def sink(image, row):
                     journal.write(dict(event="hud", diagnostic_completed_monotonic_s=time.monotonic(),
-                                       display_only_async=True, command_apply_dependency=False, **row))
+                                       display_only_async=True, command_apply_dependency=False,
+                                       capture_to_snapshot_s=time.monotonic()-row["capture_started_monotonic_s"], **row))
                     if row["computed"]:
                         cv2.imwrite(str(args.output / f"hud-{row['frame_id']}.png"), cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
                 assets = json.loads((root / config["models"]).read_text())["assets"]
                 for asset in assets:
                     if asset["name"] in ("lane", "segmentation"):
                         verify_local_asset(model_path(asset["name"]), asset["sha256"])
-                lane = LaneSegmenter(model_path("lane"))
-                semantic = SemanticSegmenter(str(model_path("segmentation")))
+                lane = LaneSegmenter(model_path("lane"), device=config["diagnostic_device"])
+                semantic = SemanticSegmenter(str(model_path("segmentation")), device=config["diagnostic_device"])
                 for _ in range(2):
                     blank = np.zeros((rig.height, rig.width, 3), dtype=np.uint8)
                     lane.predict(blank)
@@ -197,7 +198,11 @@ def execute(root, baseline, config, args, report):
             frame_inputs=(LidarFrameInput(lidar_capture, lidar, journal, timeout_s=.5, pose_provider=pose), retain_input))
         resources.callback(loop.close)
         if hud_worker is not None:
-            resources.callback(hud_worker.close)
+            def drain_hud():
+                hud_worker.close()
+                report["hud_worker_error"] = hud_worker.error
+                journal.write(dict(event="hud_worker_drained", error=hud_worker.error))
+            resources.callback(drain_hud)
         journal.write(dict(event="camera_calibration", calibration=asdict(loop.calibration)))
         loop.cycle.stack = ParkedStack(loop.cycle.stack)
         loop.warm_up_backend(calls=2, hold_brake=lambda: hold_startup_brake(adapter, client, .1))

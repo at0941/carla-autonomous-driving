@@ -47,6 +47,8 @@ class ReleaseHudObserver:
         image = draw_departure_overlay(image, report)
         record = dict(report=report.as_record(), frame_id=frame.frame_id,
                       episode_id=frame.episode_id, age_ticks=result.age_ticks,
+                      capture_started_monotonic_s=getattr(frame, "capture_started_monotonic_s", None),
+                      snapshot_only=True,
                       computed=result.computed, compute_cost_s=result.cost_s,
                       control_authority=False, semantic_depth_masking=False)
         self.sink(image, record)
@@ -79,3 +81,8 @@ class AsyncHudObserver:
 
     def close(self):
         self.worker.shutdown(wait=True, cancel_futures=True)
+        self.error = None
+        if self.pending is not None and not self.pending.cancelled():
+            failure = self.pending.exception()
+            if failure is not None:
+                self.error = f"{type(failure).__name__}: {failure}"

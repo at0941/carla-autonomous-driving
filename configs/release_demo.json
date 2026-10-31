@@ -50,5 +50,6 @@
   "diagnostic_cadence_ticks": 10,
   "map_asset": "Town10HD_Opt",
   "live_mode": "parked_full_brake_only",
-  "diagnostic_execution": "bounded asynchronous snapshots; source frame retained; no control authority"
+  "diagnostic_execution": "bounded asynchronous snapshots; source frame retained; no control authority",
+  "diagnostic_device": "cpu"
 }
