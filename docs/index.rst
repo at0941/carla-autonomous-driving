@@ -1,5 +1,4 @@
 Autonomous Perception and Navigation Library
-============================================
 
 ELEC5308 Assignment 2 - Group 7 (extending the Assignment 1 library)
 
@@ -63,6 +62,7 @@ demonstration for the autonomous perception and navigation library.
    detector_lifecycle
    track_stabilisation
    lidar_obstacles
+   lidar_geometry_issue40
    test01_a1_baseline
    evidence/TEST-01-baseline
    evidence/TEST-03/README
@@ -114,3 +114,6 @@ demonstration for the autonomous perception and navigation library.
    :hidden:
 
    evidence/RV-06-08-TEST-22/live-20261029/README
+   :maxdepth: 1
+
+   live_session_20261029
