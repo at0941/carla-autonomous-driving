@@ -148,6 +148,7 @@ def execute(root, baseline, config, args, report):
                 import cv2
 
                 from autonomy.paths import model_path
+                from evaluation.a1_comparison import LaneCentrelines
                 from perception.lane_inference import LaneSegmenter
                 from segmentation.segmentation import SemanticSegmenter
                 from visualisation.release_observer import ReleaseHudObserver
@@ -162,8 +163,13 @@ def execute(root, baseline, config, args, report):
                     lane.predict(blank)
                     semantic.predict(blank)
                 journal.write(dict(event="diagnostic_warmup_discarded", calls_per_model=2))
+                lane_reference = LaneCentrelines(topology)
+                def map_cte(frame):
+                    state = frame.ego.state
+                    cte, _, junction = lane_reference.signed_offset(state.x_m, state.y_m)
+                    return None if junction else cte
                 observers.append(ReleaseHudObserver(lane, semantic,
-                    map_cte=lambda frame: None, sink=sink,
+                    map_cte=map_cte, sink=sink,
                     period_ticks=config["diagnostic_cadence_ticks"]))
             except Exception as error:
                 journal.write(dict(event="optional_hud_unavailable", error=str(error)))

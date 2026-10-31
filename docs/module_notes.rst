@@ -119,6 +119,17 @@ Why: Keep frame, detector and command contracts independent of the world impleme
 
 Declared public classes/functions: ``frozen_governor_config``, ``baseline_operational_stack``.
 
+autonomy/control_cycle.py
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Shared, simulator-independent observation-to-actuator boundary.
+
+Why: Keep frame, detector and command contracts independent of the world implementation.
+
+Declared public classes/functions: ``PacketActuator``, ``CycleResult``, ``ControlCycle``.
+
 autonomy/detector_contracts.py
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -251,6 +262,28 @@ Why: Keep frame, detector and command contracts independent of the world impleme
 
 Declared public classes/functions: ``config_path``, ``model_path``, ``run_dir``.
 
+autonomy/release.py
+~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Single-owner composition of sensor fusion, control and diagnostic observers.
+
+Why: Keep frame, detector and command contracts independent of the world implementation.
+
+Declared public classes/functions: ``ReleaseApplication``.
+
+autonomy/route_controller.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Adapt a fixed-route mission to TrackedGovernancePolicy's controller hooks.
+
+Why: Keep frame, detector and command contracts independent of the world implementation.
+
+Declared public classes/functions: ``RouteController``.
+
 autonomy/stack.py
 ~~~~~~~~~~~~~~~~~
 
@@ -261,6 +294,28 @@ Role (source summary)::
 Why: Keep frame, detector and command contracts independent of the world implementation.
 
 Declared public classes/functions: ``StackConfig``, ``SkeletonStack``.
+
+autonomy/surface_provider.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Bounded all-track surface observation used by first-stop integration.
+
+Why: Keep frame, detector and command contracts independent of the world implementation.
+
+Declared public classes/functions: ``TrackedSurfaceProvider``.
+
+autonomy/watchdog.py
+~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Best-effort host deadline monitor, independent of the control-loop thread.
+
+Why: Keep frame, detector and command contracts independent of the world implementation.
+
+Declared public classes/functions: ``WatchdogPacketActuator``.
 
 carla_adapter/__init__.py
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -294,6 +349,17 @@ Role (source summary)::
 Why: Contain simulator ownership and coordinate conversion at the boundary; keep the core reusable.
 
 Declared public classes/functions: ``carla_vehicle_to_state``, ``command_to_carla_control``, ``apply_command``.
+
+carla_adapter/control_cycle.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Acknowledged actuator binding for the shared control cycle; never ticks.
+
+Why: Contain simulator ownership and coordinate conversion at the boundary; keep the core reusable.
+
+Declared public classes/functions: ``AcknowledgedPacketActuator``.
 
 carla_adapter/conversions.py
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -339,6 +405,17 @@ Why: Contain simulator ownership and coordinate conversion at the boundary; keep
 
 Declared public classes/functions: ``check_versions``, ``main``.
 
+carla_adapter/first_stop_runner.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Bounded first-stop evidence collection; never an automatic acceptance verdict.
+
+Why: Contain simulator ownership and coordinate conversion at the boundary; keep the core reusable.
+
+Declared public classes/functions: ``digest``, ``source_fingerprint``, ``admission``, ``RecordedSurfaceProvider``, ``RecordedCapture``, ``checked_straight``, ``frozen_route_scene``, ``acknowledge_terminal_brake``, ``preflight_scene``, ``evaluation_gap``, ``choose_supported_target_pose``, ``hold_startup_brake``, ``check_approach_state``, ``run_live``, ``main``.
+
 carla_adapter/lidar.py
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -360,6 +437,28 @@ Role (source summary)::
 Why: Contain simulator ownership and coordinate conversion at the boundary; keep the core reusable.
 
 Declared public classes/functions: ``collect``, ``main``.
+
+carla_adapter/release_runner.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Parked full-stack release composition; default is offline preflight only.
+
+Why: Contain simulator ownership and coordinate conversion at the boundary; keep the core reusable.
+
+Declared public classes/functions: ``ParkedStack``, ``execute``, ``main``.
+
+carla_adapter/rgbd_control_loop.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Owned exact-frame RGB/depth capture connected to the shared control cycle.
+
+Why: Contain simulator ownership and coordinate conversion at the boundary; keep the core reusable.
+
+Declared public classes/functions: ``CycleJournal``, ``RGBDControlLoop``, ``create_baseline_rgbd_loop``, ``LidarFrameInput``.
 
 carla_adapter/s0_runner.py
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1351,6 +1450,17 @@ Why: Exercise world/stack contracts without CARLA; synthetic fixtures do not pro
 
 No public top-level classes/functions declared; see exports/source.
 
+sim_harness/issue41_contracts.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Offline integration checks with scripted sensor arrays and fake actuation.
+
+Why: Exercise world/stack contracts without CARLA; synthetic fixtures do not prove live performance.
+
+Declared public classes/functions: ``check_case``, ``run_checks``.
+
 sim_harness/kinematic.py
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1372,6 +1482,17 @@ Role (source summary)::
 Why: Exercise world/stack contracts without CARLA; synthetic fixtures do not prove live performance.
 
 Declared public classes/functions: ``DepthBox``, ``render_parking_depth``, ``motion_envelope``, ``standard_case``, ``run_parking_case``.
+
+sim_harness/release_demo.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    End-to-end synthetic release demonstration, not physical acceptance evidence.
+
+Why: Exercise world/stack contracts without CARLA; synthetic fixtures do not prove live performance.
+
+Declared public classes/functions: ``SyntheticClock``, ``run_demo``.
 
 sim_harness/s0_acceptance.py
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1515,3 +1636,14 @@ Role (source summary)::
 Why: Reserve the visualisation namespace; existing overlays still live in legacy helper modules.
 
 Declared public classes/functions: ``LaneEstimate``, ``MonitorConfig``, ``DepartureReport``, ``lane_estimate_from_centerline``, ``LaneDepartureMonitor``.
+
+visualisation/release_observer.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Role (source summary)::
+
+    Optional lane/semantic HUD composed inside the shared control deadline.
+
+Why: Reserve the visualisation namespace; existing overlays still live in legacy helper modules.
+
+Declared public classes/functions: ``ReleaseHudObserver``.

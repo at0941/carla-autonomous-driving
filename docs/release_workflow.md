@@ -108,6 +108,6 @@ journals are retained. It restores owned resources/settings on exit.
 
 This is a parked composition smoke/measurement profile, not a driving mission or
 new first-stop admission. It cannot demonstrate target-induced stopping, route
-completion, positive clearance or RESUME. Full HUD map-CTE comparison is marked
-unavailable in this parked profile rather than guessed. Actual live execution,
+completion, positive clearance or RESUME. HUD map-CTE comparison uses the exported lane reference and authorized ego pose
+for diagnostics only; junction-ambiguous reference remains unavailable. Actual live execution,
 transport timing and cleanup observation remain NOT_RUN until the later session.
