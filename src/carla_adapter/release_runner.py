@@ -24,7 +24,7 @@ from autonomy.lidar_fusion import FusedObservationProvider, LidarCorridorSource
 from autonomy.obstacle_policy import TrackedGovernancePolicy
 from autonomy.route_controller import RouteController
 from autonomy.surface_provider import TrackedSurfaceProvider
-from carla_adapter.first_stop_runner import frozen_route_scene, hold_startup_brake
+from carla_adapter.first_stop_runner import evaluation_gap, frozen_route_scene, hold_startup_brake
 from carla_adapter.lidar import LidarCapture, LidarRig
 from carla_adapter.rgbd_control_loop import CycleJournal, LidarFrameInput, create_baseline_rgbd_loop
 from carla_adapter.sensors import CameraRig, RGBDCapture
@@ -103,7 +103,7 @@ def execute(root, baseline, config, args, report):
         settings = world.get_settings()
         settings.no_rendering_mode = False
         world.apply_settings(settings)
-        spawn, _, waypoints, route_hash, site = frozen_route_scene(carla, map_, root, baseline)
+        spawn, points, waypoints, route_hash, site = frozen_route_scene(carla, map_, root, baseline)
         ego = owner.try_spawn(world.get_blueprint_library().find("vehicle.tesla.model3"), spawn)
         if ego is None:
             raise RuntimeError("Ego spawn failed")
@@ -115,6 +115,20 @@ def execute(root, baseline, config, args, report):
                       ego_geometry=asdict(adapter.geometry), rgbd_rig=asdict(rig))
         resources.callback(adapter.stop)
         hold_startup_brake(adapter, client, .1)
+        if args.target:
+            distance = config["parked_target_distance_m"]
+            if type(distance) is not int or not 1 <= distance <= len(points):
+                raise ValueError("Parked target must be on the checked straight route")
+            position = points[distance - 1].transform
+            target = owner.try_spawn(world.get_blueprint_library().find("vehicle.tesla.model3"),
+                carla.Transform(carla.Location(position.location.x, position.location.y,
+                                               position.location.z + .05), position.rotation))
+            if target is None:
+                raise RuntimeError("Parked presentation target spawn failed")
+            target.set_simulate_physics(False)
+            report["parked_target"] = dict(actor_id=target.id, setup_route_distance_m=distance,
+                evaluation_gap_m=evaluation_gap(ego, target), setup_evaluation_only=True,
+                normal_stop_acceptance=False)
         episode = "release-parked-" + str(uuid.uuid4())
         depth_policy = DepthPolicy(**freeze["depth_policy"])
         route_geometry = RouteGeometry([(p.x_m, p.y_m) for p in waypoints])
@@ -272,6 +286,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--hud", action="store_true")
+    parser.add_argument("--target", action="store_true", help="Parked sensor demonstration only; never a normal stop")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=2000)
     parser.add_argument("--frames", type=int, default=120)
@@ -285,7 +300,7 @@ def main(argv=None):
     args.output.mkdir(parents=True, exist_ok=False)
     report = dict(status="OFFLINE_PREFLIGHT_PASS", live_acceptance=False,
                   source_hashes=source_inventory(root), config=config, started_monotonic_s=time.monotonic(),
-                  execution_requested=args.execute, motion_authorized=False,
+                  execution_requested=args.execute, motion_authorized=False, parked_target_requested=args.target,
                   git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
                   git_status=subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True))
     try:

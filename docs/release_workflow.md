@@ -10,6 +10,8 @@ executes the unchanged frozen S0 route. It is not full-perception moving S0.
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/run_release.py observe --execute --host 172.28.176.1 --output runs/release/parked-final
 # Explicit optional-unavailable fallback; HUD computation remains disabled:
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/run_release.py observe --execute --hud --host 172.28.176.1 --output runs/release/fallback-final
+# Optional explicit parked target for sensor/track evidence; no moving-stop claim:
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/run_release.py observe --execute --target --host 172.28.176.1 --output runs/release/target-final
 # Separate frozen navigation component; omit --execute for offline preflight:
 PYTHONPATH=src python scripts/run_release.py navigation --execute --host 172.28.176.1 --output runs/release/navigation-final
 ```

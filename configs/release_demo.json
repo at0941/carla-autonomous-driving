@@ -59,5 +59,7 @@
   "local_inference_poll_budget_s": 0.025,
   "local_inference_execution": "bounded exact-frame worker; pending/late/failed work is UNKNOWN/HOLD",
   "lidar_poll_budget_s": 0.01,
-  "dispatch_reserve_s": 0.02
+  "dispatch_reserve_s": 0.02,
+  "parked_target_distance_m": 20,
+  "parked_target_scope": "explicit --target only; stationary sensor demonstration, not moving-stop acceptance"
 }

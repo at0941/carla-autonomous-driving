@@ -19,10 +19,13 @@ def main(argv=None):
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/detect")
     parser.add_argument("--execute", action="store_true", help="live modes only: connect to an already running server")
     parser.add_argument("--hud", action="store_true", help="observe only: optional diagnostics")
+    parser.add_argument("--target", action="store_true", help="observe only: parked stationary sensor target")
     parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args(argv)
     if args.execute and args.mode not in ("observe", "navigation"):
         parser.error("--execute is only supported by observe/navigation modes")
+    if args.target and args.mode != "observe":
+        parser.error("--target is only supported by parked observe mode")
     config = json.loads((ROOT / "configs/release_demo.json").read_text())
     if config["live_motion_admission"] != "NOT_GRANTED_BY_THIS_CONFIGURATION":
         parser.error("Release workflow cannot grant live motion admission")
@@ -50,6 +53,8 @@ def main(argv=None):
             command.append("--execute")
         if args.hud:
             command.append("--hud")
+        if args.target:
+            command.append("--target")
         return subprocess.call(command, cwd=ROOT)
     if args.mode in ("demo", "hud"):
         observers = []
