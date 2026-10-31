@@ -35,8 +35,9 @@ class JoinedLidarSource:
     an earlier episode cannot mutate a new episode's source.
     """
 
-    def __init__(self, source, *, budget_s, clock=time.monotonic, process=False):
+    def __init__(self, source, *, budget_s, clock=time.monotonic, process=False, poll_s=0., dispatch_reserve_s=.02):
         self.source, self.budget_s, self.clock = source, budget_s, clock
+        self.poll_s, self.dispatch_reserve_s = poll_s, dispatch_reserve_s
         self.source_id = source.source_id
         if process:
             # Spawn a CPU-only worker; never fork a live CUDA/CARLA process.
@@ -81,15 +82,15 @@ class JoinedLidarSource:
             frame.episode_id, frame.frame_id, frame.sim_time_s
         ):
             return invalid("missing_exact_frame_work")
-        remaining = frame.capture_started_monotonic_s + self.budget_s - self.clock()
+        remaining = frame.capture_started_monotonic_s + self.budget_s - self.dispatch_reserve_s - self.clock()
         if remaining <= 0:
             return invalid("processing_deadline_expired")
-        if not self.pending[3].done():
+        if not self.pending[3].done() and self.poll_s <= 0:
             return invalid("processing_pending_hold")
         try:
-            report = self.pending[3].result()
+            report = self.pending[3].result(timeout=min(self.poll_s, remaining))
         except TimeoutError:
-            return invalid("processing_deadline_expired")
+            return invalid("processing_pending_hold")
         except Exception:
             self.reset(episode_id=frame.episode_id)
             return invalid("processing_failed")

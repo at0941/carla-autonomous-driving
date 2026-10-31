@@ -35,8 +35,9 @@ class BoundedLocalDetector:
     work is polled; no earlier frame or valid-empty result is substituted.
     """
 
-    def __init__(self, detector, *, episode_id, budget_s, poll_s, clock=time.monotonic):
+    def __init__(self, detector, *, episode_id, budget_s, poll_s, clock=time.monotonic, dispatch_reserve_s=.02):
         self.detector, self.budget_s, self.poll_s, self.clock = detector, budget_s, poll_s, clock
+        self.dispatch_reserve_s = dispatch_reserve_s
         self.worker = AsyncDetector(_TrackingBackend(detector), clock=clock)
         self.worker.reset(episode_id=episode_id)
         self.episode_id = episode_id
@@ -78,11 +79,11 @@ class BoundedLocalDetector:
         if submitted.calibration != frame.calibration or not np.array_equal(submitted.rgb, frame.rgb):
             raise ValueError("Local inference source payload differs")
         work = self.worker.work
-        remaining = frame.capture_started_monotonic_s + self.budget_s - self.clock()
+        remaining = frame.capture_started_monotonic_s + self.budget_s - self.dispatch_reserve_s - self.clock()
         if work is not None and work.frame is submitted and not work.done.is_set():
-            # Bounded availability poll, leaving at least a quarter of remaining
-            # original cycle budget for policy and acknowledged dispatch.
-            work.done.wait(min(self.poll_s, max(0., remaining * .75)))
+            # Shared capture-relative join cutoff leaves dispatch reserve inside
+            # the unchanged outer watchdog/TTL; no wait can extend that cutoff.
+            work.done.wait(min(self.poll_s, max(0., remaining)))
         batch = self.worker.poll(submitted)
         self.last_valid = batch is not None
         if batch is not None:

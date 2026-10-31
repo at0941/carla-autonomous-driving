@@ -120,7 +120,9 @@ def execute(root, baseline, config, args, report):
         route_geometry = RouteGeometry([(p.x_m, p.y_m) for p in waypoints])
         front = ego.bounding_box.location.x + ego.bounding_box.extent.x + adapter.geometry.rear_axle_offset_m
         lidar = JoinedLidarSource(LidarCorridorSource(route_geometry, body=EgoBody(front_m=front)),
-                                  budget_s=freeze["operational_gate"]["max_step_wall_s"], process=True)
+                                  budget_s=freeze["operational_gate"]["max_step_wall_s"], process=True,
+                                  poll_s=config["lidar_poll_budget_s"],
+                                  dispatch_reserve_s=config["dispatch_reserve_s"])
         resources.callback(lidar.close)
         lidar.reset(episode_id=episode)
         provider = FusedObservationProvider(TrackedSurfaceProvider(
@@ -227,7 +229,8 @@ def execute(root, baseline, config, args, report):
         journal.write(dict(event="lidar_warmup_discarded", calls=2))
         local_detector = BoundedLocalDetector(loop.cycle.stack.stack.detector,
             episode_id=episode, budget_s=freeze["operational_gate"]["max_step_wall_s"],
-            poll_s=config["local_inference_poll_budget_s"])
+            poll_s=config["local_inference_poll_budget_s"],
+            dispatch_reserve_s=config["dispatch_reserve_s"])
         hold_startup_brake(adapter, client, .1)
         local_detector.warm_up(loop._capture(warmup=True))
         hold_startup_brake(adapter, client, .1)

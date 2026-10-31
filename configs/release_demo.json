@@ -57,5 +57,7 @@
   "live_diagnostic_hud_enabled": false,
   "live_diagnostic_hud_disabled_reason": "Full live HUD workload did not meet unchanged 100 ms watchdog on this host; offline/recorded snapshots only.",
   "local_inference_poll_budget_s": 0.025,
-  "local_inference_execution": "bounded exact-frame worker; pending/late/failed work is UNKNOWN/HOLD"
+  "local_inference_execution": "bounded exact-frame worker; pending/late/failed work is UNKNOWN/HOLD",
+  "lidar_poll_budget_s": 0.01,
+  "dispatch_reserve_s": 0.02
 }

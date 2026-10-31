@@ -21,12 +21,14 @@ Observe uses the measured 640x360 RGB-D rig and validated #115 LiDAR; navigation
 uses the existing mission's RGB 320x180 navigation profile, explicitly separate.
 
 The verified local detector uses the existing exact-frame asynchronous worker,
-submitted before other sensor work, with at most a 25 ms availability poll (also capped at 75% of remaining cycle budget) and
+submitted before other sensor work, with at most a 25 ms local availability poll and 10 ms LiDAR poll, sharing a
+capture-relative 80 ms join cutoff that leaves 20 ms inside the original 100 ms
+watchdog for policy and acknowledged dispatch and
 no stale/earlier-frame substitution. Pending/failed/late work is UNKNOWN/HOLD.
 Startup worker outputs are discarded while physically braked.
 
 LiDAR CPU work runs in one spawned CPU-only worker. Only a completed result from
-the exact current frame can enter fusion; pending/busy work immediately gives
+the exact current frame can enter fusion; pending/busy work after the bounded availability poll gives
 UNKNOWN/HOLD, with no backlog, stale reuse or deadline extension. Same-frame
 readiness/drop counts are logged. Exact global projection semantics and corridor
 clipping are retained, with conservative allocation/bounding-box optimizations.
