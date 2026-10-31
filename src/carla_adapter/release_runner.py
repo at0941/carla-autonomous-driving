@@ -58,6 +58,19 @@ class ParkedStack:
         self.stack.close()
 
 
+
+def require_parked_pose(pose, report):
+    """Reject drift before processing; use the fresh pose at the owned tick.
+
+    World time does not advance between this capture and acknowledged dispatch.
+    This avoids redundant post-dispatch apply/get RPCs consuming the next lease.
+    """
+    speed = pose.state.speed_mps
+    if speed > .1:
+        raise RuntimeError("Parked-only capture detected vehicle motion")
+    report["max_observed_speed_mps"] = max(report.get("max_observed_speed_mps", 0.), speed)
+    return pose
+
 def execute(root, baseline, config, args, report):
     import carla
     import numpy as np
@@ -190,6 +203,8 @@ def execute(root, baseline, config, args, report):
                 report["hud_worker_error"] = hud_worker.error
                 journal.write(dict(event="hud_worker_drained", error=hud_worker.error))
             resources.callback(drain_hud)
+        original_ego_pose = loop.ego_pose
+        loop.ego_pose = lambda: require_parked_pose(original_ego_pose(), report)
         journal.write(dict(event="camera_calibration", calibration=asdict(loop.calibration)))
         loop.cycle.stack = ParkedStack(loop.cycle.stack)
         loop.warm_up_backend(calls=2, hold_brake=lambda: hold_startup_brake(adapter, client, .1))
@@ -208,7 +223,6 @@ def execute(root, baseline, config, args, report):
             result = loop.step()
             if result.packet.command.throttle != 0 or result.packet.command.brake != 1:
                 raise RuntimeError("Parked-only invariant violated")
-            hold_startup_brake(adapter, client, .1)
             journal.write(dict(event="lidar_join_status", frame_id=result.packet.source_frame_id,
                                query_frame_id=lidar.last_report_frame, reason=lidar.last_reason,
                                dropped_current_sweeps=lidar.dropped))

@@ -27,3 +27,17 @@ def test_default_preflight_does_not_execute_or_connect(tmp_path, monkeypatch):
     row = json.loads((target / "summary.json").read_text())
     assert row["status"] == "OFFLINE_PREFLIGHT_PASS"
     assert row["motion_authorized"] is False
+
+
+def test_parked_capture_checks_drift_before_control_and_records_actual_speed():
+    import pytest
+
+    from autonomy.interfaces import EgoPose
+    from carla_adapter.release_runner import require_parked_pose
+    from navigation_control.types import VehicleState
+    report = {}
+    pose = EgoPose(VehicleState(0,0,0,.01))
+    assert require_parked_pose(pose, report) is pose
+    assert report["max_observed_speed_mps"] == .01
+    with pytest.raises(RuntimeError, match="vehicle motion"):
+        require_parked_pose(EgoPose(VehicleState(0,0,0,.2)), report)
