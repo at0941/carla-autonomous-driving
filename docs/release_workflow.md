@@ -21,7 +21,7 @@ Observe uses the measured 640x360 RGB-D rig and validated #115 LiDAR; navigation
 uses the existing mission's RGB 320x180 navigation profile, explicitly separate.
 
 The verified local detector uses the existing exact-frame asynchronous worker,
-submitted before other sensor work, with at most a 10 ms availability poll and
+submitted before other sensor work, with at most a 25 ms availability poll (also capped at 75% of remaining cycle budget) and
 no stale/earlier-frame substitution. Pending/failed/late work is UNKNOWN/HOLD.
 Startup worker outputs are discarded while physically braked.
 

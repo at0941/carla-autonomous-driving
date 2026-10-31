@@ -42,6 +42,7 @@ class BoundedLocalDetector:
         self.episode_id = episode_id
         self.frame = None
         self.last_valid = False
+        self.last_completed = None
 
     @property
     def generation(self):
@@ -52,6 +53,9 @@ class BoundedLocalDetector:
         self.episode_id, self.frame = episode_id, None
 
     def submit(self, frame):
+        previous = self.worker.work
+        if previous is not None and previous.done.is_set():
+            self.last_completed = previous
         self.last_valid = False
         self.frame = frame
         return self.worker.submit(frame, deadline=frame.capture_started_monotonic_s + self.budget_s)
@@ -76,9 +80,9 @@ class BoundedLocalDetector:
         work = self.worker.work
         remaining = frame.capture_started_monotonic_s + self.budget_s - self.clock()
         if work is not None and work.frame is submitted and not work.done.is_set():
-            # Bounded availability poll, leaving at least half of remaining
+            # Bounded availability poll, leaving at least a quarter of remaining
             # original cycle budget for policy and acknowledged dispatch.
-            work.done.wait(min(self.poll_s, max(0., remaining / 2)))
+            work.done.wait(min(self.poll_s, max(0., remaining * .75)))
         batch = self.worker.poll(submitted)
         self.last_valid = batch is not None
         if batch is not None:

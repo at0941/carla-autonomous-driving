@@ -241,6 +241,12 @@ def execute(root, baseline, config, args, report):
                 raise RuntimeError("Parked-only invariant violated")
             work = local_detector.worker.work
             completed = work is not None and work.done.is_set()
+            diagnostic_work = work if completed else local_detector.last_completed
+            journal.write(dict(event="local_completed_diagnostic",
+                source_frame_id=diagnostic_work.frame.frame_id if diagnostic_work is not None else None,
+                completed_monotonic_s=diagnostic_work.completed if diagnostic_work is not None else None,
+                error=diagnostic_work.error if diagnostic_work is not None else None,
+                batch=asdict(diagnostic_work.result) if diagnostic_work is not None and diagnostic_work.result is not None else None))
             journal.write(dict(event="local_inference_status", frame_id=result.packet.source_frame_id,
                 accepted_for_decision=local_detector.last_valid,
                 source_frame_id=work.frame.frame_id if work is not None else None,
