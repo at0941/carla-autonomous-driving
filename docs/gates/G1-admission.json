@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "decision": "PASS",
-  "publication_state": "RELEASE_CANDIDATE_LOADER_REBIND_HUMAN_REVIEW_PENDING_20261031",
+  "publication_state": "LIVE_RELEASE_LOADER_ONLY_FIX_HUMAN_REVIEW_PENDING_20261031",
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
-  "final_change_review": "Codex inspected production delta and rebound loader-only identity under user authorization. Human review PENDING; no live admission or human acceptance claimed.",
+  "final_change_review": "Live-session projection allocation/evidence-write fix; AI-assisted, human review PENDING. Loader-only identity update, no new live motion admission.",
   "admitted_profile": "stationary_vehicle_g2_only",
   "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
   "frozen_values": {
@@ -83,7 +83,7 @@
         "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
         "src/carla_adapter/lidar.py": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
         "src/carla_adapter/longitudinal.py": "43198304502eb607d929efcebb47a5e07157d272deacf5221449e72562e03802",
-        "src/carla_adapter/release_runner.py": "5c7f48e6bde3715a82d7a7a53847ed82b4d6e9c99f64d722def109c094efa248",
+        "src/carla_adapter/release_runner.py": "1301a3d4c7b7f0007c6848175fa70d689bd5b5b28ac8a255dd837728bbec6381",
         "src/carla_adapter/rgbd_control_loop.py": "e6555312c25f3af26441ccf77248c6ec1e1483b2edff1385d9eafbbfafeec267",
         "src/carla_adapter/s0_runner.py": "f25eb879515d66d47fa7e67fb83ac9a555824d577dab6479778860b98c664542",
         "src/carla_adapter/scenario_verification.py": "03a5e1b72105476a07c9007f34fb4b3c599fe66a21a56a132f34b579cde3bbd2",
@@ -133,7 +133,7 @@
         "src/obstacle_perception/boxes.py": "8b37ba71cef5650176d3702dbb822ed57d357c717250d4ee455f18b439f1ba8b",
         "src/obstacle_perception/fusion.py": "d972c000357bc63d0d93b93dea6eaad1cd0ca721546e6f77074e096953cc3ac4",
         "src/obstacle_perception/lidar.py": "af5c1b171cd228b1e78cec830f17ea5f7c732d944cb93b70f023cf2836934634",
-        "src/obstacle_perception/lidar_obstacles.py": "2e83e4fc30b6066f3fb2fbd655456eaeac316cd5fae0dbe2dcb39118b2e2fcc9",
+        "src/obstacle_perception/lidar_obstacles.py": "aa8bd335f60422d2dbf7d42ccbc39fdd64b0fc1344964f2d0419ec100fd32b5b",
         "src/obstacle_perception/lidar_synthetic.py": "535faa572f24675d03d7fc06224db957893a6b74199d467e9c56956810af13e1",
         "src/obstacle_perception/parking_clearance.py": "dc06a4ffcfb9b6568aaf0123c02ebea4df18dfcb899f943b149c67008e3af789",
         "src/obstacle_perception/tracking.py": "c0a2781e4b5fde3080c8b2d0d18e697be46cc4ea0e4b22c18d57e0a5b58cef61",
@@ -216,7 +216,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "e615f07baaea258116e792cf1259f958c39ab251cc11720ff3961aaa73daa1ec"
+      "scope_sha256": "89a4f9c9944fc634dc209ef1371c452f161768963880d21b3b03020c6f4e80ef"
     },
     "issue41_runner": {
       "kind": "issue41_runner",

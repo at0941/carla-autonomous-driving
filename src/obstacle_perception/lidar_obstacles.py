@@ -350,15 +350,25 @@ def project_points(route, xy_m):
     if p.size == 0:
         empty = np.zeros(0)
         return empty, empty, empty
-    relative = p[:, None, :] - route.points[None, :-1, :]
-    along = np.einsum("nij,ij->ni", relative, route.tangents)
-    along = np.clip(along, 0.0, route.lengths[None, :])
-    residual = relative - along[..., None] * route.tangents[None]
-    distance = np.linalg.norm(residual, axis=2)
-    i = np.argmin(distance, axis=1)
-    rows = np.arange(len(p))
-    lateral = np.einsum("nj,nj->n", residual[rows, i], route.normals[i])
-    return route.arc[i] + along[rows, i], lateral, distance[rows, i]
+    # Keep exact global nearest-segment semantics without N-by-segment tensors.
+    # Dense 128-channel live sweeps otherwise allocate several large temporary
+    # arrays on every projection (three projections per fused cycle).
+    best = np.full(len(p), np.inf)
+    best_s = np.zeros(len(p))
+    best_lateral = np.zeros(len(p))
+    for i, (start, tangent, normal, length) in enumerate(zip(
+        route.points[:-1], route.tangents, route.normals, route.lengths
+    )):
+        dx, dy = p[:, 0] - start[0], p[:, 1] - start[1]
+        along = np.clip(dx * tangent[0] + dy * tangent[1], 0.0, length)
+        rx, ry = dx - along * tangent[0], dy - along * tangent[1]
+        squared = rx * rx + ry * ry
+        distance = np.sqrt(squared)
+        nearer = distance < best  # Preserve rounded-distance ties from np.argmin.
+        best[nearer] = distance[nearer]
+        best_s[nearer] = route.arc[i] + along[nearer]
+        best_lateral[nearer] = rx[nearer] * normal[0] + ry[nearer] * normal[1]
+    return best_s, best_lateral, best
 
 
 def corridor_mask(route, xy_ego_m, *, ego_pose=None, ego_s_m=0.0, half_width_m, ahead_m):

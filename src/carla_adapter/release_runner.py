@@ -138,7 +138,7 @@ def execute(root, baseline, config, args, report):
         def retain(frame, packet):
             state = frame.ego.state
             guide = guidance.update(frame.sim_time_s, state.x_m, state.y_m, state.speed_mps)
-            np.savez_compressed(raw / f"frame-{frame.frame_id}.npz", rgb=frame.rgb, depth_m=frame.depth_m)
+            np.savez(raw / f"frame-{frame.frame_id}.npz", rgb=frame.rgb, depth_m=frame.depth_m)
             journal.write(dict(event="parked_observation", frame_id=frame.frame_id,
                                guidance=guide.to_dict(), applied_mode="FULL_BRAKE_ONLY"))
         # Evidence retention is mandatory; errors stop rather than disappear.
