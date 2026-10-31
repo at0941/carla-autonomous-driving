@@ -220,7 +220,8 @@ def execute(root, baseline, config, args, report):
             model_version=freeze["detector"]["model_sha256"], established_depth_convention="axial",
             capture_timeout_s=.5, episode_id=episode, graph=LaneGraph((), ()), journal=journal,
             pre_operational_warmup=True, observers=observers,
-            frame_inputs=(LidarFrameInput(lidar_capture, lidar, journal, timeout_s=.5, pose_provider=pose), retain_input))
+            frame_inputs=(LidarFrameInput(lidar_capture, lidar, journal, timeout_s=.5, pose_provider=pose,
+                join_budget_s=freeze["operational_gate"]["max_step_wall_s"]-config["dispatch_reserve_s"]), retain_input))
         resources.callback(loop.close)
         if hud_worker is not None:
             def drain_hud():

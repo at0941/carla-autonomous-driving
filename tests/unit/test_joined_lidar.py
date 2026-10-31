@@ -108,3 +108,20 @@ def test_pending_processor_returns_hold_without_waiting_or_queueing():
     finally:
         release.set()
         source.close()
+
+
+def test_missing_input_cannot_reuse_completed_valid_output():
+    source = JoinedLidarSource(Source(), budget_s=.1)
+    try:
+        source.reset(episode_id="e")
+        f = frame()
+        source.observe(f)
+        source.pending[3].result(timeout=2)
+        assert source.report(f).valid
+        source.mark_missing(f, "sensor_missing")
+        assert source.report(f).invalid_reason == "sensor_missing"
+        assert not source.report(frame(2)).valid
+        source.reset(episode_id="new")
+        assert source.missing is None
+    finally:
+        source.close()

@@ -5,7 +5,7 @@
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
-  "final_change_review": "AI-assisted bounded release runtime correction; user reports human review 31 October; repeatable live acceptance not yet established; no motion admission",
+  "final_change_review": "AI-assisted current-frame LiDAR acquisition budget correction; user reports human review 31 October; no motion admission",
   "admitted_profile": "stationary_vehicle_g2_only",
   "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
   "frozen_values": {
@@ -60,7 +60,7 @@
         "src/autonomy/freshness.py": "fd11d2ceda67eb9675031569a90c6abc1ed3f3e1f0e9ae78fe3f48394c2977f8",
         "src/autonomy/hybrid_detector.py": "d0004950dbcedba73efbd55c0d95866334d930877aec5ae024bbbd4a47321d61",
         "src/autonomy/interfaces.py": "bb56919b50bee998fd3b39a451c857d8f5c9d333595c7633d8e14be483a14dd3",
-        "src/autonomy/joined_lidar.py": "8d58f195d66af20759a1f56bc7078b65485351399849e8790f1b576cbbd2ea85",
+        "src/autonomy/joined_lidar.py": "dbb9e65e66020d98c75530491f07af5f680fda78c21a006dcd72a4f337b5dc62",
         "src/autonomy/lidar_fusion.py": "6b55c717c48c7326ab346b23388674f2df4f91a8f51ebd4f1daaada61b92326e",
         "src/autonomy/lidar_replay.py": "d9619d2d911ea0e03fcd9ad6399dd14754e3b5580e093322538287e7fef34d43",
         "src/autonomy/mission.py": "2fc7dfaeff3fad0893acb3a53d5a764b97d3e23cc6efb234b22896eabdc7c872",
@@ -85,8 +85,8 @@
         "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
         "src/carla_adapter/lidar.py": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
         "src/carla_adapter/longitudinal.py": "43198304502eb607d929efcebb47a5e07157d272deacf5221449e72562e03802",
-        "src/carla_adapter/release_runner.py": "7acc3cf8c427469b99aa0efaf24a5c310f4e45f2125281ec781e29a4b41a5492",
-        "src/carla_adapter/rgbd_control_loop.py": "8f96f32ee1c60f57d35e217aea9c3441dc9619b20027c2053a73e309f2be94da",
+        "src/carla_adapter/release_runner.py": "42498d55b12e56d3ba2bc1df6b22aa856fe39bc784b16fdc76516769df469342",
+        "src/carla_adapter/rgbd_control_loop.py": "547428bc08cf3f425fedaf8d8b1559acca3e8071e4f4f1acc970f176ff3d28e6",
         "src/carla_adapter/s0_runner.py": "f25eb879515d66d47fa7e67fb83ac9a555824d577dab6479778860b98c664542",
         "src/carla_adapter/scenario_verification.py": "03a5e1b72105476a07c9007f34fb4b3c599fe66a21a56a132f34b579cde3bbd2",
         "src/carla_adapter/scenario_world.py": "f156f26e50725456322630dd2184f00e17aef3f5a43888d6f31497e30bc947d8",
@@ -218,7 +218,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "2d377190c8c8da7cc14d80f92aa208fdfe347c1c7b87e4f093eca3c17f6faa7e"
+      "scope_sha256": "df71911528db5cfdb5cc601dd86b389d1ae1f0d88568e7d3f59b8a119fe385ee"
     },
     "issue41_runner": {
       "kind": "issue41_runner",

@@ -51,6 +51,7 @@ class JoinedLidarSource:
         self.last_reason = "not_queried"
         self.last_report_frame = None
         self.dropped = 0
+        self.missing = None
 
     def _drain(self):
         if self.pending is not None:
@@ -62,6 +63,7 @@ class JoinedLidarSource:
 
     def reset(self, *, episode_id):
         self._drain()
+        self.missing = None
         self.source.reset(episode_id=episode_id)
         self.worker.submit(_reset_source, episode_id).result()
 
@@ -73,11 +75,19 @@ class JoinedLidarSource:
         self.pending = (sweep.episode_id, sweep.frame_id, sweep.sim_time_s, future)
         return True
 
+    def mark_missing(self, frame, reason):
+        """Invalidate one exact input without waiting for unrelated prior work."""
+        self.missing = (frame.episode_id, frame.frame_id, frame.sim_time_s, reason)
+
     def report(self, frame):
         self.last_report_frame = frame.frame_id
         def invalid(reason):
             self.last_reason = reason
             return SourceCorridorReport(self.source_id, False, invalid_reason=reason)
+        if self.missing is not None and self.missing[:3] == (
+            frame.episode_id, frame.frame_id, frame.sim_time_s
+        ):
+            return invalid(self.missing[3])
         if self.pending is None or self.pending[:3] != (
             frame.episode_id, frame.frame_id, frame.sim_time_s
         ):

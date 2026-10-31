@@ -316,20 +316,33 @@ class LidarFrameInput:
     the original capture age and watchdog budget.
     """
 
-    def __init__(self, capture, source, journal, *, timeout_s, pose_provider):
+    def __init__(self, capture, source, journal, *, timeout_s, pose_provider,
+                 join_budget_s=None, clock=time.monotonic):
         if not math.isfinite(timeout_s) or timeout_s <= 0:
             raise ValueError("Positive finite LiDAR timeout required")
         self.capture, self.source, self.journal = capture, source, journal
         self.timeout_s, self.pose_provider = timeout_s, pose_provider
+        if join_budget_s is not None and (not math.isfinite(join_budget_s) or join_budget_s <= 0
+                                          or not callable(getattr(source, "mark_missing", None))):
+            raise ValueError("Bounded join requires a positive budget and exact-frame invalidation")
+        self.join_budget_s, self.clock = join_budget_s, clock
 
     def __call__(self, frame):
         try:
-            sweep = self.capture.read(frame.frame_id, timeout_s=self.timeout_s)
+            timeout = self.timeout_s
+            if self.join_budget_s is not None:
+                timeout = min(timeout, frame.capture_started_monotonic_s + self.join_budget_s - self.clock())
+                if timeout <= 0:
+                    raise TimeoutError("LiDAR capture join budget exhausted")
+            sweep = self.capture.read(frame.frame_id, timeout_s=timeout)
             if self.capture.callback_errors:
                 raise RuntimeError("LiDAR sensor callback failed")
             pose, progress = self.pose_provider(frame)
             self.source.observe(sweep, ego_pose=pose, ego_s_m=progress)
         except Exception as error:
-            self.source.reset(episode_id=frame.episode_id)
+            if self.join_budget_s is None:
+                self.source.reset(episode_id=frame.episode_id)
+            else:
+                self.source.mark_missing(frame, "capture_missing_before_join_cutoff")
             self.journal.write(dict(event="lidar_input_invalid", frame_id=frame.frame_id,
                                     error=f"{type(error).__name__}: {error}"))
