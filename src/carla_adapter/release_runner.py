@@ -223,6 +223,9 @@ def execute(root, baseline, config, args, report):
             frame_inputs=(LidarFrameInput(lidar_capture, lidar, journal, timeout_s=.5, pose_provider=pose,
                 join_budget_s=freeze["operational_gate"]["max_step_wall_s"]-config["dispatch_reserve_s"]), retain_input))
         resources.callback(loop.close)
+        # Select the existing backend device after the factory reset, before warm-up.
+        backend.model.to(config["local_inference_device"])
+        report["local_inference_device"] = config["local_inference_device"]
         if hud_worker is not None:
             def drain_hud():
                 hud_worker.close()

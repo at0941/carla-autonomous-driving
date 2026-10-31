@@ -62,5 +62,7 @@
   "dispatch_reserve_s": 0.04,
   "parked_target_distance_m": 20,
   "parked_target_scope": "explicit --target only; stationary sensor demonstration, not moving-stop acceptance",
-  "dispatch_reserve_reason": "Reserve 40 ms inside unchanged 100 ms watchdog for measured policy/copies/ack and host scheduling; sensor/inference pending remains UNKNOWN/HOLD."
+  "dispatch_reserve_reason": "Reserve 40 ms inside unchanged 100 ms watchdog for measured policy/copies/ack and host scheduling; sensor/inference pending remains UNKNOWN/HOLD.",
+  "local_inference_device": "cpu",
+  "local_inference_device_scope": "Explicit parked presentation profile, same weights/thresholds; avoids contention with CARLA renderer. Historical cuda:0 first-stop performance envelope is not re-admitted."
 }
