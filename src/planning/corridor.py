@@ -137,11 +137,23 @@ class RouteGeometry:
         if not math.isfinite(minimum_s) or not math.isfinite(maximum_s):
             raise ValueError("Corridor interval must be finite")
         intervals = []
+        # Conservative broad phase: only reject disjoint axis-aligned bounds.
+        # Expanded bounds contain every rotated strip and round join, including
+        # tangencies; exact clipping/intersection below remains authoritative.
+        low, high = corners.min(axis=0), corners.max(axis=0)
+        padding = half_width_m + 1e-9
         for i, length in enumerate(self.lengths):
             segment_end = length + (end_extension_m if i == len(self.lengths) - 1 else 0.0)
             lo = max(0.0, minimum_s - self.arc[i])
             hi = min(segment_end, maximum_s - self.arc[i])
             if lo > hi:
+                continue
+            end = self.points[i] + segment_end * self.tangents[i]
+            start = self.points[i]
+            if (min(start[0], end[0]) - padding > high[0]
+                    or max(start[0], end[0]) + padding < low[0]
+                    or min(start[1], end[1]) - padding > high[1]
+                    or max(start[1], end[1]) + padding < low[1]):
                 continue
             relative = corners - self.points[i]
             poly = list(
@@ -166,6 +178,9 @@ class RouteGeometry:
                     )
                 )
         for center, s in zip(self.points[1:-1], self.arc[1:-1]):
+            if (center[0] - padding > high[0] or center[0] + padding < low[0]
+                    or center[1] - padding > high[1] or center[1] + padding < low[1]):
+                continue
             if minimum_s <= s <= maximum_s and _intersects_disk(corners, center, half_width_m):
                 intervals.append((float(s), float(s)))
         return (

@@ -192,6 +192,15 @@ def execute(root, baseline, config, args, report):
         journal.write(dict(event="camera_calibration", calibration=asdict(loop.calibration)))
         loop.cycle.stack = ParkedStack(loop.cycle.stack)
         loop.warm_up_backend(calls=2, hold_brake=lambda: hold_startup_brake(adapter, client, .1))
+        # Prime the actual dense-sweep path while braked, then discard all LiDAR
+        # tracking outputs. Operational frames still require fresh confirmation.
+        for _ in range(2):
+            hold_startup_brake(adapter, client, .1)
+            warm_frame = loop._capture(warmup=True)
+            loop.frame_inputs[0](warm_frame)
+            hold_startup_brake(adapter, client, .1)
+        lidar.reset(episode_id=episode)
+        journal.write(dict(event="lidar_warmup_discarded", calls=2))
         report.update(site=site, live_acceptance=False, applied_mode="FULL_BRAKE_ONLY", cycles=0)
         for _ in range(args.frames):
             result = loop.step()

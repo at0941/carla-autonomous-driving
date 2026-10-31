@@ -5,7 +5,7 @@
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
-  "final_change_review": "Live-session projection allocation/evidence-write fix; AI-assisted, human review PENDING. Loader-only identity update, no new live motion admission.",
+  "final_change_review": "AI-assisted live-session conservative broad-phase and discarded LiDAR warmup; human review PENDING. No live motion admission or clearance changes.",
   "admitted_profile": "stationary_vehicle_g2_only",
   "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
   "frozen_values": {
@@ -83,7 +83,7 @@
         "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
         "src/carla_adapter/lidar.py": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
         "src/carla_adapter/longitudinal.py": "43198304502eb607d929efcebb47a5e07157d272deacf5221449e72562e03802",
-        "src/carla_adapter/release_runner.py": "1301a3d4c7b7f0007c6848175fa70d689bd5b5b28ac8a255dd837728bbec6381",
+        "src/carla_adapter/release_runner.py": "aac32d96aab0fb301799826d0a3586829a5099ad6d184a30eb5acb2d444f1616",
         "src/carla_adapter/rgbd_control_loop.py": "e6555312c25f3af26441ccf77248c6ec1e1483b2edff1385d9eafbbfafeec267",
         "src/carla_adapter/s0_runner.py": "f25eb879515d66d47fa7e67fb83ac9a555824d577dab6479778860b98c664542",
         "src/carla_adapter/scenario_verification.py": "03a5e1b72105476a07c9007f34fb4b3c599fe66a21a56a132f34b579cde3bbd2",
@@ -155,7 +155,7 @@
         "src/planning/__init__.py": "0ad1691c89e9c961c8491b44fb1429408ce00c06ac558758c39a05a68378570c",
         "src/planning/baseline_mission.py": "cf98315d0c182450528da923df1d0acdb2e7333f74c8c368ba3a6d208a60c871",
         "src/planning/behaviour.py": "2bf2e4ad19d8681d5937886edd0cc01738ffe45f7cc4cf7c8094fabe45d5f358",
-        "src/planning/corridor.py": "cb207e4db86603617cb14cab03aa6b5b765886f98ce91e5d51d7ac70808a1f42",
+        "src/planning/corridor.py": "d426f5e77f1a73e529ce720131d23908143fb00eab31c36c2d3e709a14c66e91",
         "src/planning/junction_planner.py": "91608be276573cfbc043b1350b6693aa2ad8977ad8bfdf4e03b106caf3790e3b",
         "src/planning/lane_graph.py": "13665409469612e72a56d8063ba958dc0ba65c610a05d2d683cb8718128a537f",
         "src/planning/lane_graph_audit.py": "e63cb40139c2a9288d50cc6475e78d00d6163fcf1ed43603ed2de7ad1bedfb0c",
@@ -216,7 +216,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "89a4f9c9944fc634dc209ef1371c452f161768963880d21b3b03020c6f4e80ef"
+      "scope_sha256": "f763d7c754c30988c899ab79a10cfb41a1118e14e4753e5b5c7849c7dcb6b0af"
     },
     "issue41_runner": {
       "kind": "issue41_runner",
