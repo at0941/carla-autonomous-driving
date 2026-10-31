@@ -123,7 +123,13 @@ demonstration for the autonomous perception and navigation library.
    :hidden:
 
    release_workflow
+   release_evidence_map
+   release_remaining
+   release_live_queue
+   release_presentation
    evidence/release-20261031/ai-journal
+   evidence/release-20261031/human-review-20261031
+   release_commit_audit
 
 .. toctree::
    :hidden:
