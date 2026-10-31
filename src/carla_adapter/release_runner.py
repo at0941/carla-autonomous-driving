@@ -8,6 +8,7 @@ boundary. This profile grants neither motion admission nor first-stop PASS.
 import argparse
 import hashlib
 import json
+import math
 import subprocess
 import time
 import uuid
@@ -127,7 +128,7 @@ def execute(root, baseline, config, args, report):
                 raise RuntimeError("Parked presentation target spawn failed")
             target.set_simulate_physics(False)
             report["parked_target"] = dict(actor_id=target.id, setup_route_distance_m=distance,
-                evaluation_gap_m=evaluation_gap(ego, target), setup_evaluation_only=True,
+                setup_evaluation_only=True,
                 normal_stop_acceptance=False)
         episode = "release-parked-" + str(uuid.uuid4())
         depth_policy = DepthPolicy(**freeze["depth_policy"])
@@ -251,6 +252,13 @@ def execute(root, baseline, config, args, report):
         journal.write(dict(event="local_worker_warmup_discarded", calls=1))
         loop.cycle.stack.stack.detector = local_detector
         loop.frame_inputs = (local_detector.submit, *loop.frame_inputs)
+        if args.target:
+            gap = evaluation_gap(ego, target)
+            if not math.isfinite(gap) or gap <= 0:
+                raise RuntimeError("Parked target evaluation requires a current positive gap")
+            report["parked_target"]["evaluation_gap_m"] = gap
+            journal.write(dict(event="parked_target_evaluation", frame_id=world.get_snapshot().frame,
+                               evaluation_gap_m=gap, setup_evaluation_only=True))
         report.update(site=site, live_acceptance=False, applied_mode="FULL_BRAKE_ONLY", cycles=0)
         for _ in range(args.frames):
             result = loop.step()

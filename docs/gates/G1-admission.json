@@ -5,7 +5,7 @@
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
-  "final_change_review": "AI-assisted explicit parked stationary-target scenario using checked route and sensor-only control; target truth is setup/evaluation only; no normal-stop or motion admission; human review PENDING.",
+  "final_change_review": "AI-assisted live release target evaluation metadata correction; human review PENDING; no motion admission",
   "admitted_profile": "stationary_vehicle_g2_only",
   "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
   "frozen_values": {
@@ -85,7 +85,7 @@
         "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
         "src/carla_adapter/lidar.py": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
         "src/carla_adapter/longitudinal.py": "43198304502eb607d929efcebb47a5e07157d272deacf5221449e72562e03802",
-        "src/carla_adapter/release_runner.py": "081f330d0bc25e0b1b60526cd4088726b5fc35a6a302c0a63d766f8f29bd8e05",
+        "src/carla_adapter/release_runner.py": "67bc229e6266ba48d13fdeaed97f9ec5c8ce58fa452a62acce50cb5a368e34c8",
         "src/carla_adapter/rgbd_control_loop.py": "aed2cb67c14568e17444992f0b52d5347ccf63753795d7aee63f7ed4c7c46df8",
         "src/carla_adapter/s0_runner.py": "f25eb879515d66d47fa7e67fb83ac9a555824d577dab6479778860b98c664542",
         "src/carla_adapter/scenario_verification.py": "03a5e1b72105476a07c9007f34fb4b3c599fe66a21a56a132f34b579cde3bbd2",
@@ -218,7 +218,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "9cbcac7b47b40c8d8486d9cbaae5ab49dd1c702d5655fd4cc5de101c5a820ca6"
+      "scope_sha256": "a50e098569ae5088c2dddbb01085efcb5d878254de951534d139bc94fcc699ea"
     },
     "issue41_runner": {
       "kind": "issue41_runner",
