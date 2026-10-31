@@ -146,11 +146,11 @@ def execute(root, baseline, config, args, report):
         if args.hud:
             try:
                 import cv2
-                from visualisation.release_observer import ReleaseHudObserver
 
                 from autonomy.paths import model_path
                 from perception.lane_inference import LaneSegmenter
                 from segmentation.segmentation import SemanticSegmenter
+                from visualisation.release_observer import ReleaseHudObserver
                 def sink(image, row):
                     journal.write(dict(event="hud", **row))
                     if row["computed"]:
