@@ -30,7 +30,8 @@
     "jsonl_logging"
   ],
   "diagnostic_extensions": [
-    "lane_monitor"
+    "lane_monitor",
+    "semantic_overlay"
   ],
   "callable_modes": {
     "parking": "synthetic P1 harness only",
@@ -45,5 +46,6 @@
     "cloud_required_operation"
   ],
   "output": "runs/release",
-  "live_motion_admission": "NOT_GRANTED_BY_THIS_CONFIGURATION"
+  "live_motion_admission": "NOT_GRANTED_BY_THIS_CONFIGURATION",
+  "diagnostic_cadence_ticks": 10
 }

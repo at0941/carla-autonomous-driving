@@ -116,7 +116,6 @@ demonstration for the autonomous perception and navigation library.
    :hidden:
 
    evidence/RV-06-08-TEST-22/live-20261029/README
-   :maxdepth: 1
 
    live_session_20261029
 

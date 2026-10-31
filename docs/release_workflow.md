@@ -7,6 +7,7 @@ From a checkout with the reproduction dependencies and LFS model assets installe
 
 ```bash
 PYTHONPATH=src python scripts/run_release.py --output runs/release/demo-01
+PYTHONPATH=src python scripts/run_release.py hud --output runs/release/hud-01
 PYTHONPATH=src python scripts/run_release.py lidar --output runs/release/lidar-01
 PYTHONPATH=src python scripts/run_release.py wayfinder --output runs/release/wayfinder-01
 PYTHONPATH=src python scripts/run_release.py parking --output runs/release/parking-01
@@ -65,3 +66,23 @@ The historical PR98 test now checks its original PR104 invariants separately fro
 the active full inventory and fingerprint rather than requiring all future
 production bytes to equal a historical branch. Negative drift probes remain.
 New AI-assisted work is proposed, not accepted: human review is PENDING.
+
+## Lane/semantic diagnostics in the composed candidate
+
+`hud` loads both pinned local LaneUNet and BiSeNet weights and attaches
+`ReleaseHudObserver` to the same 80-cycle application. Every tenth tick runs
+both diagnostic models; intervening results carry age, source episode/frame
+and validity. Semantic overlays appear only on their computed frame. Neither
+model supplies control targets, depth masks or semantic obstacle corrections.
+Startup failure leaves a logged unavailable optional feature and continues the
+safe baseline. Runtime failure is disabled and logged by the shared boundary.
+Missing/low-confidence lane paths remain INVALID; disagreements remain visible.
+
+The real-model HUD run uses synthetic input images and controlled host time.
+Its model wall costs are profiling data only. This cannot establish the final
+full-workload capture-to-actuation p95: that interval includes actual sensor
+capture, CARLA tick/transport and brake acknowledgement, which require CARLA.
+The recorded 573-frame lane result is still partial, including the known outer
+road-marking selection defect. No independent pristine lane labels or validated
+model correction appeared in the refresh. The observer exposes the defect and
+never steers from it; #42/#45 and PR101 remain open for their actual criteria.

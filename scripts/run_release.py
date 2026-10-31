@@ -14,7 +14,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", nargs="?", default="demo",
                         choices=("demo", "parking", "lidar", "wayfinder", "weather",
-                                 "faults", "service"))
+                                 "faults", "service", "hud"))
     parser.add_argument("--output", type=Path, default=ROOT / "runs/release")
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/detect")
     args = parser.parse_args(argv)
@@ -24,9 +24,37 @@ def main(argv=None):
     output = args.output.resolve()
     if output.exists():
         parser.error("Choose a new output directory to preserve previous evidence")
-    if args.mode == "demo":
+    if args.mode in ("demo", "hud"):
+        observers = []
+        hud_records = []
+        optional_errors = []
+        if args.mode == "hud":
+            try:
+                import cv2
+
+                from autonomy.paths import model_path
+                from perception.lane_inference import LaneSegmenter
+                from segmentation.segmentation import SemanticSegmenter
+                from visualisation.release_observer import ReleaseHudObserver
+                def sink(image, record):
+                    hud_records.append(record)
+                    if record["frame_id"] % 10 == 0:
+                        cv2.imwrite(str(output / f"hud-{record['frame_id']:04d}.png"),
+                                    cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
+                observers.append(ReleaseHudObserver(
+                    LaneSegmenter(model_path("lane")), SemanticSegmenter(str(model_path("segmentation"))),
+                    map_cte=lambda frame: frame.ego.state.y_m, sink=sink,
+                    period_ticks=config["diagnostic_cadence_ticks"]))
+            except Exception as error:
+                optional_errors.append(f"{type(error).__name__}: {error}")
+
         from sim_harness.release_demo import run_demo
-        summary = run_demo(output)
+        summary = run_demo(output, observers=observers)
+        if args.mode == "hud":
+            (output / "hud.json").write_text(json.dumps(dict(
+                records=hud_records, startup_errors=optional_errors,
+                status="AVAILABLE" if hud_records else "UNAVAILABLE_SAFE_BASELINE_CONTINUES",
+                scope="synthetic images; no lane accuracy or live workload claim"), indent=2) + "\n")
         from autonomy.admission import source_inventory
         manifest = dict(profile=config, source_hashes=source_inventory(ROOT),
                         git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),

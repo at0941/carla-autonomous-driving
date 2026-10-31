@@ -12,3 +12,5 @@ negative probes and validation evidence before acceptance/merge. Final decisions
 on implementation, safety behaviour, admission, claims and merges remain subject
 to that human review. Record actual reviewer/date/evidence only when it happens.
 Private individual journals/reflections are not copied into the shared repository.
+
+PR101 continuation: Codex composed rate-limited lane/semantic diagnostics with the shared runtime, retained model failure/disagreement states and added tests. Human review of this new continuation remains PENDING.
