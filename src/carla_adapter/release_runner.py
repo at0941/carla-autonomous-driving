@@ -18,6 +18,7 @@ from pathlib import Path
 from autonomy.admission import load_admitted_baseline, source_inventory
 from autonomy.baseline_operation import frozen_governor_config
 from autonomy.interfaces import LaneGraph
+from autonomy.joined_lidar import JoinedLidarSource
 from autonomy.lidar_fusion import FusedObservationProvider, LidarCorridorSource
 from autonomy.obstacle_policy import TrackedGovernancePolicy
 from autonomy.route_controller import RouteController
@@ -103,7 +104,9 @@ def execute(root, baseline, config, args, report):
         episode = "release-parked-" + str(uuid.uuid4())
         depth_policy = DepthPolicy(**freeze["depth_policy"])
         route_geometry = RouteGeometry([(p.x_m, p.y_m) for p in waypoints])
-        lidar = LidarCorridorSource(route_geometry)
+        lidar = JoinedLidarSource(LidarCorridorSource(route_geometry),
+                                  budget_s=freeze["operational_gate"]["max_step_wall_s"])
+        resources.callback(lidar.close)
         lidar.reset(episode_id=episode)
         front = ego.bounding_box.location.x + ego.bounding_box.extent.x + adapter.geometry.rear_axle_offset_m
         provider = FusedObservationProvider(TrackedSurfaceProvider(
@@ -198,6 +201,7 @@ def execute(root, baseline, config, args, report):
             hold_startup_brake(adapter, client, .1)
             warm_frame = loop._capture(warmup=True)
             loop.frame_inputs[0](warm_frame)
+            lidar._drain()  # Complete and discard warm-up work while braked.
             hold_startup_brake(adapter, client, .1)
         lidar.reset(episode_id=episode)
         journal.write(dict(event="lidar_warmup_discarded", calls=2))
