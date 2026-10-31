@@ -59,7 +59,8 @@
   "local_inference_poll_budget_s": 0.025,
   "local_inference_execution": "bounded exact-frame worker; pending/late/failed work is UNKNOWN/HOLD",
   "lidar_poll_budget_s": 0.01,
-  "dispatch_reserve_s": 0.02,
+  "dispatch_reserve_s": 0.04,
   "parked_target_distance_m": 20,
-  "parked_target_scope": "explicit --target only; stationary sensor demonstration, not moving-stop acceptance"
+  "parked_target_scope": "explicit --target only; stationary sensor demonstration, not moving-stop acceptance",
+  "dispatch_reserve_reason": "Reserve 40 ms inside unchanged 100 ms watchdog for measured policy/copies/ack and host scheduling; sensor/inference pending remains UNKNOWN/HOLD."
 }

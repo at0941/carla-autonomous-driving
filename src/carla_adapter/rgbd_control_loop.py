@@ -80,6 +80,7 @@ class RGBDControlLoop:
         self._warmed_generation = None
         self._warmup_source = None
         self._operational_started = False
+        self.capture_stages = {}
 
     @property
     def warmup_ready(self):
@@ -145,11 +146,16 @@ class RGBDControlLoop:
         started = self.clock()  # Before the tick, never receipt/inference completion.
         if self.watchdog is not None and not warmup:
             self.watchdog.check()
+        self.capture_stages = {}
         frame_id = self.owner.tick()
+        ticked = self.clock()
+        ego = self.ego_pose()
+        posed = self.clock()
         self._capture_frame = frame_id
         aligned = self.capture.capture(
-            frame_id, self.ego_pose(), timeout_s=self.capture_timeout_s
+            frame_id, ego, timeout_s=self.capture_timeout_s
         )
+        joined = self.clock()
         if self.capture.callback_errors:
             raise RuntimeError("Sensor callback failed during capture")
         if aligned.frame_id != frame_id:
@@ -163,6 +169,9 @@ class RGBDControlLoop:
             or bundle.sim_time_s <= self._warmup_source[1]
         ):
             raise ValueError("Operational capture must follow discarded warm-up sources")
+        bundled = self.clock()
+        self.capture_stages.update(tick_s=ticked-started, ego_s=posed-ticked,
+                                   join_s=joined-posed, bundle_s=bundled-joined)
         self.journal.write({
             "phase": "warmup" if warmup else "operational",
             "event": "capture_joined", "episode_id": bundle.episode_id,
@@ -171,8 +180,10 @@ class RGBDControlLoop:
             "received_monotonic_s": bundle.received_monotonic_s,
         })
         if not warmup:
-            for frame_input in self.frame_inputs:
+            for index, frame_input in enumerate(self.frame_inputs):
+                before = self.clock()
                 frame_input(bundle)
+                self.capture_stages[f"input_{index}_s"] = self.clock()-before
         return bundle
 
     def step(self):
@@ -189,6 +200,7 @@ class RGBDControlLoop:
             result = self.cycle.capture_and_step(self._capture)
             self.journal.write({
                 "event": "command_acknowledged", **asdict(result),
+                "capture_stages": self.capture_stages,
                 "watchdog": self.watchdog.status() if self.watchdog is not None else None,
             })
             return result
@@ -204,6 +216,7 @@ class RGBDControlLoop:
                 self.journal.write({
                     "event": "cycle_failed", "frame_id": self._capture_frame,
                     "error_type": type(error).__name__, "reason": str(error),
+                    "capture_stages": self.capture_stages,
                     "stop_requested": True, "physical_stop_verified": False,
                     "watchdog": self.watchdog.status() if self.watchdog is not None else None,
                 })

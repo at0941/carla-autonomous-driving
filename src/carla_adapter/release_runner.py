@@ -177,8 +177,9 @@ def execute(root, baseline, config, args, report):
             journal.write(dict(event="parked_observation", frame_id=frame.frame_id,
                                guidance=guide.to_dict(), applied_mode="FULL_BRAKE_ONLY"))
         # Evidence retention is mandatory; errors stop rather than disappear.
+        pending_evidence = []
         def retain_input(frame):
-            retain(frame, None)
+            pending_evidence[:] = [frame]
         report["hud_requested"] = args.hud
         report["hud_live_enabled"] = bool(args.hud and config["live_diagnostic_hud_enabled"])
         if args.hud and not config["live_diagnostic_hud_enabled"]:
@@ -261,7 +262,13 @@ def execute(root, baseline, config, args, report):
                                evaluation_gap_m=gap, setup_evaluation_only=True))
         report.update(site=site, live_acceptance=False, applied_mode="FULL_BRAKE_ONLY", cycles=0)
         for _ in range(args.frames):
-            result = loop.step()
+            try:
+                result = loop.step()
+            finally:
+                # Disk I/O is not a safety input. Preserve even failed attempts,
+                # after acknowledgement or after step has requested a stop.
+                if pending_evidence:
+                    retain(pending_evidence.pop(), None)
             if result.packet.command.throttle != 0 or result.packet.command.brake != 1:
                 raise RuntimeError("Parked-only invariant violated")
             work = local_detector.worker.work
