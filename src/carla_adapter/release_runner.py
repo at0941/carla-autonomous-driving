@@ -138,6 +138,7 @@ def execute(root, baseline, config, args, report):
         raw = args.output / "rgbd"
         raw.mkdir()
         observers = []
+        hud_worker = None
         def retain(frame, packet):
             state = frame.ego.state
             guide = guidance.update(frame.sim_time_s, state.x_m, state.y_m, state.speed_mps)
@@ -155,9 +156,10 @@ def execute(root, baseline, config, args, report):
                 from evaluation.a1_comparison import LaneCentrelines
                 from perception.lane_inference import LaneSegmenter
                 from segmentation.segmentation import SemanticSegmenter
-                from visualisation.release_observer import ReleaseHudObserver
+                from visualisation.release_observer import AsyncHudObserver, ReleaseHudObserver
                 def sink(image, row):
-                    journal.write(dict(event="hud", **row))
+                    journal.write(dict(event="hud", diagnostic_completed_monotonic_s=time.monotonic(),
+                                       display_only_async=True, command_apply_dependency=False, **row))
                     if row["computed"]:
                         cv2.imwrite(str(args.output / f"hud-{row['frame_id']}.png"), cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
                 assets = json.loads((root / config["models"]).read_text())["assets"]
@@ -176,9 +178,11 @@ def execute(root, baseline, config, args, report):
                     state = frame.ego.state
                     cte, _, junction = lane_reference.signed_offset(state.x_m, state.y_m)
                     return None if junction else cte
-                observers.append(ReleaseHudObserver(lane, semantic,
+                hud_worker = AsyncHudObserver(ReleaseHudObserver(lane, semantic,
                     map_cte=map_cte, sink=sink,
-                    period_ticks=config["diagnostic_cadence_ticks"]))
+                    period_ticks=config["diagnostic_cadence_ticks"]),
+                    period_ticks=config["diagnostic_cadence_ticks"])
+                observers.append(hud_worker)
             except Exception as error:
                 journal.write(dict(event="optional_hud_unavailable", error=str(error)))
         def pose(frame):
@@ -192,6 +196,8 @@ def execute(root, baseline, config, args, report):
             pre_operational_warmup=True, observers=observers,
             frame_inputs=(LidarFrameInput(lidar_capture, lidar, journal, timeout_s=.5, pose_provider=pose), retain_input))
         resources.callback(loop.close)
+        if hud_worker is not None:
+            resources.callback(hud_worker.close)
         journal.write(dict(event="camera_calibration", calibration=asdict(loop.calibration)))
         loop.cycle.stack = ParkedStack(loop.cycle.stack)
         loop.warm_up_backend(calls=2, hold_brake=lambda: hold_startup_brake(adapter, client, .1))

@@ -6,6 +6,7 @@ uses create_baseline_rgbd_loop, which retains the existing admission checks.
 
 import json
 import math
+import threading
 import time
 from dataclasses import asdict
 from pathlib import Path
@@ -29,6 +30,7 @@ class CycleJournal:
     """
 
     def __init__(self, path, *, provenance):
+        self._lock = threading.RLock()
         self._file = Path(path).open("x", encoding="utf-8", newline="\n")
         try:
             self.write({"event": "run_started", "provenance": provenance})
@@ -38,11 +40,13 @@ class CycleJournal:
 
     def write(self, event):
         line = json.dumps(event, allow_nan=False, sort_keys=True)
-        self._file.write(line + "\n")
-        self._file.flush()
+        with self._lock:
+            self._file.write(line + "\n")
+            self._file.flush()
 
     def close(self):
-        self._file.close()
+        with self._lock:
+            self._file.close()
 
 
 class RGBDControlLoop:

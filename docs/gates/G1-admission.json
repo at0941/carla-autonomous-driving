@@ -5,7 +5,7 @@
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
-  "final_change_review": "AI-assisted CPU spawned-worker same-frame LiDAR join, serial equivalence tested; original capture/dispatch deadlines unchanged; human review PENDING.",
+  "final_change_review": "AI-assisted bounded asynchronous diagnostic HUD snapshots and thread-safe journal; original control deadlines and sensors unchanged; human review PENDING.",
   "admitted_profile": "stationary_vehicle_g2_only",
   "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
   "frozen_values": {
@@ -84,8 +84,8 @@
         "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
         "src/carla_adapter/lidar.py": "7b7ccec73400d836293fd91fb5630c29e6f0de6790b5458c9a6a58b1a5900e77",
         "src/carla_adapter/longitudinal.py": "43198304502eb607d929efcebb47a5e07157d272deacf5221449e72562e03802",
-        "src/carla_adapter/release_runner.py": "74bfd101f9a928e8aeeac3b28028e4056749b195f7b7f1a8d6c88b6b9da2e29b",
-        "src/carla_adapter/rgbd_control_loop.py": "e6555312c25f3af26441ccf77248c6ec1e1483b2edff1385d9eafbbfafeec267",
+        "src/carla_adapter/release_runner.py": "3b4c803c99ebb8b13eb3ed121435da92dc11fde819884431733bb38d5ea40fd1",
+        "src/carla_adapter/rgbd_control_loop.py": "aed2cb67c14568e17444992f0b52d5347ccf63753795d7aee63f7ed4c7c46df8",
         "src/carla_adapter/s0_runner.py": "f25eb879515d66d47fa7e67fb83ac9a555824d577dab6479778860b98c664542",
         "src/carla_adapter/scenario_verification.py": "03a5e1b72105476a07c9007f34fb4b3c599fe66a21a56a132f34b579cde3bbd2",
         "src/carla_adapter/scenario_world.py": "f156f26e50725456322630dd2184f00e17aef3f5a43888d6f31497e30bc947d8",
@@ -193,13 +193,13 @@
         "src/visualisation/__init__.py": "08b32f86cfba47f2d34cf02a48e850320b15ae566d4dd224708c300fb5204cb0",
         "src/visualisation/hud.py": "44abdda5b0e917ee2bead48034216ae66cb3e17e295f67c2d084f36289c97874",
         "src/visualisation/lane_departure.py": "2b8613758b218c35a22e226b8cb342deaf8937c9df8362a570726d58bde2419e",
-        "src/visualisation/release_observer.py": "bf8db3bc19762d1901237bfa798e0cc8d50dbcae2abec8ffb559ea07d7906c7c",
+        "src/visualisation/release_observer.py": "4460d412c7cb075ec1ac2f4a73bd038e055871960ae38e996b478682c1c9d978",
         "configs/README.md": "efaefeb4f69401c52231dc78d04f4f4a33d4f37e80208f3122450b616e6b1c07",
         "configs/acceptance.json": "9f8ba3cf712dedd6d0483eb228a6df8155e9f2e65880bd6a560ec07495c6c7d8",
         "configs/lidar_issue40.json": "5e7dd673b6d279bfb8307dd75975c9e86f68a4e68fbba0dec164768aedd7cd8e",
         "configs/models.yaml": "a8e1a7956ed5646593167694264235dcd106c4d4eb4cb0cf97f4527191117533",
         "configs/parking_p1.json": "ba4f08fb57cc3f186c990c0b215f0ded8c9992f8ea4957c1b5d9dd3bb4b47f07",
-        "configs/release_demo.json": "387c9f3b4ddcb32f3f2a06e3f6b76487a14d5ab90d362d67a091bbac2e8ad0f5",
+        "configs/release_demo.json": "cef65bb653049d3756a14ae8cddc8b4f74365fa3a9e039ac93bac7e1529191c3",
         "configs/reproduction.json": "20a6bdd82da79a3bb77a92ca9437d70ba38169358721741274be61227fbdad05",
         "configs/routes/town10hd_baseline_v1.json": "ceb97ada3abef563c12bbcc15395f6fc272e0e4c90795a7e147eab0835325bf2",
         "configs/scenarios/S1.json": "938940c899d7236ca86b142d78a0490b471273ff357ea5fbc5a23df96be4cae9",
@@ -217,7 +217,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "354fbb44223faf6fca85e19e5cd08660260c9028d45721a5bb22faa2cb141fb5"
+      "scope_sha256": "a3fef2b38749104296dbff26cc0308ceaaa48b487ab8ffd9c33b1b17d8c12443"
     },
     "issue41_runner": {
       "kind": "issue41_runner",

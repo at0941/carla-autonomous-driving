@@ -1,5 +1,7 @@
 """Optional lane/semantic HUD composed inside the shared control deadline."""
 
+from concurrent.futures import ThreadPoolExecutor
+
 from perception.cadence import RateLimitedWorkload
 from perception.lane_path import extract_ego_path
 from segmentation.postprocessing import overlay_mask
@@ -48,3 +50,32 @@ class ReleaseHudObserver:
                       computed=result.computed, compute_cost_s=result.cost_s,
                       control_authority=False, semantic_depth_masking=False)
         self.sink(image, record)
+
+
+class AsyncHudObserver:
+    """One diagnostic snapshot in flight; never block command dispatch on HUD.
+
+    Outputs retain their original frame identity. Skipped snapshots are not
+    current control observations. Worker failures surface on the next call and
+    are disabled by ControlCycle; close drains before the journal is closed.
+    """
+
+    def __init__(self, observer, *, period_ticks):
+        self.observer, self.period_ticks = observer, period_ticks
+        self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="hud")
+        self.pending = None
+        self.last = None
+
+    def __call__(self, frame, packet):
+        if self.pending is not None:
+            if not self.pending.done():
+                return
+            self.pending.result()
+        key = (frame.episode_id, frame.frame_id)
+        if self.last is not None and key[0] == self.last[0] and key[1] - self.last[1] < self.period_ticks:
+            return
+        self.last = key
+        self.pending = self.worker.submit(self.observer, frame, packet)
+
+    def close(self):
+        self.worker.shutdown(wait=True, cancel_futures=True)
