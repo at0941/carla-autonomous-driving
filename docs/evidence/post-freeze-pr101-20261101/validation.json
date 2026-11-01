@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "full_pytest": {
+    "passed": 1774,
+    "skipped": 1,
+    "subtests": 3
+  },
+  "admission": "PASS",
+  "negative_probes": 19,
+  "ruff": "PASS",
+  "boundary": "PASS",
+  "inventory": "PASS",
+  "sphinx": "PASS",
+  "live_acceptance": "NOT_RUN",
+  "technical_disposition": "PR101 OPEN: lane/divider, S3/S4/S5 and applicable baseline criteria remain",
+  "boundary_imports": 125,
+  "reproduction_focused": "15 passed, 2 subtests",
+  "source_unchanged_by_test_followup": true
+}

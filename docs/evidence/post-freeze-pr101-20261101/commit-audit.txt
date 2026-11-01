@@ -1,0 +1,71 @@
+3d745df3ec1fcd062446a3f253a6b4fe2446bd0a	2026-11-01 12:55:24 +1100	merge: include offline reproduction fixture PR #119
+e6cfcab5ed72393d1c57b79a56423605de9faf58	2026-11-01 12:54:48 +1100	test(reproduction): isolate asset checks from local model downloads
+e5977ebdb711f6c8333ed9acb640526a4e96d87a	2026-11-01 12:49:30 +1100	merge: refresh lane candidate from offline foundations PR #118
+39a43fefb397249a9e814eafd01485a2a53ce565	2026-11-01 12:30:15 +1100	fix(lane): reject mismatched diagnostic frame identities
+9a283d41b19c3339aa5762468a0968b421a524d5	2026-10-31 20:15:20 +1100	docs(release): record immutable freeze checkpoint and final dispositions
+4cdf1c4da8298b12fc2b76e3923bf18ec24add52	2026-10-31 20:14:13 +1100	merge: integrate presentation evidence PR #117
+0ecc8dd82dd0046b8d0473da1b1f344b410819eb	2026-10-31 20:13:17 +1100	docs(release): freeze measured presentation runtime and evidence
+9d4fc530eb3e03825885b45e0ea155e99dc18343	2026-10-31 19:59:26 +1100	fix(release): retain DX12 for the unmodified CARLA camera backend
+91491bf45097b689760112c57f39cfb5733f69ec	2026-10-31 19:58:01 +1100	fix(release): select the validated low-cost Windows renderer profile
+588710472e8393b4f540a1953bf5f6e8b4e2b3c8	2026-10-31 19:55:57 +1100	perf(runtime): join CPU results within the shared acquisition cutoff
+372f66acab959044407eef143285dd879ae9c315	2026-10-31 19:55:09 +1100	fix(runtime): isolate parked inference from simulator GPU contention
+1b6f4a907715cd4221fcfaeb8e35498733732a0a	2026-10-31 19:52:15 +1100	fix(runtime): bound current lidar acquisition by the capture deadline
+b005326d94515b01aefa06a673e553e4d2f0f34e	2026-10-31 19:49:17 +1100	fix(runtime): reserve bounded dispatch time and defer raw evidence I/O
+d9f088dcacc23e24fd9794bee8f3c54552515e30	2026-10-31 19:12:00 +1100	docs(release): retain final live deadline failure and regression evidence
+13ff182026695ee5dcbc9e9507e576f11619784d	2026-10-31 19:09:19 +1100	fix(release): evaluate target gap after current sensor warmup
+89a364725badd9b70df7ef5687a00f54ffa9dbff	2026-10-31 18:59:25 +1100	feat(release): expose parked stationary-target sensor demonstration
+b4210adfb0796ec8161ccdc1b84d69165b993bf3	2026-10-31 18:52:27 +1100	fix(release): share capture-relative join budget and dispatch reserve
+4aa44dc18bae7cfc4e240550761fa7572d0f46eb	2026-10-31 18:49:22 +1100	fix(release): retain completed inference diagnostics within cycle budget
+09b389bfcf537952f269a0dd63c298d6c4ba7d22	2026-10-31 18:38:47 +1100	fix(release): bound local inference with existing exact-frame worker
+14a016eac2d0a1def4f63f4f1e740130b1cacc57	2026-10-31 18:28:22 +1100	fix(release): retain decision timing and current fused-source evidence
+3356e0f748178f74ea057bf354288531aea88ae6	2026-10-31 18:23:33 +1100	fix(release): gate unqualified HUD and expose frozen navigation workflow
+ca857c44fb427489140ea18e9e0910a14946f537	2026-10-31 18:15:25 +1100	fix(release): verify parked capture without redundant brake RPCs
+bf2dacb4b1071044e3de97f3cd4d3b61969e0a28	2026-10-31 18:12:40 +1100	fix(release): hold immediately when current lidar work is pending
+2b9e0958f9ec0b2e85ece9e0b8efc6e3cd51eeed	2026-10-31 18:09:59 +1100	fix(release): isolate diagnostic model interpreter from control
+2dbd90cd571d6526a524b745dc6b39687605de03	2026-10-31 18:07:23 +1100	fix(release): isolate optional CPU HUD workload and report snapshot age
+7a85fe2ecf259e383a3f999f51556f1195421069	2026-10-31 18:04:02 +1100	fix(release): bound asynchronous HUD snapshots outside dispatch
+a166c8fb6e1aef89a153d525f0014be39fa814fb	2026-10-31 18:00:57 +1100	perf(release): isolate lidar CPU work from inference thread
+02222aef3b3555a25cdbb9a728fd23ffc48964d5	2026-10-31 17:58:11 +1100	perf(release): join parallel lidar and inference within capture deadline
+309334ed82ca03584bd69afb9b3152c0d8cc8715	2026-10-31 17:53:10 +1100	perf(release): prune disjoint corridor bounds and warm lidar safely
+5ff9f8af770c0f99e48e09f646e729ab5ab1d1a8	2026-10-31 16:34:44 +1100	perf(release): bound lidar projection and raw capture overhead
+d8425ad905eb5808fa24473378c8045173fc2219	2026-10-31 13:30:52 +1100	fix(release): verify optional model hashes and record source revision
+adc7c20570534bb39d8881c96ef84395d5bdd1f1	2026-10-31 13:29:15 +1100	feat(hud): bind parked diagnostics to exported lane reference
+0b9690d382f0d28a7e065006f7421fb72b65f9b8	2026-10-31 13:26:38 +1100	merge: retain diagnostic warmup for PR #101
+4209b204d210e98ea718531925ae440c17340cf5	2026-10-31 13:26:26 +1100	style(runtime): order parked runner imports
+a1ae152ab0ac39e4216092f097dc436ceb0b6a48	2026-10-31 13:26:11 +1100	fix(runtime): discard diagnostic warmup before parked control
+b54579684ffb11848dfc49ccfb23f9f1795f5f7c	2026-10-31 13:25:37 +1100	merge: wire parked release workflow for PR #101
+3dd6b7bacbcfa2b4a86e85e78ec0e787ba9b384d	2026-10-31 13:25:19 +1100	feat(runtime): add parked full-stack release entry point
+7c3c3cb87e5eefbaf2619e018095516bd4008f2b	2026-10-31 13:21:15 +1100	merge: refresh release runtime fixes for PR #101
+1a9cdff060157544759cdd5b6219377ab4b7e53c	2026-10-31 13:21:03 +1100	feat(hud): compose bounded lane and semantic release diagnostics
+020e1f94b0c377669820b1858c1caf95cdfbac63	2026-10-31 13:20:43 +1100	fix(runtime): reset guidance per episode and verify LiDAR dropout
+6ff7756c23d94f265873c5ec78e14ecdd8f6cc05	2026-10-31 13:14:42 +1100	merge: compose runtime dependency for PR #101
+2fe83c7642992b0f2bf8f887cdc49823f1746a2f	2026-10-31 13:14:28 +1100	feat(runtime): compose offline release workflow and bounded observers
+4157411b9f10a03e2a1ef89f78fe9f2172f9ed8d	2026-10-31 12:35:14 +1100	merge: refresh canonical runtime dependencies for PR #101
+48acf71103ecf7b7c3c12cb721bcbbc5e86ede0e	2026-10-31 12:35:13 +1100	merge: refresh canonical runtime dependencies for PR #99
+d49fc698786033e4e3042e0942572df567a4e9ae	2026-10-29 19:56:19 +1100	feat(evaluation): retain live lane replay and measured timing limitations
+31f22bc212916bdd41126b528308c58b06f65327	2026-10-29 19:37:33 +1100	merge: consume validated canonical LiDAR foundation for live evaluation
+f8f2ba0bf00b14a2ef5ba190355fc8d27c835d02	2026-10-29 19:07:57 +1100	chore(admission): refresh reviewed candidate against canonical source
+3af849af2231532cf4e5d5ec8344f92a6de84302	2026-10-29 19:05:57 +1100	merge: refresh reviewed candidate from canonical foundations
+f38d665c3ea132144fb04b6d6e0543ef69270d10	2026-10-28 21:16:31 +1100	fix(evaluation): reject incomplete provenance and bind reviewed observer source
+6cfbaef593d3b16ee3aaae67bfa8567690ad48cf	2026-10-28 21:07:09 +1100	merge(monitor): preserve canonical and lane evidence documentation
+bc7820112b43107b1c40708229ed39753fe45326	2026-10-28 19:27:33 +1100	docs: include retained validation evidence in navigation
+b71e9698c71566d305fb2462358062458d4012b3	2026-10-28 18:57:14 +1100	docs(admission): propose exact lane-monitor source binding for review
+685c0c79c76fae49fde6b8c4d199d882d813a501	2026-10-28 18:47:48 +1100	fix(evaluation): require complete continuous obstacle hold evidence
+f85aec6f0a662409795624f68a8cb34a110dbe73	2026-10-28 18:45:31 +1100	Merge remote-tracking branch 'upstream/main' into codex/phase-j-lane-review
+3d643fce96a8c517b0a54da1e877740420af157a	2026-10-27 20:38:28 +1100	docs: record detector false-positive blocker
+1e863274ab64beecd2120594f38f442514fba340	2026-10-27 20:38:23 +1100	fix: preserve recovery evidence and qualify approach scenes
+e0a804072c1ea07e755153c18952168462d01f95	2026-10-26 19:33:35 +1100	merge(main): sync G1 and scenario baseline into issue41
+897bd126cb098ccc29a9a16f9b06c1052ca13d73	2026-10-25 18:09:07 +1100	fix(issue41): support valid startup and braked detector warmup
+88e4c4313cd72dac890d8a5f52f272042712e81b	2026-10-25 05:21:11 +0000	fix(TEST-22, TEST-05): admit only on capture-to-apply, resume needs a stop, no defaulted evidence
+37dfb9f079d77086fd333292775cb50e9266462e	2026-10-25 04:43:04 +0000	docs: live trial plan and draft PR bodies for issues #42 and #45
+e9f644ae360f65125f108964eb5f1ec4de9218e9	2026-10-25 04:43:04 +0000	docs(RV-08), feat(TEST-17, TEST-05): sensor rig page, cadence control and S3/S4/S5 reporting
+d2ee41fb4a773f6f4cf957ceaeebd2f24f74d1a5	2026-10-25 04:43:04 +0000	feat(RV-06, TEST-22): lane departure monitor, HUD hook and loop-timing profiler
+b1c2871f741ba3ab71c4afefb0efbee4c5646cb0	2026-10-25 08:04:13 +1100	Add first-stop runner guide to documentation index
+16a0bc43e2536c9df7535aa23cce1c4de51d894b	2026-10-25 07:40:27 +1100	Add gated CARLA first-stop evidence runner
+a46019a3de41cdf74942cd88209c74c7bcbc2551	2026-10-25 00:05:43 +1100	Add bounded surface provider and offline integration fault checks
+141085589de298ebed897509c3f08b5b33ade6e7	2026-10-24 23:46:53 +1100	Merge remote-tracking branch 'upstream/main' into feat/41-perception-control-integration
+134df38db9d7e5c2a347e2c591300b134826be66	2026-10-24 23:40:48 +1100	Connect governed control to fixed-route mission lifecycle
+3d3c8b8525d3af681d39d3665da745b2a978d772	2026-10-23 15:45:02 +1100	Add host deadline watchdog and stalled-loop fault tests
+de2645e49a8ee586850b7ad3be30afad355b6115	2026-10-22 22:12:37 +1100	Connect owned RGBD capture to control cycle and run logging
+558fc35c1b8024f09d23bece5e71eeacba4ba1be	2026-10-22 21:52:19 +1100	Link control cycle documentation in Sphinx index
+2b1c69ecdd9cee536a4322508ef828e6e4ffd421	2026-10-22 21:37:18 +1100	Add shared perception-control cycle with fault handling

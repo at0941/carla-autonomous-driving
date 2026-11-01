@@ -40,3 +40,9 @@ Existing scripts/evaluate_scenario_runs.py, scripts/profile_loop_timing.py
 and the attempt register remain the evaluators. There is no admitted complete
 S1–S5 runner; do not call navigation-only S0 or parked full-brake data that result.
 PR101 stays OPEN and technically incomplete; no merge or issue closure is claimed.
+
+```{toctree}
+:hidden:
+
+evidence/phase-j-101/README
+```
