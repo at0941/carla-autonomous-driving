@@ -43,6 +43,7 @@ def evaluate(folder, segmenter, *, topology=None, overlay_output=None):
             )
         )
         observer = LaneDepartureMonitor()
+        label_observer = LaneDepartureMonitor()
         if overlay_output is not None:
             overlay_output.mkdir(parents=True, exist_ok=False)
     totals = np.zeros(4, dtype=np.int64)
@@ -53,7 +54,8 @@ def evaluate(folder, segmenter, *, topology=None, overlay_output=None):
             rgb = np.asarray(image).copy()
             prediction = segmenter.predict(rgb)
         with Image.open(local_file(folder, row["lane"])) as image:
-            counts = confusion(prediction, np.asarray(image))
+            truth_mask = np.asarray(image).copy()
+            counts = confusion(prediction, truth_mask)
         totals += counts
         scenes[row["run_id"]] += counts
         record = dict(sample_id=row["sample_id"], run_id=row["run_id"], **metrics(counts))
@@ -84,6 +86,24 @@ def evaluate(folder, segmenter, *, topology=None, overlay_output=None):
                 now_sim_time_s=row["sim_time_s"],
                 frame_id=row["frame_id"],
             )
+            label_path = extract_ego_path(truth_mask)
+            label_estimate = (
+                None
+                if label_path is None
+                else lane_estimate_from_centerline(
+                    label_path["centerline"],
+                    calibration,
+                    frame_id=row["frame_id"],
+                    sim_time_s=row["sim_time_s"],
+                )
+            )
+            label_report = label_observer.update(
+                label_estimate,
+                None if junction else cte,
+                now_sim_time_s=row["sim_time_s"],
+                frame_id=row["frame_id"],
+            )
+            record["label_mask_observer"] = label_report.as_record()
             record.update(
                 report.as_record(),
                 sequence_id=row["sequence_id"],
