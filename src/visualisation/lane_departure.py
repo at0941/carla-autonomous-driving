@@ -265,6 +265,8 @@ class LaneDepartureMonitor:
         stale. ``map_cte_m`` must be finite or ``None`` (``no_map_cte``).
         """
         _finite("now_sim_time_s", now_sim_time_s)
+        if frame_id is not None and (type(frame_id) is not int or frame_id < 0):
+            raise ValueError("frame_id must be a nonnegative integer")
         reasons = []
         confidence = 0.0
         offset = heading = None
@@ -273,6 +275,8 @@ class LaneDepartureMonitor:
         elif not isinstance(estimate, LaneEstimate):
             raise TypeError("Expected LaneEstimate or None")
         else:
+            if frame_id is not None and estimate.frame_id != frame_id:
+                reasons.append("frame_mismatch")
             confidence = estimate.confidence
             offset, heading = estimate.lateral_offset_m, estimate.heading_rad
             age = now_sim_time_s - estimate.sim_time_s

@@ -200,3 +200,19 @@ def test_hud_lines_and_overlay_do_not_mutate_input():
         draw_departure_overlay(np.zeros((4, 4), dtype=np.uint8), report)
     with pytest.raises(ValueError):
         draw_departure_overlay(image, report, alpha=2.0)
+
+
+def test_explicit_frame_identity_rejects_recent_foreign_estimate():
+    monitor = LaneDepartureMonitor()
+    estimate = LaneEstimate(.1, 0., .9, 10, 1.)
+    report = monitor.update(estimate, .1, now_sim_time_s=1.05, frame_id=11)
+    assert not report.valid
+    assert report.reasons == ("frame_mismatch",)
+    assert report.difference_m is None
+    assert monitor.update(estimate, .1, now_sim_time_s=1.05, frame_id=10).valid
+
+
+@pytest.mark.parametrize("identity", (-1, True, 1.5))
+def test_monitor_rejects_invalid_current_frame_identity(identity):
+    with pytest.raises(ValueError, match="frame_id"):
+        LaneDepartureMonitor().update(None, 0., now_sim_time_s=1., frame_id=identity)
