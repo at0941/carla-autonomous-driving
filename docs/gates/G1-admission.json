@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "decision": "PASS",
-  "publication_state": "PR101_POST_FREEZE_REVIEWED_SOURCE_20261101",
+  "publication_state": "LIVE_WEATHER_SOURCE_REVIEWED_20261101",
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
-  "final_change_review": "Owner-authorised 1 November offline continuation: validate explicit lane diagnostic frame identity, reuse pristine mask scoring and merged #118 foundations. No live lane, S5, normal-stop, clearance or new motion admission.",
+  "final_change_review": "Owner-authorised live pass: explicit CARLA light enum reconstruction and bounded asynchronous cleanup snapshot verification. Frozen mission/model/sensor identities and historical runner variant unchanged; no new motion/clearance admission.",
   "admitted_profile": "stationary_vehicle_g2_only",
   "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
   "frozen_values": {
@@ -79,7 +79,7 @@
         "src/carla_adapter/adapter.py": "251bd4b7cfc532f8b952d4464d0f63f128ba779ecbc74906f90e2cd7dd7e30ac",
         "src/carla_adapter/control_cycle.py": "7e98db06ffbf5a567955906d34d57a52b43f52e34664a874442b800feb26f246",
         "src/carla_adapter/conversions.py": "5124bc7a6111d073ec2189a246ad132c474e5d17d652eec7f7c86b3315dc1690",
-        "src/carla_adapter/dataset_capture.py": "9e3df91b5f3ad07596dbfbb13654eee8e220660b918a4209eb586ce904f83fc9",
+        "src/carla_adapter/dataset_capture.py": "bd44b8b8fce13bfdee8a4bd1c64c82f5e39ddd53110c2c016eee3921d7525007",
         "src/carla_adapter/depth_calibration.py": "e658985d15748abfca46998ca876239beed62704dd0c4dcc68bf8fbc8f0dcdd3",
         "src/carla_adapter/environment_check.py": "50d070c01f71148b159e93f5189bdbf6045585270d28a5b869963c46f778a6b5",
         "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
@@ -95,7 +95,7 @@
         "src/carla_adapter/topology.py": "2777a67403e9e8184e30431dfb0aa318add0b5bd90c9c9e2d86d02844812a372",
         "src/carla_adapter/vehicle.py": "1580fb5124b3bf7fa2d0e46b788e757da6566f17a551bbd24d85a29a23203493",
         "src/carla_adapter/vehicle_geometry.py": "575c7c6f3b0130641b17b2462270a1c2de11707720a3e3cee2ef87b3942b80d1",
-        "src/carla_adapter/weather_experiment.py": "deb309f33b580150ce1b3d7b0e8fcfc48a09b874a8d1c5d79e7a726c137a014a",
+        "src/carla_adapter/weather_experiment.py": "8d9dece6ed194dcdfbcbfaa4da8ae60442896d773ffaf5444ba2d06dbe646863",
         "src/carla_adapter/world.py": "2d844de3e9e8f8cd71023469094891ca4974eb72a008ffb9dc81f036e5561161",
         "src/cloud/__init__.py": "b5907b3e456935e8fc2553ce289f0254eba06df72e0f7bc17e1cb0fa2fb0c99b",
         "src/cloud/server.py": "4e4089ee857b12c24f54ed56370da249e0f7d08822d1efa8ccd308019ea8820d",
@@ -219,7 +219,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "3ee563ca520508af7833afc9f3002c3078ef139be5473ca66e5607a327cd6f17"
+      "scope_sha256": "47d32acdbb92659cce231785275c792d142ae2d4bf102ddaf2ef7485d74af384"
     },
     "issue41_runner": {
       "kind": "issue41_runner",
@@ -352,26 +352,17 @@
     "scope": "Bounded stationary-vehicle experiment authorization, not completed #39/#41 or S1-S5; pedestrian operational range deferred; 3.2 BL-C screen only, 4.9 withdrawn, 5.7 not admitted"
   },
   "inventory_rebind": {
-    "statement": "Source-only candidate rebind; frozen mission/model/sensor and historical issue41 runner unchanged.",
-    "previous_admission_record": "docs/gates/history/G1-admission-before-pr101-post-freeze-20261101.json",
-    "previous_admission_record_sha256": "fc5daf18f1f2554a4316a2b95ec43b63a5ea6653af18c325434b6de8d871569e",
-    "parent_revisions": [
-      "39a43fefb397249a9e814eafd01485a2a53ce565",
-      "b39faed84abdbb8ba2371f2f859fb72d592c7dfb"
-    ],
-    "previous_loader_scope_sha256": "6636f98c2e3cd6456a6055072d1fd870d464ccc34494c61f2b2c0b79d492dc90",
-    "new_loader_scope_sha256": "3ee563ca520508af7833afc9f3002c3078ef139be5473ca66e5607a327cd6f17",
+    "source_revision": "4d0d00e0da211371107bb4be47545901e1dcaf9c",
+    "previous_admission_record": "docs/gates/history/G1-admission-before-live-weather-20261101.json",
+    "previous_admission_record_sha256": "6f8625ed6861e60058ef092c142632021f24195d9ba85c38bdb8088d1ed6afde",
+    "previous_loader_scope_sha256": "3ee563ca520508af7833afc9f3002c3078ef139be5473ca66e5607a327cd6f17",
+    "new_loader_scope_sha256": "47d32acdbb92659cce231785275c792d142ae2d4bf102ddaf2ef7485d74af384",
     "inventory_delta": {
-      "added": [
-        "src/evaluation/perception_replay.py"
-      ],
+      "added": [],
       "removed": [],
       "changed": [
-        "src/autonomy/hybrid_detector.py",
         "src/carla_adapter/dataset_capture.py",
-        "src/carla_adapter/weather_experiment.py",
-        "src/evaluation/weather.py",
-        "src/visualisation/lane_departure.py"
+        "src/carla_adapter/weather_experiment.py"
       ]
     }
   }
