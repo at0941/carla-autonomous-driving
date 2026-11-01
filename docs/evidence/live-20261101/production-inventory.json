@@ -32,7 +32,7 @@
   "src/carla_adapter/adapter.py": "251bd4b7cfc532f8b952d4464d0f63f128ba779ecbc74906f90e2cd7dd7e30ac",
   "src/carla_adapter/control_cycle.py": "7e98db06ffbf5a567955906d34d57a52b43f52e34664a874442b800feb26f246",
   "src/carla_adapter/conversions.py": "5124bc7a6111d073ec2189a246ad132c474e5d17d652eec7f7c86b3315dc1690",
-  "src/carla_adapter/dataset_capture.py": "bd44b8b8fce13bfdee8a4bd1c64c82f5e39ddd53110c2c016eee3921d7525007",
+  "src/carla_adapter/dataset_capture.py": "5e7c2d41ff434e0fa3fc0514f6a7006f8813b4df7ef8a6a3974b5ad7c85ae07f",
   "src/carla_adapter/depth_calibration.py": "e658985d15748abfca46998ca876239beed62704dd0c4dcc68bf8fbc8f0dcdd3",
   "src/carla_adapter/environment_check.py": "50d070c01f71148b159e93f5189bdbf6045585270d28a5b869963c46f778a6b5",
   "src/carla_adapter/first_stop_runner.py": "3651bd75ac3b496f708662b2e1dd370e4bf60968cca64427cd454d4e53056d43",
