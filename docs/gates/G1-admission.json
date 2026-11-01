@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "decision": "PASS",
-  "publication_state": "LIVE_WEATHER_SOURCE_REVIEWED_20261101",
+  "publication_state": "LIVE_REPLAY_POLICY_SOURCE_REVIEWED_20261101",
   "review_process": "Issue38 designated reviewer/owner; final bytes published for team review; later objections tracked separately, not unanimous individual sign-off",
   "review_process_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6395116981",
   "scope_evidence_acknowledgement_url": "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7/issues/38#issuecomment-6394910845",
-  "final_change_review": "Owner-authorised live pass: explicit CARLA light enum reconstruction and bounded asynchronous cleanup snapshot verification. Frozen mission/model/sensor identities and historical runner variant unchanged; no new motion/clearance admission. Correct early-snapshot ownership cleanup; no cached is_alive gate before explicit destruction.",
+  "final_change_review": "Retained-prediction evaluation now uses admitted tracking and 25m depth policies. No detector inference, mission/model/sensor or historical runner changes. No motion or clearance acceptance.",
   "admitted_profile": "stationary_vehicle_g2_only",
   "operational_scope": "Stationary-vehicle obstacle profile for the G2 stationary-car baseline only; pedestrian operational first-admission range unestablished/deferred.",
   "frozen_values": {
@@ -109,7 +109,7 @@
         "src/evaluation/loop_timing.py": "e141097b6787a8b73f2195afbf7d8562d0ede4cf4feb688b785c0fb97b6b18e6",
         "src/evaluation/masking.py": "dcee1e3b5db83ff114a4675008a7aa4731e34d0608f2afcfdb80c9574f53f7af",
         "src/evaluation/metrics.py": "4a79758bc757b4cbfcd7fdae7c0331adb3af743c605100a86c44d31f17a93ac3",
-        "src/evaluation/perception_replay.py": "a0531ed36c91e99f414b2e737cc6ebf648d73b5d986958cb06f162191bd6a873",
+        "src/evaluation/perception_replay.py": "8253c703da3d80b9221f05293f8b9399a823f63f088a3cdbea46d171c5ba3231",
         "src/evaluation/run_log.py": "acaf970aa61b1789306a133e2c3deab56bd56274163769bb9a182e4a846fbb0b",
         "src/evaluation/s0_metrics.py": "ed498f9227fee68003edb93d06943c6e23a53451733a566bc70a5c325c697541",
         "src/evaluation/scenario_events.py": "672851c760b0b15c35b53071629bd86d18e9b45d04e28e9aad61e911084f8cdf",
@@ -219,7 +219,7 @@
         "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
         "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f"
       },
-      "scope_sha256": "2c03f00a605b498941e366822d4b6171e91db167a02dc2f4e485fbd48610078b"
+      "scope_sha256": "f6c0e2cf69ead2e38d2bc5f1cf85379337697ea7d59910f286349115d5af4e5a"
     },
     "issue41_runner": {
       "kind": "issue41_runner",
@@ -352,16 +352,16 @@
     "scope": "Bounded stationary-vehicle experiment authorization, not completed #39/#41 or S1-S5; pedestrian operational range deferred; 3.2 BL-C screen only, 4.9 withdrawn, 5.7 not admitted"
   },
   "inventory_rebind": {
-    "source_revision": "856b0b1850c2242f63907ebe4611e70c1d7a0ef2",
-    "previous_admission_record": "docs/gates/history/G1-admission-before-live-early-cleanup-20261101.json",
-    "previous_admission_record_sha256": "7a0850175a79a01ae206f4150a92a9d70b9c09f0f6549164b18b1ace9b980c19",
-    "previous_loader_scope_sha256": "47d32acdbb92659cce231785275c792d142ae2d4bf102ddaf2ef7485d74af384",
-    "new_loader_scope_sha256": "2c03f00a605b498941e366822d4b6171e91db167a02dc2f4e485fbd48610078b",
+    "source_revision": "3aa3ee876d42022c21a2ab90cc6c8f9a24f71dc3",
+    "previous_admission_record": "docs/gates/history/G1-admission-candidate-before-live-replay-policy-20261101.json",
+    "previous_admission_record_sha256": "b0786e02c2653152f5fc7f9353a861a67ad4f82140ec5aa1d01ff6b1d7b8947f",
+    "previous_loader_scope_sha256": "2c03f00a605b498941e366822d4b6171e91db167a02dc2f4e485fbd48610078b",
+    "new_loader_scope_sha256": "f6c0e2cf69ead2e38d2bc5f1cf85379337697ea7d59910f286349115d5af4e5a",
     "inventory_delta": {
       "added": [],
       "removed": [],
       "changed": [
-        "src/carla_adapter/dataset_capture.py"
+        "src/evaluation/perception_replay.py"
       ]
     }
   }
