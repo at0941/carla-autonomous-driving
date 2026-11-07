@@ -501,5 +501,16 @@
     "case": "turn",
     "seed": 5308,
     "map": "Town03"
+  },
+  "turn-attempt02": {
+    "status": "INTERRUPTED_SIMULATOR_CRASH",
+    "runner_exit": -15,
+    "settings_restored": null,
+    "error": "Operator reported CARLA LowLevelFatalError during Town03 map load; client stopped before restart.",
+    "qualification_evidence": false,
+    "revision": "ff9b8c11850efb6e6229fa05cf3a2b9a60de0f3c",
+    "case": "turn",
+    "seed": 5308,
+    "map": "Town03"
   }
 }
