@@ -448,3 +448,20 @@ presentation.
 ## Baseline batch implementation and validation
 
 See [the batch execution guide](docs/batch35_baseline.md), [35-task acceptance record](docs/batch35_tasks.md), and [lane training guide](docs/batch35_training.md). Live acceptance remains pending until measured evidence and review are complete.
+
+## Mapless extension
+
+From the repository root, install the offline test and documentation extras
+with `python -m pip install -e ".[test,docs]"` and run
+`python -m pytest -m "not carla"`. The test extra supplies FastAPI and HTTPX
+for the inference-service tests.
+
+For live runs, use a matching CARLA 0.9.16 server and client. Install the client
+with `python -m pip install -e ".[carla]"` or use the matching CARLA wheel.
+On Windows, `scripts/setup_group7_pc.ps1` configures the existing checkout.
+See the [mapless run commands](docs/mapless_autonomy.md#running-from-a-checkout)
+for the model assets and scenario options.
+
+The mapless merge changes the inventory pinned by the historical G1 admission
+record. On this integration revision the frozen G1 loader rejects the inventory.
+The historical admitted checkout remains the source for reproducing that release.

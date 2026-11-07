@@ -800,14 +800,18 @@ class TrafficLightApproachHUD:
         v = hsv[:,:,2]
         mask = ((hsv[:,:,1]>=70) & (v>=max(100,.90*float(v.max())))).astype(np.uint8)
         n, labels, stats, _ = cv2.connectedComponentsWithStats(mask,connectivity=8)
-        if n<=1: return reject("no_illuminated_component")
+        if n<=1:
+            return reject("no_illuminated_component")
         order = sorted(range(1,n),key=lambda i:stats[i,4],reverse=True)
         i = order[0]
         x,y,cw,ch,area = map(int,stats[i])
         info["component"] = (x,y,cw,ch,area)
-        if area<2: return reject("component_area")
-        if ch>.45*h: return reject("component_height")
-        if not .5 <= cw/ch <= 2: return reject("component_aspect")
+        if area<2:
+            return reject("component_area")
+        if ch>.45*h:
+            return reject("component_height")
+        if not .5 <= cw/ch <= 2:
+            return reject("component_aspect")
         # Targeted exception: tiny YOLO boxes quantise a lower/right lamp
         # fringe onto their boundary. Keep top/left rejection and require
         # at least the existing two-pixel evidence INSIDE the crop border.
@@ -817,7 +821,8 @@ class TrafficLightApproachHUD:
         small_edge = (edge and w<=8 and h<=20 and x>0 and y>0
                       and interior>=2)
         info["small_edge"] = small_edge
-        if edge and not small_edge: return reject("component_crop_edge")
+        if edge and not small_edge:
+            return reject("component_crop_edge")
         if len(order)>1 and area<1.5*stats[order[1],4]:
             return reject("component_dominance")
         fill = float(area)/(cw*ch)
@@ -826,7 +831,8 @@ class TrafficLightApproachHUD:
         ring = surround[surround_labels!=i]
         contrast = (float(v[labels==i].mean())-float(ring.mean()))/255 if ring.size else 0
         info["contrast"] = round(contrast,3)
-        if contrast<=0: return reject("component_contrast")
+        if contrast<=0:
+            return reject("component_contrast")
         info["quality"] = fill*contrast*min(cw,ch)/max(cw,ch)
         return info
 
@@ -841,14 +847,17 @@ class TrafficLightApproachHUD:
                                  for r in records))
         changed = signature != getattr(self,"_diag_signature",None)
         elapsed = now-getattr(self,"_diag_time",-float("inf"))
-        if elapsed<1.0 or (not changed and elapsed<3.0): return
+        if elapsed<1.0 or (not changed and elapsed<3.0):
+            return
         self._diag_time, self._diag_signature = now, signature
         if not records:
             print(f"TL DETECTING stage={stage} candidates=0 frame={frame_number}",flush=True)
         for track,info,count,conf,match in records:
             reason = info["reason"]
-            if stage!="acquisition": reason=stage
-            elif reason=="ok" and count<self.ACQUIRE_FRAMES: reason="persistence"
+            if stage!="acquisition":
+                reason=stage
+            elif reason=="ok" and count<self.ACQUIRE_FRAMES:
+                reason="persistence"
             status = "ACCEPTABLE" if reason=="ok" else f"REJECT={reason}"
             print(f"TL CANDIDATE frame={frame_number} track={track} conf={conf:.2f} "
                   f"box={info['box']} size={info['width']}x{info['height']} "
@@ -862,10 +871,12 @@ class TrafficLightApproachHUD:
         records = []
         used = set()
         for d in detections:
-            if d.class_name != "traffic light": continue
+            if d.class_name != "traffic light":
+                continue
             track = getattr(d,"track_id",None)
             info = self.face_evidence(frame,d)
-            if d.confidence < .20: info["reason"] = "confidence"
+            if d.confidence < .20:
+                info["reason"] = "confidence"
             quality = info["quality"]
             if info["reason"]!="ok":
                 records.append((track,info,0,float(d.confidence),"not_evaluated"))
@@ -878,14 +889,16 @@ class TrafficLightApproachHUD:
                     continue
                 pb, pt, count = previous
                 if track is not None and pt is not None:
-                    if track == pt: distances.append((0,j))
+                    if track == pt:
+                        distances.append((0,j))
                     match_probes.append(f"ids={track}/{pt}")
                     continue
                 distance = math.hypot((box[0]+box[2]-pb[0]-pb[2])*.5,
                                       (box[1]+box[3]-pb[1]-pb[3])*.5)
                 gate = max(12,min(60,.75*math.hypot(pb[2]-pb[0],pb[3]-pb[1])))
                 match_probes.append(f"distance={distance:.1f}/gate={gate:.1f}")
-                if distance <= gate: distances.append((distance,j))
+                if distance <= gate:
+                    distances.append((distance,j))
             distances.sort()
             match = None
             if distances and (len(distances)==1 or distances[1][0]>max(
@@ -903,12 +916,14 @@ class TrafficLightApproachHUD:
             count = 1 if match is None else self.proposals[match][2]+1
             records.append((track,info,count,float(d.confidence),
                             match_reason+" probes="+str(match_probes)))
-            if match is not None: used.add(match)
+            if match is not None:
+                used.add(match)
             proposals.append((box,track,count,d,quality))
         self.diagnose_candidates(records,frame_number)
         self.proposals = [item[:3] for item in proposals]
         stable = [item for item in proposals if item[2]>=self.ACQUIRE_FRAMES]
-        if not stable: return None
+        if not stable:
+            return None
         # Face quality first, forward proximity second; never rank by hue.
         best = max(stable,key=lambda item:(item[4],
             -abs((item[0][0]+item[0][2])*.5-frame.shape[1]*.5)))
@@ -949,7 +964,8 @@ class TrafficLightApproachHUD:
                     self.new_approach()
                 return
             selected = self.stable_candidate(detections,frame,frame_number)
-            if selected is None: return
+            if selected is None:
+                return
             self.proposals = []
             # Source persistence precedes colour confirmation.
             self.lock.update([selected],frame,frame_number,classifier)

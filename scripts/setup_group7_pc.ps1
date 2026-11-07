@@ -7,9 +7,7 @@
   1. Machine check: GPU, free disk, Python 3.12, git and git-lfs.
   2. Finds CARLA 0.9.16 (CarlaUE4.exe) and its Python 3.12 wheel. If CARLA is missing,
      it says so and carries on.
-  3. Clones the team repo (remote "origin") if it isn't there already, adds the
-     private repo (remote "private"), checks out feature/mapless-autonomy and pulls
-     the LFS weights.
+  3. Uses this checkout and pulls LFS weights from its configured remote.
   4. Creates .venv with Python 3.12, then runs setup_environment.py:
      - the project (editable, test and docs extras);
      - torch with CUDA;
@@ -23,22 +21,18 @@
   Safe to re-run: steps that are already done are skipped.
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\setup_group7_pc.ps1"
+  powershell -ExecutionPolicy Bypass -File scripts\setup_group7_pc.ps1
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\setup_group7_pc.ps1 -CarlaRoot "C:\Users\me\CARLA_0.9.16"
 #>
 param(
-    [string]$Root = "$HOME\Desktop",
     [string]$CarlaRoot = "",
     [string]$CudaTag = "cu128",
     [switch]$SkipTests
 )
 # Native tools (git, py) write progress to stderr; check exit codes instead of stopping on it.
 $ErrorActionPreference = "Continue"
-$TeamUrl = "https://github.com/USYD-ELEC5308/26-S2-Assignment2-Group7.git"
-$PrivateUrl = "https://github.com/kkaaman/kkaaman-elec5308-a2-mo.git"
-$Branch = "feature/mapless-autonomy"
-$Repo = Join-Path $Root "26-S2-Assignment2-Group7"
+$Repo = Split-Path -Parent $PSScriptRoot
 $Report = New-Object System.Collections.Generic.List[string]
 
 function Step([string]$Text) { Write-Host "`n== $Text ==" -ForegroundColor Cyan }
@@ -55,7 +49,7 @@ if (Have "nvidia-smi") {
 } else {
     Problem "nvidia-smi not found: no NVIDIA driver on PATH. CARLA and CUDA torch need one."
 }
-$drive = Get-PSDrive -Name ($Root.Substring(0, 1))
+$drive = Get-PSDrive -Name ((Get-Item -LiteralPath $Repo).PSDrive.Name)
 Note ("Free space on {0}: {1:N0} GB" -f $drive.Name, ($drive.Free / 1GB))
 if ($drive.Free -lt 40GB) { Problem "Less than 40 GB free. CARLA needs about 20 GB, and captures need more." }
 if (-not (Have "py")) { throw "The Python launcher 'py' is missing. Install Python 3.12 (user install, no admin) and re-run." }
@@ -90,39 +84,15 @@ if ($CarlaRoot -and (Test-Path -LiteralPath (Join-Path $CarlaRoot "CarlaUE4.exe"
 
 # 3. Repository ---------------------------------------------------------------------
 Step "3. Repository"
-if (-not (Test-Path -LiteralPath (Join-Path $Repo ".git"))) {
-    Note "Cloning team repo into $Repo (a browser sign-in may appear)"
-    git clone $TeamUrl $Repo
-    if ($LASTEXITCODE -ne 0) { throw "Clone failed. Sign in to GitHub as kkaaman and re-run." }
-} else {
-    Note "Repo exists: $Repo"
-}
 Push-Location $Repo
 try {
-    git config user.name "kkaaman"
-    git config user.email "judehcrabs12@gmail.com"
-    $remotes = git remote
-    if ($remotes -notcontains "private") { git remote add private $PrivateUrl; Note "Added remote 'private'" }
-    git fetch origin --quiet
-    git fetch private --quiet
-    if ($LASTEXITCODE -ne 0) { throw "Fetch from the private repo failed. Check the GitHub sign-in." }
-    $dirty = git status --porcelain
-    $current = git branch --show-current
-    if ($current -ne $Branch) {
-        if ($dirty) { throw "Uncommitted changes on $current; commit or stash them before switching to $Branch." }
-        $local = git branch --list $Branch
-        if ($local) { git switch $Branch } else { git switch -c $Branch --track "private/$Branch" }
-    }
-    $behind = git rev-list --count "HEAD..private/$Branch"
-    if ([int]$behind -gt 0) {
-        if ($dirty) { Problem "Branch is $behind commit(s) behind private/$Branch, but has local changes; not pulling." }
-        else { git merge --ff-only "private/$Branch"; Note "Fast-forwarded $behind commit(s)" }
-    }
+    git rev-parse --show-toplevel | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "Run this script from a Git checkout." }
     Note "Branch: $(git branch --show-current) at $(git log -1 --format='%h %s')"
     if ($HasLfs) {
         git lfs install --local | Out-Null
-        git lfs pull private
-        if ($LASTEXITCODE -ne 0) { git lfs pull origin }
+        git lfs pull
+        if ($LASTEXITCODE -ne 0) { Problem "LFS pull failed from the configured remote." }
         $pointers = git lfs ls-files | Where-Object { $_ -match " - " }
         if ($pointers) { Problem "Some LFS files are still pointers: $($pointers -join '; ')" } else { Note "LFS weights present" }
     }
@@ -164,5 +134,5 @@ Write-Host @"
 Next:
   1. Start CARLA:   & "$carlaExe"     (wait for the city view)
   2. In the repo:   cd "$Repo"; .\.venv\Scripts\Activate.ps1
-  3. Rig check:     python scripts\check_sensor_rig.py --output "$HOME\Documents\Group7_runs\rigcheck_v1_$(Get-Date -Format yyyyMMdd_HHmm)"
+  3. Rig check:     python scripts\check_sensor_rig.py --output "$HOME\Documents\Group7_runs\rigcheck_v2_$(Get-Date -Format yyyyMMdd_HHmm)"
 "@

@@ -135,6 +135,10 @@ ignore = ["E501"]
 "scripts/baseline35_run_scenario.py" = ["TID251"]
 "scripts/run_mapless_drive.py" = ["TID251"]
 "scripts/run_mapless_stack.py" = ["TID251"]
+
+# Standalone live CARLA presentation entry points.
+"scripts/presentation_demo/FROZEN_PERFECT_stop_sign_runner_3000.py" = ["TID251"]
+"scripts/presentation_demo/colour_candidate_clean_green_viewer_3000.py" = ["TID251"]
 "scripts/find_showcase_routes.py" = ["TID251"]
 "scripts/find_loop_routes.py" = ["TID251"]
 "scripts/rescore_mission.py" = ["TID251"]  # re-scores the adapter's own mission reports

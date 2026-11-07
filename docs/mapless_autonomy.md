@@ -1,5 +1,41 @@
 # Mapless autonomy: rig, mapless driver, turns and the G2/G3 stack
 
+## Running from a checkout
+
+Run from the repository root after installing the package and matching CARLA
+0.9.16 client. Start CARLA separately. The examples use localhost port 2000.
+Use `--host` and `--port` to match your server, and choose a new output
+directory for each run. The mission and calibration data are relative to
+the checkout.
+
+The default mapless drive and constant-segmenter stack use committed inputs.
+The showcase needs the separately trained **light_v1** checkpoint. Obtain the
+same checkpoint from the team and verify its hash against the intended run
+manifest before making comparisons. The commands assume it is available at
+`models/light_v1.pt`. An optional learned road segmenter likewise needs a
+separate checkpoint passed with `--segmenter`. The RL cruise advisor has a
+committed policy.
+
+```console
+python scripts/run_mapless_drive.py --map Town10HD_Opt --scenario straight --output runs/mapless-straight
+python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --acceptance S0 --admission B --output runs/mapless-mission
+python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --acceptance S3 --seed 5308 --admission B --speed 3 --semantic off --mission-actor crossing_pedestrian --actor-param brake_at_m=70 --lights scripted --red-junctions 468 --light-classifier models/light_v1.pt --light-scale 2.2 --output runs/mapless-showcase
+python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario crossing_pedestrian --admission B --output runs/mapless-pedestrian
+python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --acceptance S4 --admission B --overtake --output runs/mapless-overtake
+python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario parallel_park --park-gap-m 10 --admission B --output runs/mapless-parking
+python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --admission B --cruise-policy models/cruise_rl_final45_5308.npz --output runs/mapless-rl
+```
+
+The showcase command exercises scripted red-light handling and the crossing
+walker. To try rain, add `--weather moderate_rain` and a new `--output` to
+that command. The weather preset changes camera conditions while leaving
+grip and range sensors at the harness defaults. The overtake command tries
+a stopped-vehicle pass where the same-direction lane is available. The
+oncoming-lane experiment requires the additional `--overtake-oncoming`
+switch. The RL policy advises the cruise target and the existing safety
+caps still apply.
+
+
 Branch `feature/mapless-autonomy`, built from `feature/shadow-localisation`. This is an
 extension: the frozen baseline is unchanged. The sections below the status table are
 the working record, oldest first; the table is the current state.
