@@ -17,7 +17,9 @@ same checkpoint from the team and verify its hash against the intended run
 manifest before making comparisons. The commands assume it is available at
 `models/light_v1.pt`. An optional learned road segmenter likewise needs a
 separate checkpoint passed with `--segmenter`. The RL cruise advisor has a
-committed policy.
+committed policy and can run it with the base install. To train a new
+policy or run the optional training smoke test, install
+`python -m pip install -e ".[test,rl-training]"`.
 
 ```console
 python scripts/run_mapless_drive.py --map Town10HD_Opt --scenario straight --output runs/mapless-straight

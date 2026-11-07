@@ -26,6 +26,7 @@ test = [
     "ruff",
     "fastapi==0.115.0",
     "httpx>=0.27",
+    "gymnasium",
 ]
 docs = [
     "sphinx",
@@ -41,6 +42,7 @@ server = [
 training = [
     "pandas",
 ]
+rl-training = ["gymnasium", "stable-baselines3"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
