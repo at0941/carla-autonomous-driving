@@ -7,11 +7,10 @@ from pathlib import Path
 
 import carla
 import cv2
-from traffic_light_color_candidate import classify_traffic_light_color
 import numpy as np
+from traffic_light_color_candidate import classify_traffic_light_color
 
 import demo_combined_perception as demo
-
 
 HOST = "172.28.176.1"
 PORT = 3000
