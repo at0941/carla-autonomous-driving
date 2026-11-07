@@ -96,6 +96,8 @@ demonstration for the autonomous perception and navigation library.
    shadow_localisation
    evidence/TEST-03-a1-route-estimate/README
    mapless_autonomy
+   final_submission
+   evidence/final-submission/README
    evidence/TEST-13/README
    evidence/E3-wayfinder/README
    remote_inference

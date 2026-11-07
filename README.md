@@ -465,3 +465,9 @@ for the model assets and scenario options.
 The mapless merge changes the inventory pinned by the historical G1 admission
 record. On this integration revision the frozen G1 loader rejects the inventory.
 The historical admitted checkout remains the source for reproducing that release.
+
+## Assignment 2 submission candidate
+
+Use the [marker setup and runtime guide](docs/final_submission.md) for the
+integrated mapless system. The [final evidence index](docs/evidence/final-submission/README.md)
+records its separate offline identity and live qualification status.
