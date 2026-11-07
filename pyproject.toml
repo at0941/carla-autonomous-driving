@@ -137,6 +137,7 @@ ignore = ["E501"]
 "scripts/baseline35_run_scenario.py" = ["TID251"]
 "scripts/run_mapless_drive.py" = ["TID251"]
 "scripts/run_mapless_stack.py" = ["TID251"]
+"scripts/run_final_carla.py" = ["TID251"]
 
 # Standalone live CARLA presentation entry points.
 "scripts/presentation_demo/FROZEN_PERFECT_stop_sign_runner_3000.py" = ["TID251"]

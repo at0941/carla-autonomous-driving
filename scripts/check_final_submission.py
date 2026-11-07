@@ -15,6 +15,8 @@ BOUND_FILES = (
     "models/cruise_rl_final45_5308.npz",
     "pyproject.toml",
     "scripts/check_final_submission.py",
+    "scripts/run_final_carla.py",
+    "scripts/run_submission_tests.py",
     "scripts/run_mapless_drive.py",
     "scripts/run_mapless_stack.py",
 )
