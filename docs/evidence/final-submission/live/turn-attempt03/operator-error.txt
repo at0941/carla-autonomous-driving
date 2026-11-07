@@ -1,0 +1,4 @@
+Operator-reported Windows CARLA error on the stable-profile retry:
+LowLevelFatalError
+Shader Compilation failures are Fatal.
+The run was interrupted before any scenario result.

@@ -1,6 +1,7 @@
 # Final submission evidence index
 
-**BLOCKED.** Live qualification is incomplete. The integrated candidate's
+**BLOCKED BY CARLA SHADER/RENDERER INSTABILITY.** Live qualification is
+incomplete. The light checkpoint is also unavailable. The integrated candidate's
 [admission record](admission.json) binds 273 files for offline identity.
 Its source-bearing revision is `866e6dedd637641f9a6d28eef999eb89a89d7bdb`.
 Subsequent documentation and evidence commits leave the bound inventory
@@ -15,12 +16,13 @@ manifest and result, plus the console, report, route and compressed
 per-tick log when produced. Decompress `drive_log.jsonl.gz` to recover the
 original JSONL bytes.
 
-These attempts used revision `a7d8445d0d8efe7944d7fa252e6af29f6a95a334`,
+The initial attempts used revision `a7d8445d0d8efe7944d7fa252e6af29f6a95a334`,
 seed 5308, Python 3.12.11, and CARLA 0.9.16 where connected. The Windows
 server launch profile was DX12, windowed 640×360, Low quality, no sound,
 normal rendering, RPC port 3000. The first basic attempt overlapped the
 offline suite. Subsequent driving attempts used `OMP_NUM_THREADS=1`,
-`OPENBLAS_NUM_THREADS=1`, and `MKL_NUM_THREADS=1`.
+`OPENBLAS_NUM_THREADS=1`, and `MKL_NUM_THREADS=1`. Each retry's manifest gives its exact checkout
+revision and the same bound runtime inventory.
 
 | Case | Result and scope |
 | --- | --- |
@@ -31,7 +33,13 @@ offline suite. Subsequent driving attempts used `OMP_NUM_THREADS=1`,
 | [Parallel parking](live/parking-attempt01/drive_report.json) | **MEASURED_PASS**, 10 m configured gap, 9.25 m detected slot, final front/rear clearance **2.71/2.45 m**, lateral error magnitude **0.11 m**, heading error **0.1°**, zero collisions and settings restored. |
 | [RL cruise advisor](live/rl-attempt01/drive_report.json) | **319** decisions (22 at 3 m/s and 297 at 4 m/s), peak **3.998 m/s**, goal reached. At **36.25 s**, the 2.822 m/s target matched the 2.82 m/s sight cap and was below the advisor actions used. **MEASURED_PASS_OVER_BUDGET**, step p95 **58.763 ms**. |
 | [Moderate rain showcase](live/rain-attempt01/result.json) | **BLOCKED_MISSING_MODEL**. The live rain run was not started. |
-| [Town03 left turn](live/turn-attempt01/console.log) | Map load timed out after 300 s. No drive report. |
+| Town03 left turn | The [first attempt](live/turn-attempt01/console.log) timed out during map load after 300 s. The [second](live/turn-attempt02/result.json) was interrupted by an operator-reported fatal crash. After a full restart on the stable profile, the [world preflight](live/turn-attempt03/world-preflight.txt) passed. The [third attempt](live/turn-attempt03/result.json) then stopped during Town03 map load after an [operator-reported shader compilation fatal error](live/turn-attempt03/operator-error.txt). None produced a drive report. |
+
+Further live validation stopped after the shader crash. The unfinished
+Town03 turn, baseline timing retry, and further pedestrian HOLD and
+timing qualification are **BLOCKED BY CARLA SHADER/RENDERER INSTABILITY**.
+The traffic-light and rain cases additionally require the missing checkpoint.
+Interrupted attempts are failure records.
 
 The default timing gate allows at most 5% of steps above 50 ms. The
 over-budget outcomes above retain that classification. The current

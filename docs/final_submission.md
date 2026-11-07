@@ -1,6 +1,8 @@
 # Assignment 2 final submission candidate
 
-**Qualification pending.** This page identifies the integrated runtime and how
+**Live qualification blocked.** CARLA encountered a fatal shader
+compilation error on the stable-profile retry. The light/rain showcase
+also lacks the exact checkpoint. This page identifies the integrated runtime and how
 to reproduce it. Live results belong in the
 [final evidence index](evidence/final-submission/README.md). The
 [historical G1 admission](gates/G1-admission.json) belongs to the frozen
@@ -11,9 +13,13 @@ are presentation helpers with older machine-specific inputs.
 
 Allow about 15 minutes after installing CARLA and obtaining the Python wheels.
 The initial package downloads and map load may take longer. From a fresh
-checkout of the submission branch, use Python 3.12.
+checkout of the submission branch, use Python 3.12. Substitute your
+submission repository URL for `SUBMISSION_REPOSITORY_URL` in the clone
+command.
 
 ```bash
+git clone --branch integration/pr-128-mapless-autonomy SUBMISSION_REPOSITORY_URL assignment2
+cd assignment2
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test,docs,carla]'

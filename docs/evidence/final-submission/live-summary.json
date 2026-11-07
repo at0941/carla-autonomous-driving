@@ -512,5 +512,16 @@
     "case": "turn",
     "seed": 5308,
     "map": "Town03"
+  },
+  "turn-attempt03": {
+    "status": "BLOCKED_BY_CARLA_SHADER_RENDERER_INSTABILITY",
+    "runner_exit": -15,
+    "settings_restored": null,
+    "error": "Operator reported LowLevelFatalError: Shader Compilation failures are Fatal. Client stopped during Town03 map load.",
+    "qualification_evidence": false,
+    "revision": "bdb1b178d776a39e65848ef9f8f67f96fe45a18a",
+    "case": "turn",
+    "seed": 5308,
+    "map": "Town03"
   }
 }
