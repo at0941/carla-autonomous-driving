@@ -25,7 +25,7 @@ python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --acce
 python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --acceptance S3 --seed 5308 --admission B --speed 3 --semantic off --mission-actor crossing_pedestrian --actor-param brake_at_m=70 --lights scripted --red-junctions 468 --light-classifier models/light_v1.pt --light-scale 2.2 --output runs/mapless-showcase
 python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario crossing_pedestrian --admission B --output runs/mapless-pedestrian
 python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --acceptance S4 --admission B --overtake --output runs/mapless-overtake
-python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario parallel_park --park-gap-m 10 --admission B --output runs/mapless-parking
+python scripts/run_mapless_drive.py --map Town10HD_Opt --scenario parallel_park --park-gap-m 10 --output runs/mapless-parking
 python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --admission B --speed 4 --cruise-policy models/cruise_rl_final45_5308.npz --output runs/mapless-rl
 ```
 
