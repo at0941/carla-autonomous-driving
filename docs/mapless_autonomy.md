@@ -6,7 +6,10 @@ Run from the repository root after installing the package and matching CARLA
 0.9.16 client. Start CARLA separately. The examples use localhost port 2000.
 Use `--host` and `--port` to match your server, and choose a new output
 directory for each run. The mission and calibration data are relative to
-the checkout.
+the checkout. Use an isolated simulator instance for this harness. It sets
+the weather and can freeze or script lights, so restart the server before
+reusing it for a different demo. For longer missions, increase the
+150-second simulation limit with `--max-s`.
 
 The default mapless drive and constant-segmenter stack use committed inputs.
 The showcase needs the separately trained **light_v1** checkpoint. Obtain the
@@ -23,7 +26,7 @@ python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --acce
 python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario crossing_pedestrian --admission B --output runs/mapless-pedestrian
 python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --acceptance S4 --admission B --overtake --output runs/mapless-overtake
 python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario parallel_park --park-gap-m 10 --admission B --output runs/mapless-parking
-python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --admission B --cruise-policy models/cruise_rl_final45_5308.npz --output runs/mapless-rl
+python scripts/run_mapless_stack.py --map Town10HD_Opt --scenario mission --admission B --speed 4 --cruise-policy models/cruise_rl_final45_5308.npz --output runs/mapless-rl
 ```
 
 The showcase command exercises scripted red-light handling and the crossing
