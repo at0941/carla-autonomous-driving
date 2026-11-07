@@ -118,7 +118,7 @@ def main():
     parser.add_argument(
         "--criteria",
         type=Path,
-        default=Path(__file__).resolve().parents[2] / "tests/fixtures/acceptance_definitions.json",
+        default=Path(__file__).resolve().parents[2] / "tests/fixtures/batch35_acceptance_definitions.json",
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--navigation-only", action="store_true")

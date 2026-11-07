@@ -145,7 +145,7 @@ def replay(folder, manifest, rows, detector, convention, *, fault=None):
                 batch = detector.detect(frame)
         associated = associate(frame, batch)
         tracked = tracker.update(associated.footprints, batch.metadata)
-        estimates = estimate_batch_depth(frame, batch)
+        estimates = estimate_batch_depth(frame, batch, foreground=True)
         confirmed = {o.track_id for o in tracked if o.confirmed and o.observed_this_frame}
         predictions = []
         for d, z in zip(batch.detections, estimates):

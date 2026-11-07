@@ -54,11 +54,12 @@ class DepthEstimate:
     usable_for_clearance: bool = False
 
 
-def estimate_box_depth(depth_m, box, calibration, policy=None):
+def estimate_box_depth(depth_m, box, calibration, policy=None, *, foreground=False):
     """Use a central ROI; invalid data returns unknown, never clear space.
 
     Input must already be convention-validated axial depth. A supported surface
-    point is not the obstacle centre or its complete extent.
+    point is not the obstacle centre or its complete extent. Batch 35 opts in
+    to ground filtering and foreground selection with foreground=True.
     """
     policy = policy or DepthPolicy()
     box = canonical_box(box)
@@ -71,11 +72,17 @@ def estimate_box_depth(depth_m, box, calibration, policy=None):
         return DepthEstimate(False, "empty_roi")
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     dx, dy = (x1 - x0) * policy.inner_fraction / 2, (y1 - y0) * policy.inner_fraction / 2
-    r0, c0 = max(0, math.ceil(cy - dy - 0.5)), max(0, math.ceil(cx - dx - 0.5))
-    roi = depth_m[
-        r0 : min(h, math.floor(cy + dy - 0.5) + 1),
-        c0 : min(w, math.floor(cx + dx - 0.5) + 1),
-    ]
+    if foreground:
+        r0, c0 = max(0, math.ceil(cy - dy - 0.5)), max(0, math.ceil(cx - dx - 0.5))
+        roi = depth_m[
+            r0 : min(h, math.floor(cy + dy - 0.5) + 1),
+            c0 : min(w, math.floor(cx + dx - 0.5) + 1),
+        ]
+    else:
+        roi = depth_m[
+            math.ceil(cy - dy) : math.floor(cy + dy),
+            math.ceil(cx - dx) : math.floor(cx + dx),
+        ]
     usable = np.isfinite(roi) & (roi > 0) & (roi < policy.max_depth_m)
     values = roi[usable]
     count, fraction = len(values), len(values) / roi.size if roi.size else 0
@@ -83,11 +90,12 @@ def estimate_box_depth(depth_m, box, calibration, policy=None):
         return DepthEstimate(
             False, "insufficient_valid_depth", valid_pixels=count, valid_fraction=fraction
         )
-    # Road, kerb and paint inside the ROI are not obstacle surface.
-    vv, uu = np.nonzero(usable)
-    raised = values[_heights(uu + c0, vv + r0, values, calibration) >= GROUND_CLEARANCE_M]
-    if len(raised) >= policy.min_pixels:
-        values = raised
+    if foreground:
+        # Road, kerb and paint inside the ROI are not obstacle surface.
+        vv, uu = np.nonzero(usable)
+        raised = values[_heights(uu + c0, vv + r0, values, calibration) >= GROUND_CLEARANCE_M]
+        if len(raised) >= policy.min_pixels:
+            values = raised
     source = "aligned_depth"
     median = float(np.median(values))
     q10, q90 = np.quantile(values, [0.1, 0.9])
@@ -96,7 +104,7 @@ def estimate_box_depth(depth_m, box, calibration, policy=None):
         # Never a background median (that would manufacture clearance). A thin
         # pedestrian's box is mostly background; its NEAREST substantial surface
         # is the object (or a nearer occluder): conservative either way.
-        cluster = _foreground_cluster(values, policy)
+        cluster = _foreground_cluster(values, policy) if foreground else None
         if cluster is None:
             return DepthEstimate(
                 False,
@@ -162,7 +170,7 @@ def pinhole_fallback(box, real_width_m, calibration):
     )
 
 
-def estimate_batch_depth(frame, detections, policy=None):
+def estimate_batch_depth(frame, detections, policy=None, *, foreground=False):
     """Associate only detections from the same aligned source observation."""
     metadata = detections.metadata
     if (
@@ -176,6 +184,8 @@ def estimate_batch_depth(frame, detections, policy=None):
     if frame.rgb.shape[:2] != (detections.image_height, detections.image_width):
         raise ValueError("Detection/depth image dimensions mismatch")
     return tuple(
-        estimate_box_depth(frame.depth_m, detection.box, frame.calibration, policy)
+        estimate_box_depth(
+            frame.depth_m, detection.box, frame.calibration, policy, foreground=foreground
+        )
         for detection in detections.detections
     )

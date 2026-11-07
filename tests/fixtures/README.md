@@ -24,3 +24,7 @@ float32) and their manifest `sweeps.json`, generated deterministically by
 `python scripts/replay_lidar_obstacles.py --regenerate-fixture`). They are
 ray-cast through a flat road, kerbed pavements and boxes, not CARLA recordings;
 see `docs/lidar_obstacles.md`.
+
+`batch35_acceptance_definitions.json` carries the S4 cruise-speed amendment
+for the Batch 35 runner and aggregator. The original criteria are used by
+the legacy acceptance tools.

@@ -67,7 +67,7 @@ def main():
         break
     report = aggregate(
         find_runs(args.output),
-        json.loads((ROOT / "tests/fixtures/acceptance_definitions.json").read_text()),
+        json.loads((ROOT / "tests/fixtures/batch35_acceptance_definitions.json").read_text()),
         required_repeats=5,
         navigation_only=args.navigation_only,
     )

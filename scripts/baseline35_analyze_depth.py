@@ -17,6 +17,10 @@ from obstacle_perception.box_depth import estimate_box_depth
 from obstacle_perception.types import PixelBox
 
 
+def estimate_foreground_depth(depth, box, calibration):
+    return estimate_box_depth(depth, box, calibration, foreground=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("dataset", "depth-calibration", "output"):
@@ -119,12 +123,12 @@ def main():
                 continue
             reference = float(np.median(gt))
             box = PixelBox(*truth["xyxy"])
-            plain = estimate_box_depth(axial, box, cal)
+            plain = estimate_foreground_depth(axial, box, cal)
             masked = None
             if mask is not None:
                 candidate = axial.copy()
                 candidate[mask != (11 if name == "person" else 13)] = np.nan
-                masked = estimate_box_depth(candidate, box, cal)
+                masked = estimate_foreground_depth(candidate, box, cal)
             pairs.append(
                 dict(
                     sample_id=row["sample_id"],
@@ -147,12 +151,12 @@ def main():
                 if best is not None:
                     b = best.bounding_box
                     det_box = PixelBox(b.x_min, b.y_min, b.x_max, b.y_max)
-                    plain_det = estimate_box_depth(axial, det_box, cal)
+                    plain_det = estimate_foreground_depth(axial, det_box, cal)
                     masked_det = None
                     if mask is not None:
                         candidate = axial.copy()
                         candidate[mask != (11 if name == "person" else 13)] = np.nan
-                        masked_det = estimate_box_depth(candidate, det_box, cal)
+                        masked_det = estimate_foreground_depth(candidate, det_box, cal)
                     detector_pairs.append(
                         dict(
                             sample_id=row["sample_id"],

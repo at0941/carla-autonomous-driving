@@ -64,7 +64,7 @@ def associate(frame, batch, policy=None):
     Supported pixels below ``GROUND_CLEARANCE_M`` (road, kerb, paint) are not
     obstacle surface; obstacles lower than that are outside the baseline scope.
     """
-    estimates = estimate_batch_depth(frame, batch, policy)
+    estimates = estimate_batch_depth(frame, batch, policy, foreground=True)
     state = frame.ego.state
     transform = ego_to_world_matrix(state.x_m, state.y_m, state.yaw_rad, frame.ego.z_m)
     footprints, reasons, invalid_boxes, invalid_detections = [], [], [], []
