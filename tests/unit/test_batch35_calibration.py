@@ -21,7 +21,7 @@ from visualisation.lane_monitor import monitor_lane
 def test_narrow_pedestrian_roi_counts_pixel_centres():
     cal = CameraIntrinsics.from_horizontal_fov(640, 360, math.pi / 2).calibration(np.eye(4))
     result = estimate_box_depth(
-        np.full((360, 640), 32.0, np.float32), PixelBox(318, 182, 323, 200), cal
+        np.full((360, 640), 32.0, np.float32), PixelBox(318, 182, 323, 200), cal, foreground=True
     )
     assert result.valid and result.valid_pixels >= 9
     assert result.axial_depth_m == 32
