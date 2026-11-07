@@ -1,0 +1,11 @@
+Loading Town03 (can take a few minutes the first time) ...
+load_world did not return (time-out of 300000ms while waiting for the simulator, make sure the simulator is ready and connected to 172.28.176.1:3000); waiting for the server to finish ...
+Traceback (most recent call last):
+  File "/home/alan/26-S2-Assignment2-Group7/scripts/run_mapless_drive.py", line 6, in <module>
+    main()
+  File "/home/alan/26-S2-Assignment2-Group7/src/carla_adapter/mapless_drive.py", line 2440, in main
+    world = ensure_map(client, args.map, log=lambda text: print(text, flush=True))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alan/26-S2-Assignment2-Group7/src/carla_adapter/world.py", line 247, in ensure_map
+    raise RuntimeError(f"{name} did not load within {timeout_s:.0f} s")
+RuntimeError: Town03 did not load within 300 s

@@ -1,0 +1,24 @@
+{
+  "status": "HARNESS_FAULTS_PASS",
+  "runs": [
+    {
+      "fault": "missing_depth",
+      "status": "PASS",
+      "run": "/tmp/a2-offline-evidence.WFs9A3/faults/missing_depth",
+      "expected_collection": "INCOMPLETE; injected fault prevents normal completion"
+    },
+    {
+      "fault": "stale",
+      "status": "PASS",
+      "run": "/tmp/a2-offline-evidence.WFs9A3/faults/stale",
+      "expected_collection": "INCOMPLETE; injected fault prevents normal completion"
+    },
+    {
+      "fault": "invalid_depth",
+      "status": "PASS",
+      "run": "/tmp/a2-offline-evidence.WFs9A3/faults/invalid_depth",
+      "expected_collection": "INCOMPLETE; injected fault prevents normal completion"
+    }
+  ],
+  "live_carla": false
+}

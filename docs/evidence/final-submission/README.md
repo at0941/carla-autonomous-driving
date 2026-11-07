@@ -1,17 +1,72 @@
 # Final submission evidence index
 
-**Status: qualification pending.** [admission.json](admission.json) binds
-the integrated source and input files for offline identity checking. Its
-runtime revision identifies the source-bearing commit. Subsequent
-documentation and evidence commits do not change the bound inventory.
-Text hashes normalise CRLF to LF. The binary RL policy hash uses raw bytes.
+**BLOCKED.** Live qualification is incomplete. The integrated candidate's
+[admission record](admission.json) binds 273 files for offline identity.
+Its source-bearing revision is `866e6dedd637641f9a6d28eef999eb89a89d7bdb`.
+Subsequent documentation and evidence commits leave the bound inventory
+unchanged. Text hashes normalise CRLF to LF. The binary policy hash uses raw
+bytes.
 
-The separate [marker setup and validation guide](../../final_submission.md)
-lists commands and external model requirements. A passing identity check
-establishes the expected inputs and scope for validation. Live qualification
-requires recorded attempts and their technical criteria.
+## Current live attempts
 
-The earlier [mapless narrative](../../mapless_autonomy.md) describes runs
-from other revisions. The historical [Batch 35 report](../TEST-08-acceptance/README.md)
-and [frozen G1 admission](../../gates/G1-admission.json) retain their original
-scope. Current report claims require this candidate's measured evidence.
+See [live-summary.json](live-summary.json) for statuses, checks, and raw
+telemetry hashes. Each attempt directory under `live/` contains its
+manifest and result, plus the console, report, route and compressed
+per-tick log when produced. Decompress `drive_log.jsonl.gz` to recover the
+original JSONL bytes.
+
+These attempts used revision `a7d8445d0d8efe7944d7fa252e6af29f6a95a334`,
+seed 5308, Python 3.12.11, and CARLA 0.9.16 where connected. The Windows
+server launch profile was DX12, windowed 640×360, Low quality, no sound,
+normal rendering, RPC port 3000. The first basic attempt overlapped the
+offline suite. Subsequent driving attempts used `OMP_NUM_THREADS=1`,
+`OPENBLAS_NUM_THREADS=1`, and `MKL_NUM_THREADS=1`.
+
+| Case | Result and scope |
+| --- | --- |
+| [Town10HD_Opt basic S0](live/basic-attempt01/drive_report.json) | Goal reached, lane-centre p95 **0.089 m** on 1,618 scored ticks, no collisions, settings restored. **MEASURED_PASS_OVER_BUDGET**, control-step p95 **221.003 ms**. [Retry](live/basic-attempt02/result.json) blocked at CARLA preflight after the Town03 load failure. |
+| [Crossing pedestrian](live/pedestrian-attempt01/drive_report.json) | Walker entered the scored band at **16.05 s**, **22 brake ticks**, clear and resumed at **19.15 s**, zero collisions. No `hold` mode ticks appear in the per-tick log. Live stale/unknown hold and fresh-clearance release remain unverified. **MEASURED_PASS_OVER_BUDGET**, step p95 **52.996 ms**. |
+| [Red-light showcase](live/traffic-light-attempt01/result.json) | **BLOCKED_MISSING_MODEL**. The exact `models/light_v1.pt` checkpoint, hash, and retrieval location are unconfirmed. No current red stop, release, or delay result. |
+| [Stopped-car overtake](live/overtake-attempt01/drive_report.json) | **One completed pass**, return to route and goal reached, zero collisions, peak **2.342 m/s**. **MEASURED_PASS_OVER_BUDGET**, step p95 **59.915 ms**. |
+| [Parallel parking](live/parking-attempt01/drive_report.json) | **MEASURED_PASS**, 10 m configured gap, 9.25 m detected slot, final front/rear clearance **2.71/2.45 m**, lateral error magnitude **0.11 m**, heading error **0.1°**, zero collisions and settings restored. |
+| [RL cruise advisor](live/rl-attempt01/drive_report.json) | **319** decisions (22 at 3 m/s and 297 at 4 m/s), peak **3.998 m/s**, goal reached. At **36.25 s**, the 2.822 m/s target matched the 2.82 m/s sight cap and was below the advisor actions used. **MEASURED_PASS_OVER_BUDGET**, step p95 **58.763 ms**. |
+| [Moderate rain showcase](live/rain-attempt01/result.json) | **BLOCKED_MISSING_MODEL**. The live rain run was not started. |
+| [Town03 left turn](live/turn-attempt01/console.log) | Map load timed out after 300 s. No drive report. |
+
+The default timing gate allows at most 5% of steps above 50 ms. The
+over-budget outcomes above retain that classification. The current
+candidate has no verified ambient-traffic lap, 10/10 showcase result,
+nine-second red delay, 50 km/h lane change, or right turn after red.
+The earlier [mapless narrative](../../mapless_autonomy.md) describes other
+revisions. [Batch 35 historical acceptance](../TEST-08-acceptance/README.md)
+and the [historical G1 admission](../../gates/G1-admission.json) retain their
+original scope.
+
+## Offline results
+
+- Compileall, Ruff, simulator boundary and Sphinx warning-as-error build
+  passed. The simulator boundary imported 181 core modules with simulator
+  imports blocked. Collection found 2,360 tests. The current suite selected
+  2,349 after one live and ten named historical exclusions.
+- The [current suite](offline/pytest.txt) reported **2,346 passed,
+  1 failed, 1 skipped, 1 xfailed**, plus 5 passed subtests, with ten
+  xdist workers. The failed watchdog test measured 100.063 ms against a
+  strict 100 ms p95 bound. It [passed in isolation](offline/watchdog-rerun.txt)
+  with the assertion unchanged. The skipped optional RL training smoke
+  passed separately in the prior integration audit. The current suite
+  exercised mapless, Batch 35, parking, traffic-light and RL cases.
+- [S0](offline/s0-aggregate.json), [P1](offline/p1-summary.json) and
+  [fault replay](offline/faults.json) passed. The
+  [Batch 35 harness](offline/batch35-harness.json) collected all six
+  attempts and returned `NOT_ACCEPTED` for one simulated repeat.
+- The four historical-affected test files passed 60 tests on `dbb892c`
+  in the integration audit. Its
+  [historical admission audit](offline/historical-admission-audit.json)
+  passed 19 negative probes.
+- A fresh local clone reproduced the offline identity using the existing
+  Python dependencies. Probes independently rejected source mutation, an
+  added config and changed policy bytes. Remote LFS download and a full
+  Windows install were outside that check.
+
+See the [marker setup and validation guide](../../final_submission.md)
+for the commands and exact model requirements.

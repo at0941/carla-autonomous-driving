@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED_MISSING_MODEL",
+  "missing": [
+    "models/light_v1.pt"
+  ]
+}

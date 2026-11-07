@@ -1,0 +1,505 @@
+{
+  "basic-attempt01": {
+    "status": "MEASURED_PASS_OVER_BUDGET",
+    "runner_exit": 0,
+    "settings_restored": true,
+    "error": null,
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "basic",
+    "seed": 5308,
+    "map": "Town10HD_Opt",
+    "end": "finished",
+    "collisions": [],
+    "checks": [
+      {
+        "check": "red_light",
+        "status": "REPORT",
+        "note": "1 junction(s) entered on red; the front past the stop line on red (or moved off on red) at 1",
+        "classifier": false,
+        "mode": "unchanged",
+        "junctions": [
+          {
+            "junction_id": 468,
+            "entry_s_m": 156.2,
+            "stop_line_s_m": 156.2,
+            "carla_stop_waypoint_s_m": 149.38,
+            "state_at_entry": "Red",
+            "stopped_on_red": false,
+            "stood_s": 0.0,
+            "red_at_front_s_m": 7.47,
+            "decided_red_at_front_s_m": null,
+            "stood_front_s_m": null,
+            "stood_short_of_line_m": null,
+            "past_line_on_red_m": 0.09,
+            "moved_on_red": false,
+            "readings": {}
+          }
+        ],
+        "red_entries": 1,
+        "red_line": 1,
+        "exercised": false
+      },
+      {
+        "check": "lane_keeping",
+        "status": "PASS",
+        "p95_m": 0.089,
+        "max_m": 0.116,
+        "ticks": 1618
+      },
+      {
+        "check": "lane_footprint",
+        "status": "PASS",
+        "max_corner_offset_m": 1.46,
+        "half_lane_m": 1.75,
+        "ticks": 2385
+      },
+      {
+        "check": "goal",
+        "status": "PASS",
+        "end": "finished",
+        "goal_distance_m": 2.393
+      },
+      {
+        "check": "speed",
+        "status": "PASS",
+        "max_mps": 2.342
+      },
+      {
+        "check": "real_time",
+        "status": "OVER_BUDGET",
+        "over_target_share": 0.875,
+        "max_share": 0.05,
+        "target_ms": 50.0,
+        "p95_ms": 221.003,
+        "p99_ms": 276.812
+      }
+    ],
+    "drive_log_sha256_uncompressed": "8e23fde5888b23768da9d6c696732a30a974792eb5c982e723128cf5d50f9386",
+    "drive_log_ticks": 2385
+  },
+  "basic-attempt02": {
+    "status": "BLOCKED_CARLA_PREFLIGHT",
+    "error": "time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 172.28.176.1:3000",
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "basic",
+    "seed": 5308,
+    "map": "Town10HD_Opt"
+  },
+  "lights-model-preflight": {
+    "status": "BLOCKED_MISSING_MODEL",
+    "missing": [
+      "models/light_v1.pt"
+    ],
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "traffic-light",
+    "seed": 5308,
+    "map": "Town10HD_Opt"
+  },
+  "overtake-attempt01": {
+    "status": "MEASURED_PASS_OVER_BUDGET",
+    "runner_exit": 0,
+    "settings_restored": true,
+    "error": null,
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "overtake",
+    "seed": 5308,
+    "map": "Town10HD_Opt",
+    "end": "finished",
+    "collisions": [],
+    "checks": [
+      {
+        "check": "red_light",
+        "status": "REPORT",
+        "note": "1 junction(s) entered on red; the front past the stop line on red (or moved off on red) at 1",
+        "classifier": false,
+        "mode": "unchanged",
+        "junctions": [
+          {
+            "junction_id": 468,
+            "entry_s_m": 156.2,
+            "stop_line_s_m": 156.2,
+            "carla_stop_waypoint_s_m": 149.38,
+            "state_at_entry": "Red",
+            "stopped_on_red": false,
+            "stood_s": 0.0,
+            "red_at_front_s_m": 2.43,
+            "decided_red_at_front_s_m": null,
+            "stood_front_s_m": null,
+            "stood_short_of_line_m": null,
+            "past_line_on_red_m": 0.01,
+            "moved_on_red": false,
+            "readings": {}
+          }
+        ],
+        "red_entries": 1,
+        "red_line": 1,
+        "exercised": false
+      },
+      {
+        "check": "lane_keeping",
+        "status": "PASS",
+        "p95_m": 0.089,
+        "max_m": 0.121,
+        "ticks": 1294
+      },
+      {
+        "check": "lane_footprint",
+        "status": "PASS",
+        "max_corner_offset_m": 1.405,
+        "half_lane_m": 1.75,
+        "ticks": 2163
+      },
+      {
+        "check": "overtake",
+        "status": "PASS",
+        "passes": 1,
+        "note": "",
+        "end": "finished",
+        "goal_distance_m": 2.412,
+        "indicators": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "check": "speed",
+        "status": "PASS",
+        "max_mps": 2.342
+      },
+      {
+        "check": "real_time",
+        "status": "OVER_BUDGET",
+        "over_target_share": 0.318,
+        "max_share": 0.05,
+        "target_ms": 50.0,
+        "p95_ms": 59.915,
+        "p99_ms": 65.713
+      }
+    ],
+    "overtake": {
+      "state": "idle",
+      "side": "right",
+      "offset_m": 0.0,
+      "travelled_m": 30.4,
+      "back_from_m": null,
+      "note": "",
+      "passes": 1
+    },
+    "drive_log_sha256_uncompressed": "32e96333e1903367dffd6c41090e1149a490d63f1e2b06e3dbef00b40b520827",
+    "drive_log_ticks": 2515
+  },
+  "parking-attempt01": {
+    "status": "MEASURED_PASS",
+    "runner_exit": 0,
+    "settings_restored": true,
+    "error": null,
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "parking",
+    "seed": 5308,
+    "map": "Town10HD_Opt",
+    "end": "finished",
+    "collisions": [],
+    "checks": [
+      {
+        "check": "parallel_park",
+        "status": "PASS",
+        "phase": "parked",
+        "front_gap_m": 2.71,
+        "rear_gap_m": 2.45,
+        "lateral_from_line_m": -0.11,
+        "heading_deg": 0.1,
+        "bounds": {
+          "min_gap_m": 0.2,
+          "max_lateral_m": 0.5,
+          "max_heading_deg": 5.0
+        },
+        "parker": {
+          "phase": "parked",
+          "radius_m": 5.26,
+          "planned_radius_m": 5.26,
+          "measured_radius_m": 5.26,
+          "theta_deg": 50.3,
+          "slot": {
+            "rear_end_m": 34.5,
+            "front_end_m": 43.75,
+            "length_m": 9.25,
+            "face_y_m": -2.53
+          },
+          "target_xy_m": [
+            36.28,
+            -3.67
+          ],
+          "centre_x_m": 37.71,
+          "gyro_bias_rps": -0.001,
+          "pose": [
+            37.89,
+            -3.63,
+            0.0
+          ],
+          "end_gaps_m": [
+            2.71,
+            2.44
+          ]
+        }
+      }
+    ],
+    "parking_result": {
+      "passed": true,
+      "phase": "parked",
+      "front_gap_m": 2.71,
+      "rear_gap_m": 2.45,
+      "lateral_from_line_m": -0.11,
+      "heading_deg": 0.1,
+      "bounds": {
+        "min_gap_m": 0.2,
+        "max_lateral_m": 0.5,
+        "max_heading_deg": 5.0
+      },
+      "parker": {
+        "phase": "parked",
+        "radius_m": 5.26,
+        "planned_radius_m": 5.26,
+        "measured_radius_m": 5.26,
+        "theta_deg": 50.3,
+        "slot": {
+          "rear_end_m": 34.5,
+          "front_end_m": 43.75,
+          "length_m": 9.25,
+          "face_y_m": -2.53
+        },
+        "target_xy_m": [
+          36.28,
+          -3.67
+        ],
+        "centre_x_m": 37.71,
+        "gyro_bias_rps": -0.001,
+        "pose": [
+          37.89,
+          -3.63,
+          0.0
+        ],
+        "end_gaps_m": [
+          2.71,
+          2.44
+        ]
+      }
+    },
+    "drive_log_sha256_uncompressed": "ba7769903d05f005365af98ba74ec91653d838cf48daf9cace89e78258776e9d",
+    "drive_log_ticks": 1521
+  },
+  "pedestrian-attempt01": {
+    "status": "MEASURED_PASS_OVER_BUDGET",
+    "runner_exit": 0,
+    "settings_restored": true,
+    "error": null,
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "pedestrian",
+    "seed": 5308,
+    "map": "Town10HD_Opt",
+    "end": "finished",
+    "collisions": [],
+    "checks": [
+      {
+        "check": "lane_keeping",
+        "status": "PASS",
+        "p95_m": 0.125,
+        "max_m": 0.131,
+        "ticks": 499
+      },
+      {
+        "check": "lane_footprint",
+        "status": "PASS",
+        "max_corner_offset_m": 1.283,
+        "half_lane_m": 1.75,
+        "ticks": 739
+      },
+      {
+        "check": "behaviour",
+        "status": "REPORT",
+        "restricted_s": 3.95,
+        "restricted_by_actor_s": 3.15,
+        "restricted_other_s": 0.8,
+        "time_lost_s": 2.24,
+        "time_lost_other_s": 0.44,
+        "other_causes_s": {
+          "cap: provisional: a young vehicle off the road": 0.4,
+          "cap: predicted conflict on the path": 0.4
+        },
+        "brake_ticks": 22,
+        "brake_ticks_actor_share": 0.273,
+        "post_clear_restricted_s": 0.05,
+        "post_clear_restricted_by_actor_s": 0.0,
+        "post_clear_restricted_other_s": 0.05,
+        "post_clear_time_lost_s": 0.0,
+        "post_clear_time_lost_other_s": 0.0,
+        "post_clear_other_causes_s": {
+          "cap: provisional: a young vehicle off the road": 0.05
+        },
+        "walker_cleared_s": 19.15,
+        "resumed_s": 19.15,
+        "post_clear_near_stops": 0,
+        "post_clear_progress_mps": 1.71
+      },
+      {
+        "check": "exercised",
+        "status": "PASS",
+        "condition": "the walker enters the ego's band (0.5 m margin) within 30 m ahead",
+        "exercised": true,
+        "at_s": 16.05
+      },
+      {
+        "check": "speed",
+        "status": "PASS",
+        "max_mps": 2.402
+      },
+      {
+        "check": "real_time",
+        "status": "OVER_BUDGET",
+        "over_target_share": 0.157,
+        "max_share": 0.05,
+        "target_ms": 50.0,
+        "p95_ms": 52.996,
+        "p99_ms": 57.91
+      }
+    ],
+    "drive_log_sha256_uncompressed": "39ab6df8c54ca686aa7989979201fb318346c15e0a41827101a55cf04581adc6",
+    "drive_log_ticks": 739
+  },
+  "rain-attempt01": {
+    "status": "BLOCKED_MISSING_MODEL",
+    "missing": [
+      "models/light_v1.pt"
+    ],
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "rain",
+    "seed": 5308,
+    "map": "Town10HD_Opt"
+  },
+  "rain-model-preflight": {
+    "status": "BLOCKED_MISSING_MODEL",
+    "missing": [
+      "models/light_v1.pt"
+    ],
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "rain",
+    "seed": 5308,
+    "map": "Town10HD_Opt"
+  },
+  "rl-attempt01": {
+    "status": "MEASURED_PASS_OVER_BUDGET",
+    "runner_exit": 0,
+    "settings_restored": true,
+    "error": null,
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "rl",
+    "seed": 5308,
+    "map": "Town10HD_Opt",
+    "end": "finished",
+    "collisions": [],
+    "checks": [
+      {
+        "check": "red_light",
+        "status": "REPORT",
+        "note": "no red entry",
+        "classifier": false,
+        "mode": "unchanged",
+        "junctions": [
+          {
+            "junction_id": 468,
+            "entry_s_m": 156.2,
+            "stop_line_s_m": 156.2,
+            "carla_stop_waypoint_s_m": 149.38,
+            "state_at_entry": "Green",
+            "stopped_on_red": false,
+            "stood_s": 0.0,
+            "red_at_front_s_m": 2.43,
+            "decided_red_at_front_s_m": null,
+            "stood_front_s_m": null,
+            "stood_short_of_line_m": null,
+            "past_line_on_red_m": 0.0,
+            "moved_on_red": false,
+            "readings": {}
+          }
+        ],
+        "red_entries": 0,
+        "red_line": 0,
+        "exercised": false
+      },
+      {
+        "check": "lane_keeping",
+        "status": "PASS",
+        "p95_m": 0.106,
+        "max_m": 0.122,
+        "ticks": 852
+      },
+      {
+        "check": "lane_footprint",
+        "status": "PASS",
+        "max_corner_offset_m": 1.451,
+        "half_lane_m": 1.75,
+        "ticks": 1274
+      },
+      {
+        "check": "goal",
+        "status": "PASS",
+        "end": "finished",
+        "goal_distance_m": 2.692
+      },
+      {
+        "check": "speed",
+        "status": "PASS",
+        "max_mps": 3.998
+      },
+      {
+        "check": "real_time",
+        "status": "OVER_BUDGET",
+        "over_target_share": 0.247,
+        "max_share": 0.05,
+        "target_ms": 50.0,
+        "p95_ms": 58.763,
+        "p99_ms": 73.26
+      }
+    ],
+    "cruise_policy": {
+      "path": "models/cruise_rl_final45_5308.npz",
+      "sha256": "10b24391368b9076d2930eb26c39f7fe032ff82bcedd14119a9db952708bba7c",
+      "provenance": "{\"seed\": 5308, \"steps\": 45000, \"envs\": 8, \"max_decisions\": 1500, \"learning_starts\": 2000, \"feature_version\": 2, \"wall_s\": 1005.1}",
+      "feature_version": 2,
+      "actions_mps": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "decisions": 319,
+      "actions": {
+        "2": 0,
+        "3": 22,
+        "4": 297
+      },
+      "binding_share": 0.881,
+      "decision_ticks": 4
+    },
+    "drive_log_sha256_uncompressed": "9ab67fb460f33e6f053cf914fdb854555cdffbe3b6855d92f578bd30dde4eaef",
+    "drive_log_ticks": 1274
+  },
+  "traffic-light-attempt01": {
+    "status": "BLOCKED_MISSING_MODEL",
+    "missing": [
+      "models/light_v1.pt"
+    ],
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "traffic-light",
+    "seed": 5308,
+    "map": "Town10HD_Opt"
+  },
+  "turn-attempt01": {
+    "status": "NO_REPORT",
+    "runner_exit": 1,
+    "settings_restored": null,
+    "error": null,
+    "revision": "a7d8445d0d8efe7944d7fa252e6af29f6a95a334",
+    "case": "turn",
+    "seed": 5308,
+    "map": "Town03"
+  }
+}
