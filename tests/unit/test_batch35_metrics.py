@@ -153,7 +153,7 @@ def test_failed_cleanup_or_error_cannot_be_collected(tmp_path):
 
 def test_harness_or_missing_runs_cannot_close_live_acceptance(tmp_path):
     criteria = json.loads(
-        (Path(__file__).resolve().parents[1] / "fixtures/acceptance_definitions.json").read_text()
+        (Path(__file__).resolve().parents[1] / "fixtures/batch35_acceptance_definitions.json").read_text()
     )
     assert aggregate([], criteria)["status"] == "NOT_ACCEPTED"
     folder = tmp_path / "S0"
