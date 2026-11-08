@@ -37,6 +37,7 @@ an ID or a pose from the simulator.
 import math
 from collections import deque
 from dataclasses import dataclass, field
+from statistics import median
 
 import numpy as np
 
@@ -484,7 +485,7 @@ def _coherence(measured, config, footprint=None, classes=None):
     hits = [(t, x, y) for t, x, y, m, _ in window if m]
     continuity = len(hits) / len(window)
     lengths = [ext for *_, ext in window if ext is not None]
-    spread = None if len(lengths) < c.coherence_min_points else round(float((max(lengths) - min(lengths)) / max(float(np.median(lengths)), 0.5)), 2)
+    spread = None if len(lengths) < c.coherence_min_points else round(float((max(lengths) - min(lengths)) / max(float(median(lengths)), 0.5)), 2)
     residual = None
     if len(hits) >= c.coherence_min_points:
         arr = np.asarray(hits, dtype=float)
@@ -820,11 +821,13 @@ class Tracker:
             pos = np.array([self.tracks[tid].x[:2] for tid in ids]).reshape(-1, 2)
             R = np.diag([c.radar_range_sigma_m**2, c.radar_bearing_sigma_rad**2, c.radar_rate_sigma_mps**2])
             allowance = (c.manoeuvre_accel_mps2 * c.manoeuvre_gate_s) ** 2
+            sensors_odo = pose.to_world([m.sensor_xy for m in radar])
+            objects_odo = pose.to_world([m.xy for m in radar])
             for j, m in enumerate(radar):
-                sensor_odo = pose.to_world(m.sensor_xy[None])[0]
+                sensor_odo = sensors_odo[j]
                 sensor_key = tuple(sensor_odo)
                 z = np.array([m.range_m, m.bearing_rad + pose.yaw_rad, m.radial_speed_mps])
-                obj_odo = pose.to_world(m.xy[None])[0]
+                obj_odo = objects_odo[j]
                 for i in np.flatnonzero(np.hypot(pos[:, 0] - obj_odo[0], pos[:, 1] - obj_odo[1]) <= c.radar_gate_m):
                     t = self.tracks[ids[i]]
                     key = (i, sensor_key)
@@ -911,7 +914,7 @@ class Tracker:
                     if static and (m.range_m < c.radar_spawn_min_range_m or abs(float(m.xy[1])) > c.radar_static_spawn_half_width_m):
                         skipped += 1
                         continue
-                    obj_odo = pose.to_world(m.xy[None])[0]
+                    obj_odo = objects_odo[j]
                     if any(abs(m.radial_speed_mps - rs) <= c.doppler_agree_mps and self._on_object(obj_odo, t, sensor) for t, rs in disowned):
                         # Another return off an object whose own return this tick had its
                         # radial speed rejected, agreeing with that one: the object's motion
