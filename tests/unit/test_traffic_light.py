@@ -243,3 +243,23 @@ def test_submission_checkpoint_loads_and_classifies_on_cpu(band_scale):
     assert reading.state in LIGHT_STATES
     assert 0.0 <= reading.confidence <= 1.0
     assert reading.time_s == 1.25
+
+def test_fp16_checkpoint_inference_uses_cuda_and_preserves_sample_reading():
+    import torch
+
+    checkpoint = Path(__file__).resolve().parents[2] / "models/light_v1.pt"
+    with pytest.raises(ValueError, match="requires CUDA"):
+        LightClassifier(checkpoint, device="cpu", fp16=True)
+    if not torch.cuda.is_available():
+        pytest.skip("CUDA required for FP16 checkpoint inference")
+    rgb = np.zeros((360, 640, 3), dtype=np.uint8)
+    rgb[70:90, 315:325, 0] = 255
+    baseline = LightClassifier(checkpoint, device="cuda", band_scale=2.2)
+    fast = LightClassifier(checkpoint, device="cuda", band_scale=2.2, fp16=True)
+    expected = baseline.classify(rgb, 1.25)
+    actual = fast.classify(rgb, 1.25)
+
+    assert next(fast.model.parameters()).dtype == torch.float16
+    assert actual.state == expected.state
+    assert actual.confidence == pytest.approx(expected.confidence, abs=0.002)
+    assert actual.time_s == expected.time_s

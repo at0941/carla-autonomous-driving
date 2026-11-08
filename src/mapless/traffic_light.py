@@ -206,7 +206,7 @@ def preprocess(rgb, cv2, band_scale=None):
 class LightClassifier:
     """The trained classifier, from a checkpoint ``{"state_dict", "provenance"}``."""
 
-    def __init__(self, checkpoint_path, device=None, band_scale=None):
+    def __init__(self, checkpoint_path, device=None, band_scale=None, fp16=False):
         import torch  # noqa: PLC0415
 
         self.band_scale = band_scale  # None: the trained input size (``preprocess``)
@@ -217,9 +217,14 @@ class LightClassifier:
             raise ValueError("light classifier trained for other states")
         self.provenance = provenance
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        if fp16 and (torch.device(self.device).type != "cuda" or not torch.cuda.is_available()):
+            raise ValueError("FP16 light inference requires CUDA")
+        self.fp16 = fp16
         self.model = tiny_net(torch)
         self.model.load_state_dict(payload["state_dict"])
         self.model.eval().to(self.device)
+        if self.fp16:
+            self.model.half()
         self._torch = torch
 
     def _input(self, rgb):
@@ -243,6 +248,8 @@ class LightClassifier:
     def classify(self, rgb, time_s):
         torch = self._torch
         with torch.no_grad():
-            p = torch.softmax(self.model(self._input(rgb)), dim=1)[0].cpu().numpy()
+            image = self._input(rgb)
+            logits = self.model(image.half() if self.fp16 else image)
+            p = torch.softmax(logits.float(), dim=1)[0].cpu().numpy()
         k = int(np.argmax(p))
         return LightReading(LIGHT_STATES[k], float(p[k]), float(time_s))

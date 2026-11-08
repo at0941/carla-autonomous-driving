@@ -1762,6 +1762,7 @@ class MaplessDrive:
                 stack_config = StackConfig(
                     admission=Admission.preset(args.admission), segmenter=args.segmenter, detector=args.detector, semantic_mode=getattr(args, "semantic", "thread"),
                     light_classifier=getattr(args, "light_classifier", None), light_band_scale=getattr(args, "light_scale", None),
+                    light_fp16=getattr(args, "light_fp16", False),
                     yield_ramp_decel_mps2=getattr(args, "yield_decel_mps2", None),
                     same_way_filter=bool(getattr(args, "same_way_filter", False)),
                     behind_filter=bool(getattr(args, "behind_filter", False)),
@@ -1775,6 +1776,7 @@ class MaplessDrive:
                     segmenter_sha256=_file_sha256(args.segmenter) if args.segmenter not in (None, "constant") else None,
                     detector=args.detector or "none",
                     light_classifier=stack_config.light_classifier, light_band_scale=stack_config.light_band_scale,
+                    light_fp16=stack_config.light_fp16,
                     light_classifier_sha256=_file_sha256(stack_config.light_classifier) if stack_config.light_classifier else None,
                     stack_config_sha256=hashlib.sha256(json.dumps(dataclasses.asdict(stack_config), sort_keys=True, default=str).encode()).hexdigest(),
                     segmenter_load=getattr(driver.segmenter, "load_mode", None),
@@ -2390,6 +2392,7 @@ def main(argv=None, stack=False):
         "--light-scale", type=float, default=None,
         help="stack: read the light band at this scale of the camera's pixels (default: the trained size, 0.61); Town10HD's far-side lights need ~2.2 (light_v1, 2 Nov)",
     )
+    parser.add_argument("--light-fp16", action="store_true", help="Opt in to FP16 traffic-light inference on CUDA")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=2000)
     args = parser.parse_args(argv)
@@ -2411,6 +2414,13 @@ def main(argv=None, stack=False):
             parser.error(f"--cruise-policy {args.cruise_policy}: {error}")
     if args.segmenter not in (None, "constant") and not Path(args.segmenter).is_file():
         parser.error(f"--segmenter {args.segmenter} not found (checkpoints are not in git; copy it from the PC that trained it, or omit --segmenter)")
+    if args.light_fp16:
+        if not stack or args.light_classifier is None:
+            parser.error("--light-fp16 requires --light-classifier on the stack")
+        import torch
+
+        if not torch.cuda.is_available():
+            parser.error("--light-fp16 requires CUDA")
     if args.light_classifier is not None and not stack:
         parser.error("--light-classifier is for the stack (scripts/run_mapless_stack.py)")
     if args.light_classifier is not None and not Path(args.light_classifier).is_file():
