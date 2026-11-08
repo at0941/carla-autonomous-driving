@@ -117,12 +117,12 @@ scenarios, see the [final submission guide](docs/final_submission.md).
 
 ## Verified final evidence
 
-| Scenario | Recorded result |
-| --- | --- |
-| Town03 left turn | Passed on DX12 Epic. Correct exit, zero collisions, and 0.049 m exit lane-centre p95. |
-| Pedestrian HOLD and clearance | Passed in the geometric profile with a **0.5 s** LiDAR dropout. The car held through stale data and resumed after fresh clearance. |
-| Geometric S0 timing | Passed with `--semantic off`. Control-step p95 was 49.784 ms, with 4.7% of steps over 50 ms against a 5% allowance. |
-| Clear and moderate-rain showcases | Both passed the red-stop behaviour gate on DX12 Epic and reached the goal with zero collisions. Both exceeded the timing budget. |
+| Scenario                          | Recorded result                                                                                                                    |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Town03 left turn                  | Passed on DX12 Epic. Correct exit, zero collisions, and 0.049 m exit lane-centre p95.                                              |
+| Pedestrian HOLD and clearance     | Passed in the geometric profile with a **0.5 s** LiDAR dropout. The car held through stale data and resumed after fresh clearance. |
+| Geometric S0 timing               | Passed with `--semantic off`. Control-step p95 was 49.784 ms, with 4.7% of steps over 50 ms against a 5% allowance.                |
+| Clear and moderate-rain showcases | Both passed the red-stop behaviour gate on DX12 Epic and reached the goal with zero collisions. Both exceeded the timing budget.   |
 
 The final integrated four-panel presentation capture also reached the goal
 with zero collisions, showing pedestrian slowdown and resume, a red-light
@@ -156,19 +156,19 @@ The older demos and their model files remain available for comparison.
 
 ## Repository layout
 
-| Path | Role |
-| --- | --- |
-| `src/mapless/` | Local motion and corridor estimation, tracking, junction and traffic-light handling, behaviour and control integration |
-| `src/mapless_training/` | Traffic-light and segmentation training tools and RL cruise policy tooling |
-| `src/carla_adapter/mapless_*` | Live mapless sensor integration, CARLA scenarios, route handling, runtime and evaluation |
-| `src/perception/`, `src/segmentation/` | Inherited object detection/tracking, lane processing and BiSeNetV2 segmentation |
-| `src/traffic_perception/`, `src/navigation_control/` | Inherited traffic perception, distance estimation and Pure Pursuit/PID path following |
-| `src/autonomy/`, `src/geometry/` | Shared interfaces, camera geometry, transforms and ground projection |
-| `src/obstacle_perception/`, `src/planning/` | Depth and obstacle handling, corridor and route planning, speed control and parking |
-| `src/sim_harness/`, `src/evaluation/`, `src/visualisation/` | Offline simulation, scoring and logging, and display helpers |
-| `configs/`, `models/` | Runtime configs, sensor suites and committed mapless model artifacts |
-| `scripts/`, `tests/` | Runtime entry points, setup and verification tools, and automated tests |
-| `docs/evidence/final-submission/`, `runs/` | Committed submission evidence and Git-ignored local run output |
+| Path                                                        | Role                                                                                                                   |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `src/mapless/`                                              | Local motion and corridor estimation, tracking, junction and traffic-light handling, behaviour and control integration |
+| `src/mapless_training/`                                     | Traffic-light and segmentation training tools and RL cruise policy tooling                                             |
+| `src/carla_adapter/mapless_*`                               | Live mapless sensor integration, CARLA scenarios, route handling, runtime and evaluation                               |
+| `src/perception/`, `src/segmentation/`                      | Inherited object detection/tracking, lane processing and BiSeNetV2 segmentation                                        |
+| `src/traffic_perception/`, `src/navigation_control/`        | Inherited traffic perception, distance estimation and Pure Pursuit/PID path following                                  |
+| `src/autonomy/`, `src/geometry/`                            | Shared interfaces, camera geometry, transforms and ground projection                                                   |
+| `src/obstacle_perception/`, `src/planning/`                 | Depth and obstacle handling, corridor and route planning, speed control and parking                                    |
+| `src/sim_harness/`, `src/evaluation/`, `src/visualisation/` | Offline simulation, scoring and logging, and display helpers                                                           |
+| `configs/`, `models/`                                       | Runtime configs, sensor suites and committed mapless model artifacts                                                   |
+| `scripts/`, `tests/`                                        | Runtime entry points, setup and verification tools, and automated tests                                                |
+| `docs/evidence/final-submission/`, `runs/`                  | Committed submission evidence and Git-ignored local run output                                                         |
 
 Further references cover [lane topology](docs/lane-topology.md),
 [forward parking](docs/parking.md), [Wayfinder](docs/wayfinder.md) and
@@ -180,5 +180,11 @@ For development, use `ruff check .` and `sphinx-build -W docs docs/_build/html`.
 The build entry point is `docs/_build/html/index.html`. See the
 [CI workflow](.github/workflows/ci.yml) for automated checks.
 
-**Group 7:** Saviour Kwofie, Alan Tran, Mohammad Judeh, Zhaolin Huang,
-Abdullah Almutairi and Ricky Purani.
+## Team members - Group 7
+
+- Saviour Kwofie — [redacted]
+- Alan Tran — [redacted]
+- Mohammad Judeh — [redacted]
+- Zhaolin Huang — [redacted]
+- Abdullah Almutairi — [redacted]
+- Ricky Purani — [redacted]
