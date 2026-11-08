@@ -1,11 +1,19 @@
 """The traffic-light state classifier, its debounce and the stop decision (G4 M07 / G5)."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
 
-from mapless.traffic_light import LIGHT_STATES, LightConfig, LightFilter, LightReading, stop_for
+from mapless.traffic_light import (
+    LIGHT_STATES,
+    LightClassifier,
+    LightConfig,
+    LightFilter,
+    LightReading,
+    stop_for,
+)
 
 
 def test_the_filter_needs_two_reds_to_stop_and_three_greens_to_go():
@@ -221,3 +229,17 @@ def test_how_a_hold_ended_is_recorded():
         g.update(LightReading("none", 0.95, t), t, standing=True)
         t += 0.2
     assert g.decision == "none" and g.released_by == "none timer" and t > 1.0
+
+
+
+@pytest.mark.parametrize("band_scale", [None, 2.2])
+def test_submission_checkpoint_loads_and_classifies_on_cpu(band_scale):
+    checkpoint = Path(__file__).resolve().parents[2] / "models/light_v1.pt"
+    classifier = LightClassifier(checkpoint, device="cpu", band_scale=band_scale)
+    reading = classifier.classify(np.zeros((360, 640, 3), dtype=np.uint8), time_s=1.25)
+
+    assert classifier.provenance["architecture"] == "tiny_net"
+    assert tuple(classifier.provenance["states"]) == LIGHT_STATES
+    assert reading.state in LIGHT_STATES
+    assert 0.0 <= reading.confidence <= 1.0
+    assert reading.time_s == 1.25

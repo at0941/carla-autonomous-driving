@@ -13,6 +13,7 @@ RECORD = Path("docs/evidence/final-submission/admission.json")
 BOUND_FILES = (
     "configs/mission_baseline.json",
     "models/cruise_rl_final45_5308.npz",
+    "models/light_v1.pt",
     "pyproject.toml",
     "scripts/check_final_submission.py",
     "scripts/run_final_carla.py",
@@ -26,7 +27,7 @@ def runtime_inventory(root):
     hashes = source_inventory(root)
     for name in BOUND_FILES:
         data = (root / name).read_bytes()
-        if not name.endswith(".npz"):
+        if not name.endswith((".npz", ".pt")):
             data = data.replace(b"\r\n", b"\n")
         hashes[name] = hashlib.sha256(data).hexdigest()
     return hashes
