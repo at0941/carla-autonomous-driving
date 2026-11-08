@@ -631,16 +631,18 @@ class Tracker:
         self.radar_stats = {}
 
     # -- model ---------------------------------------------------------------------------
-    def _predict(self, track, dt):
-        if dt <= 0:
+    def _predict_all(self, dt):
+        if dt <= 0 or not self.tracks:
             return
         F = np.eye(4)
         F[0, 2] = F[1, 3] = dt
         q = self.config.process_accel_mps2**2
         G = np.array([[dt**2 / 2, 0], [0, dt**2 / 2], [dt, 0], [0, dt]])
-        track.x = F @ track.x
-        track.P = F @ track.P @ F.T + G @ (q * np.eye(2)) @ G.T
-        track.time_s += dt
+        process_noise = G @ (q * np.eye(2)) @ G.T
+        for track in self.tracks.values():
+            track.x = F @ track.x
+            track.P = F @ track.P @ F.T + process_noise
+            track.time_s += dt
 
     @staticmethod
     def _kalman(track, y, H, R):
@@ -649,7 +651,6 @@ class Tracker:
         K = track.P @ H.T @ np.linalg.inv(S)
         track.x = track.x + K @ y
         track.P = (np.eye(4) - K @ H) @ track.P
-        return float(y @ np.linalg.solve(S, y))
 
     @staticmethod
     def _radar_model(x, sensor_odo):
@@ -688,8 +689,7 @@ class Tracker:
         c = self.config
         dt = 0.0 if self._time is None else time_s - self._time
         self._time = time_s
-        for track in self.tracks.values():
-            self._predict(track, dt)
+        self._predict_all(dt)
         hit = set()
         # LiDAR: position (and extent, class) ------------------------------------------
         lidar = list(lidar)
@@ -814,22 +814,30 @@ class Tracker:
             ids = list(self.tracks)
             cost = np.full((len(ids), len(radar)), np.inf)
             models = {}
+            # All returns from a sensor use the same predicted track and covariance
+            # until assignment is complete.
+            predicted_models = {}
             pos = np.array([self.tracks[tid].x[:2] for tid in ids]).reshape(-1, 2)
             R = np.diag([c.radar_range_sigma_m**2, c.radar_bearing_sigma_rad**2, c.radar_rate_sigma_mps**2])
             allowance = (c.manoeuvre_accel_mps2 * c.manoeuvre_gate_s) ** 2
             for j, m in enumerate(radar):
                 sensor_odo = pose.to_world(m.sensor_xy[None])[0]
+                sensor_key = tuple(sensor_odo)
                 z = np.array([m.range_m, m.bearing_rad + pose.yaw_rad, m.radial_speed_mps])
                 obj_odo = pose.to_world(m.xy[None])[0]
                 for i in np.flatnonzero(np.hypot(pos[:, 0] - obj_odo[0], pos[:, 1] - obj_odo[1]) <= c.radar_gate_m):
                     t = self.tracks[ids[i]]
-                    h, H = self._radar_jacobian(t.x, sensor_odo)
-                    Rt = self._extent_noise(t, R, h, time_s)
+                    key = (i, sensor_key)
+                    if key not in predicted_models:
+                        h, H = self._radar_jacobian(t.x, sensor_odo)
+                        Rt = self._extent_noise(t, R, h, time_s)
+                        S = H @ t.P @ H.T + Rt
+                        gate = S.copy()
+                        gate[2, 2] += allowance
+                        predicted_models[key] = (h, H, Rt, S, gate)
+                    h, H, Rt, S, gate = predicted_models[key]
                     y = z - h
                     y[1] = (y[1] + math.pi) % (2 * math.pi) - math.pi
-                    S = H @ t.P @ H.T + Rt
-                    gate = S.copy()
-                    gate[2, 2] += allowance
                     d2 = float(y @ np.linalg.solve(gate, y))
                     if d2 <= CHI2_3D:
                         cost[i, j] = d2
