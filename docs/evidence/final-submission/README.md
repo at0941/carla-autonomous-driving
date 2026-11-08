@@ -74,6 +74,12 @@ original scope.
 
 ## Offline results
 
+- The final [current-runtime recheck](offline/final-recovery-pytest.txt)
+  reported **2349 passed, 1 skipped, 1 xfailed** with no failures. It used
+  `python scripts/run_submission_tests.py -q -n 10 --dist worksteal --tb=short`
+  after live validation stopped. Compileall, Ruff, the simulator boundary
+  check, offline identity and Sphinx warning-as-error build passed.
+
 - [Traffic-light model verification](offline/traffic-light-model.json) passed
   58 focused tests, including CPU inference at the trained scale and
   the showcase scale. The user-supplied `models/light_v1.pt` is tracked
