@@ -1,9 +1,8 @@
 # Assignment 2 final submission candidate
 
 **Live qualification blocked.** CARLA encountered a fatal shader
-compilation error on the stable-profile retry. The light/rain showcase
-also lacks the exact checkpoint. This page identifies the integrated runtime and how
-to reproduce it. Live results belong in the
+compilation error on the stable-profile retry. This page identifies the
+integrated runtime and how to reproduce it. Live results belong in the
 [final evidence index](evidence/final-submission/README.md). The
 [historical G1 admission](gates/G1-admission.json) belongs to the frozen
 baseline checkout at `dbb892c`. The scripts in `scripts/presentation_demo/`
@@ -62,9 +61,11 @@ python scripts/run_final_carla.py turn --host 127.0.0.1 --port 2000 --output run
 
 Parking uses the standalone drive harness. RL uses the committed
 `models/cruise_rl_final45_5308.npz`, with its hash in the admission record.
-The traffic-light and rain cases require `models/light_v1.pt`. No confirmed
-copy, download location or SHA-256 is available. These cases remain blocked
-until the original training owner supplies the exact artifact and provenance.
+The traffic-light and rain cases use the tracked `models/light_v1.pt`.
+Its raw SHA-256 and embedded training metadata are in the
+[admission record](evidence/final-submission/admission.json).
+CPU loading and inference passed offline. Live validation remains blocked
+by the CARLA renderer failure.
 The optional learned road segmenter is outside this submission profile.
 The rain preset exercises camera conditions with unchanged grip.
 

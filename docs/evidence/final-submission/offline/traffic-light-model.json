@@ -1,0 +1,16 @@
+{
+  "runtime_revision": "85f83ad56d03ab1d3891cb1a851c213a04a8fcc1",
+  "checkpoint": "models/light_v1.pt",
+  "sha256": "faee3f39042030774ee776067cb90cdbac625c59036674a14b3397d178caffab",
+  "tests": [
+    "tests/unit/test_traffic_light.py",
+    "tests/unit/test_showcase_lights.py",
+    "tests/unit/test_stop_line.py",
+    "tests/unit/test_mapless_drive_smoke.py"
+  ],
+  "passed": 58,
+  "checkpoint_smoke": "CPU load and synthetic RGB inference at trained scale and showcase scale 2.2",
+  "live_status": "BLOCKED_BY_CARLA_SHADER_RENDERER_INSTABILITY",
+  "live_attempt_started": false,
+  "live_preflight": "TCP probe to 172.28.176.1:3000 timed out. Existing renderer stop condition remains in effect."
+}

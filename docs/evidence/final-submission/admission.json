@@ -2,13 +2,13 @@
   "schema_version": 1,
   "profile": "final-submission",
   "qualification": "OFFLINE_IDENTITY_ONLY",
-  "runtime_revision": "866e6dedd637641f9a6d28eef999eb89a89d7bdb",
+  "runtime_revision": "85f83ad56d03ab1d3891cb1a851c213a04a8fcc1",
   "carla_version_required": "0.9.16",
   "live_carla": "NOT_RUN",
   "operating_scope": "Controlled CARLA validation only. Town10HD_Opt geometric mapless mission, with named synthetic/offline exercise cases and a Town03 left-turn trial.",
   "known_limitations": [
     "The integrated runtime has no live qualification under this admission.",
-    "The traffic-light showcase and its rain variant require an external checkpoint whose identity and retrieval are unverified.",
+    "Traffic-light and rain live checks remain blocked by CARLA shader/renderer instability.",
     "This profile provides no public-road or general obstacle admission."
   ],
   "historical_only": {
@@ -19,12 +19,6 @@
       "docs/evidence/release-20261031"
     ]
   },
-  "external_models": {
-    "models/light_v1.pt": {
-      "sha256": null,
-      "retrieval": "No confirmed copy or retrieval location. Obtain the exact artifact from the original training owner with its SHA-256 and provenance before attempting the light showcase."
-    }
-  },
   "current_evidence_index": "docs/evidence/final-submission/README.md",
   "demo_inputs_sha256": {
     "configs/sensor_suites/mapless_v2.json": "5cdf1e078c4ab18ac33bbc5a0ac5ff55ea6a2fc5d21915ad9ac4b75ecde30396",
@@ -32,9 +26,10 @@
     "configs/scenarios/S0.yaml": "2820a2c9c3b9ba18535913d85143dc358b95be22057c73da85c395ef00a62c35",
     "configs/scenarios/S3.yaml": "c1be672ab0ba41dc220ea8f25a1e2427378e845ccf82992b06448ad2e7089ace",
     "configs/scenarios/S4.yaml": "24dc768c56e9c0cde032a0b62610933259c741eac78f9384eb05e2a342e1c086",
-    "models/cruise_rl_final45_5308.npz": "10b24391368b9076d2930eb26c39f7fe032ff82bcedd14119a9db952708bba7c"
+    "models/cruise_rl_final45_5308.npz": "10b24391368b9076d2930eb26c39f7fe032ff82bcedd14119a9db952708bba7c",
+    "models/light_v1.pt": "faee3f39042030774ee776067cb90cdbac625c59036674a14b3397d178caffab"
   },
-  "inventory_sha256": "37f171e4d0b39a6efb32c5f34cb1c53848767d9bb7ed9bbed5c310b40f09dbd8",
+  "inventory_sha256": "42f9092040c93d18664b3465f4c03a2856fd4e4b51e5b9eecae72589fdb94923",
   "file_sha256": {
     "configs/README.md": "efaefeb4f69401c52231dc78d04f4f4a33d4f37e80208f3122450b616e6b1c07",
     "configs/acceptance.json": "9f8ba3cf712dedd6d0483eb228a6df8155e9f2e65880bd6a560ec07495c6c7d8",
@@ -79,8 +74,9 @@
     "configs/weather/robustness_v1.json": "0bfc4770bfcdb6f5eff0276dd80d8ffbb9b4f296c383d5899e7e4eac87184874",
     "docs/evidence/BL-D-06/sources/depth-calibration.json": "89d64df2475790eea16a0fc2b862a9fcbafdf125c9f3fd5ef3f74453afc9cf5f",
     "models/cruise_rl_final45_5308.npz": "10b24391368b9076d2930eb26c39f7fe032ff82bcedd14119a9db952708bba7c",
+    "models/light_v1.pt": "faee3f39042030774ee776067cb90cdbac625c59036674a14b3397d178caffab",
     "pyproject.toml": "aeb5d54703f5e7b1db08e4d95deceed56b1f24e4e188811f425c5b0d300e6314",
-    "scripts/check_final_submission.py": "42fbb074b8787227bc0dcd9495eea786095fc16b88b94a0a8dd74aa3219c193b",
+    "scripts/check_final_submission.py": "cbe4740218f14e4906a1c161fc0ce9e71c50777911d5b609bbaf4264129d6ddf",
     "scripts/run_final_carla.py": "fa8d1d7bc60fd01d93b5ff20a34c0e76309d650e26d7f3d3e0feaef0b621634c",
     "scripts/run_mapless_drive.py": "dc58eb500d18cfe1d04c38ea514fdbd33a01680f4d6896ca234f3cd9245df4e1",
     "scripts/run_mapless_stack.py": "75e9eda401f8fb80b856033d78f9d2e03e9022c3fdafe3aedfd1360624826143",
@@ -309,5 +305,38 @@
     "src/visualisation/lane_departure.py": "f5f89eb5deea19138c578179fa5e7d73358f78448ac1270d38ad85568c08fcad",
     "src/visualisation/lane_monitor.py": "749ee8783808fda6c899ad59876c77ae7bd18653c16d1806f10933b696aecec8",
     "src/visualisation/release_observer.py": "54a550678a8679679f8fb8fdb4e69115e06acb0483329c668ba411ec663b65d5"
+  },
+  "model_artifacts": {
+    "models/light_v1.pt": {
+      "sha256": "faee3f39042030774ee776067cb90cdbac625c59036674a14b3397d178caffab",
+      "availability": "tracked Git artifact",
+      "source": "User-supplied checkpoint placed at models/light_v1.pt",
+      "embedded_training_metadata": {
+        "architecture": "tiny_net",
+        "states": [
+          "none",
+          "red",
+          "yellow",
+          "green"
+        ],
+        "input_wh": [
+          544,
+          192
+        ],
+        "seed": 0,
+        "best_epoch": 9,
+        "created": "2026-11-02T04:34:25Z",
+        "training_towns": [
+          "Town01",
+          "Town03",
+          "Town04",
+          "Town05",
+          "Town06"
+        ],
+        "validation_towns": [
+          "Town02"
+        ]
+      }
+    }
   }
 }

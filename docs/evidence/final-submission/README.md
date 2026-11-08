@@ -1,12 +1,11 @@
 # Final submission evidence index
 
 **BLOCKED BY CARLA SHADER/RENDERER INSTABILITY.** Live qualification is
-incomplete. The light checkpoint is also unavailable. The integrated candidate's
-[admission record](admission.json) binds 273 files for offline identity.
-Its source-bearing revision is `866e6dedd637641f9a6d28eef999eb89a89d7bdb`.
+incomplete. The traffic-light checkpoint is now supplied and verified. The integrated candidate's
+[admission record](admission.json) binds 274 files for offline identity.
+Its source-bearing revision is `85f83ad56d03ab1d3891cb1a851c213a04a8fcc1`.
 Subsequent documentation and evidence commits leave the bound inventory
-unchanged. Text hashes normalise CRLF to LF. The binary policy hash uses raw
-bytes.
+unchanged. Text hashes normalise CRLF to LF. The binary model hashes use raw bytes.
 
 ## Current live attempts
 
@@ -22,13 +21,13 @@ server launch profile was DX12, windowed 640×360, Low quality, no sound,
 normal rendering, RPC port 3000. The first basic attempt overlapped the
 offline suite. Subsequent driving attempts used `OMP_NUM_THREADS=1`,
 `OPENBLAS_NUM_THREADS=1`, and `MKL_NUM_THREADS=1`. Each retry's manifest gives its exact checkout
-revision and the same bound runtime inventory.
+revision and the inventory in effect for that attempt.
 
 | Case | Result and scope |
 | --- | --- |
 | [Town10HD_Opt basic S0](live/basic-attempt01/drive_report.json) | Goal reached, lane-centre p95 **0.089 m** on 1,618 scored ticks, no collisions, settings restored. **MEASURED_PASS_OVER_BUDGET**, control-step p95 **221.003 ms**. [Retry](live/basic-attempt02/result.json) blocked at CARLA preflight after the Town03 load failure. |
 | [Crossing pedestrian](live/pedestrian-attempt01/drive_report.json) | Walker entered the scored band at **16.05 s**, **22 brake ticks**, clear and resumed at **19.15 s**, zero collisions. No `hold` mode ticks appear in the per-tick log. Live stale/unknown hold and fresh-clearance release remain unverified. **MEASURED_PASS_OVER_BUDGET**, step p95 **52.996 ms**. |
-| [Red-light showcase](live/traffic-light-attempt01/result.json) | **BLOCKED_MISSING_MODEL**. The exact `models/light_v1.pt` checkpoint, hash, and retrieval location are unconfirmed. No current red stop, release, or delay result. |
+| [Red-light showcase](live/traffic-light-attempt01/result.json) | **BLOCKED_MISSING_MODEL**. This earlier attempt predates checkpoint inclusion. Live red stop, release, and delay remain unverified. |
 | [Stopped-car overtake](live/overtake-attempt01/drive_report.json) | **One completed pass**, return to route and goal reached, zero collisions, peak **2.342 m/s**. **MEASURED_PASS_OVER_BUDGET**, step p95 **59.915 ms**. |
 | [Parallel parking](live/parking-attempt01/drive_report.json) | **MEASURED_PASS**, 10 m configured gap, 9.25 m detected slot, final front/rear clearance **2.71/2.45 m**, lateral error magnitude **0.11 m**, heading error **0.1°**, zero collisions and settings restored. |
 | [RL cruise advisor](live/rl-attempt01/drive_report.json) | **319** decisions (22 at 3 m/s and 297 at 4 m/s), peak **3.998 m/s**, goal reached. At **36.25 s**, the 2.822 m/s target matched the 2.82 m/s sight cap and was below the advisor actions used. **MEASURED_PASS_OVER_BUDGET**, step p95 **58.763 ms**. |
@@ -38,7 +37,7 @@ revision and the same bound runtime inventory.
 Further live validation stopped after the shader crash. The unfinished
 Town03 turn, baseline timing retry, and further pedestrian HOLD and
 timing qualification are **BLOCKED BY CARLA SHADER/RENDERER INSTABILITY**.
-The traffic-light and rain cases additionally require the missing checkpoint.
+The traffic-light and rain cases now have the verified checkpoint. Their live checks remain blocked by CARLA shader/renderer instability.
 Interrupted attempts are failure records.
 
 The default timing gate allows at most 5% of steps above 50 ms. The
@@ -51,6 +50,11 @@ and the [historical G1 admission](../../gates/G1-admission.json) retain their
 original scope.
 
 ## Offline results
+
+- [Traffic-light model verification](offline/traffic-light-model.json) passed
+  58 focused tests, including CPU inference at the trained scale and
+  the showcase scale. The user-supplied `models/light_v1.pt` is tracked
+  and bound by its raw SHA-256 in the current admission.
 
 - Compileall, Ruff, simulator boundary and Sphinx warning-as-error build
   passed. The simulator boundary imported 181 core modules with simulator
