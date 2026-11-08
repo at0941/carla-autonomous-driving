@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED_BY_CARLA_RENDERER",
+  "restarts": 1,
+  "launch_pid": 24684,
+  "server_pid": 27804,
+  "carla_version": "0.9.16",
+  "host": "172.28.176.1",
+  "port": 3000,
+  "launch_arguments": ["-carla-rpc-port=3000", "-quality-level=Low", "-dx12", "-nosound", "-windowed", "-ResX=640", "-ResY=360"],
+  "world_preflight": "PASS",
+  "numerical_thread_limits": {"OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1"},
+  "timing_run_overlapped_offline_tests": false,
+  "further_live_attempts": "STOPPED"
+}

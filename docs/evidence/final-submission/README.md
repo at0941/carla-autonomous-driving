@@ -1,13 +1,36 @@
 # Final submission evidence index
 
-**BLOCKED BY CARLA SHADER/RENDERER INSTABILITY.** Live qualification is
-incomplete. The traffic-light checkpoint is now supplied and verified. The integrated candidate's
+**BLOCKED_BY_CARLA_RENDERER_FOR_FULL_LIVE_QUALIFICATION.** The final
+controlled recovery reached four completed scenarios before the Town03
+shader crash. The completed scenarios also exposed qualification failures. The integrated candidate's
 [admission record](admission.json) binds 274 files for offline identity.
 Its source-bearing revision is `85f83ad56d03ab1d3891cb1a851c213a04a8fcc1`.
 Subsequent documentation and evidence commits leave the bound inventory
 unchanged. Text hashes normalise CRLF to LF. The binary model hashes use raw bytes.
 
-## Current live attempts
+## Final controlled recovery, 8 November 2026
+
+The one fresh DX12/Low/port-3000 launch passed
+[TCP/RPC and empty-world preflight](live/final-recovery-20261108/world-preflight.log).
+All scenarios ran sequentially using revision
+`57c72a354a4cb966d86ac3b5cd31d0c41eb9c62c` and seed 5308. The run
+manifests record the exact inputs. No offline tests ran during timing qualification.
+
+| Case | Result |
+| --- | --- |
+| [Traffic light](live/final-recovery-20261108/traffic-light/drive_report.json) | **MEASURED_FAIL**. The verified checkpoint loaded. At junction 468 it read 51 `none` and one `green` while the governing light was red. The ego entered on red and never stood on red. Goal reached with zero collisions. Control-step p95 **71.237 ms**. |
+| [Pedestrian HOLD and clearance](live/final-recovery-20261108/pedestrian/drive_report.json) | **MEASURED_FAIL**. The pedestrian entered the scored corridor at **22.90 s** and the vehicle braked. At **24.00 s** it was stationary with `hold_state=blocked`. It stayed stationary with zero throttle during unknown evidence and stale-LiDAR faults. Fresh data showed `clear` by **28.50 s**, the walker cleared at **29.55 s**, and the vehicle resumed at **29.95 s**. Goal reached with zero collisions. The injected outage recorded **38 fault ticks** and the fault gate failed. Control-step p95 **53.242 ms**. |
+| [Normal runtime timing](live/final-recovery-20261108/basic/drive_report.json) | **MEASURED_PASS_OVER_BUDGET**. Goal reached, zero collisions, lane-centre p95 **0.074 m**. Control-step p95 **53.612 ms**. **11.4%** exceeded **50 ms**, against the allowed **5%**. |
+| [Moderate rain](live/final-recovery-20261108/rain/drive_report.json) | **MEASURED_FAIL**. Perception and control ran to goal with zero collisions and lane-centre p95 **0.118 m**. All 52 red-light reads were `none` and the ego entered on red. Control-step p95 **67.049 ms**. |
+| [Town03 turn](live/final-recovery-20261108/turn/result.json) | **BLOCKED_BY_CARLA_RENDERER**. Town03 load was interrupted by the confirmed Windows [shader compilation fatal error](live/final-recovery-20261108/renderer-crash.json) for the recovered process. Port 3000 stopped responding and no drive report or turn telemetry was produced. |
+
+Live work stopped after the confirmed crash. The completed red-light
+failures and timing overrun independently block full qualification.
+The pedestrian telemetry establishes the observed hold-and-release
+sequence for that injected-outage attempt. The scored fault and timing
+failures remain part of the result.
+
+## Earlier integrated live attempts
 
 See [live-summary.json](live-summary.json) for statuses, checks, and raw
 telemetry hashes. Each attempt directory under `live/` contains its
@@ -37,7 +60,7 @@ revision and the inventory in effect for that attempt.
 Further live validation stopped after the shader crash. The unfinished
 Town03 turn, baseline timing retry, and further pedestrian HOLD and
 timing qualification are **BLOCKED BY CARLA SHADER/RENDERER INSTABILITY**.
-The traffic-light and rain cases now have the verified checkpoint. Their live checks remain blocked by CARLA shader/renderer instability.
+These earlier attempts predate the final recovery above.
 Interrupted attempts are failure records.
 
 The default timing gate allows at most 5% of steps above 50 ms. The

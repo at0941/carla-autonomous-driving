@@ -523,5 +523,2056 @@
     "case": "turn",
     "seed": 5308,
     "map": "Town03"
+  },
+  "final-recovery-20261108/traffic-light": {
+    "status": "MEASURED_FAIL",
+    "runner_exit": 0,
+    "settings_restored": true,
+    "error": null,
+    "revision": "57c72a354a4cb966d86ac3b5cd31d0c41eb9c62c",
+    "case": "traffic-light",
+    "seed": 5308,
+    "map": "Town10HD_Opt",
+    "weather": "clear_noon",
+    "model_sha256": {
+      "models/light_v1.pt": "faee3f39042030774ee776067cb90cdbac625c59036674a14b3397d178caffab"
+    },
+    "end": "finished",
+    "collisions": [],
+    "checks": [
+      {
+        "check": "startup",
+        "status": "PASS",
+        "seconds": 1.0,
+        "route_pose_error_m": 1.875
+      },
+      {
+        "check": "no_collision",
+        "status": "PASS",
+        "events": []
+      },
+      {
+        "check": "red_light",
+        "status": "FAIL",
+        "note": "1 junction(s) entered on red; the front past the stop line on red (or moved off on red) at 1",
+        "classifier": true,
+        "mode": "scripted",
+        "junctions": [
+          {
+            "junction_id": 468,
+            "entry_s_m": 156.2,
+            "stop_line_s_m": 156.2,
+            "carla_stop_waypoint_s_m": 149.38,
+            "state_at_entry": "Red",
+            "stopped_on_red": false,
+            "stood_s": 0.0,
+            "red_at_front_s_m": 121.43,
+            "decided_red_at_front_s_m": null,
+            "stood_front_s_m": null,
+            "stood_short_of_line_m": null,
+            "past_line_on_red_m": 0.11,
+            "moved_on_red": false,
+            "readings": {
+              "red->green": 1,
+              "red->none": 51
+            }
+          }
+        ],
+        "red_entries": 1,
+        "red_line": 1,
+        "exercised": false
+      },
+      {
+        "check": "junction_lane_keeping",
+        "status": "REPORT",
+        "p95_m": 0.439,
+        "max_m": 0.452,
+        "ticks": 380,
+        "note": "dead-reckoned through the box; the footprint gate binds"
+      },
+      {
+        "check": "lane_keeping",
+        "status": "PASS",
+        "p95_m": 0.118,
+        "max_m": 0.138,
+        "ticks": 1158
+      },
+      {
+        "check": "lane_footprint",
+        "status": "PASS",
+        "max_corner_offset_m": 1.739,
+        "half_lane_m": 1.75,
+        "ticks": 1708
+      },
+      {
+        "check": "separation",
+        "status": "PASS",
+        "min_separation_m": 5.758,
+        "separation_ok": true,
+        "ticks": 1708
+      },
+      {
+        "check": "actor_tracking",
+        "status": "REPORT",
+        "available": true,
+        "match_m": 1.0,
+        "in_view_ticks": 225,
+        "matched_ticks": 225,
+        "matched_share": 1.0,
+        "missed_ticks": 0,
+        "not_judged_ticks": 0,
+        "longest_missed_s": 0.0,
+        "fragmented_ticks": 0,
+        "fragmented_with_radar_only_ticks": 0,
+        "twins_kept_why": {},
+        "second_track_set_cap_ticks": 0,
+        "track_ids": [
+          216
+        ],
+        "id_switches": 0,
+        "lead_ticks": 51,
+        "lead_is_actor_ticks": 51,
+        "false_lead_ticks": 0,
+        "false_lead_s": 0.0,
+        "actor_in_lane_not_lead_ticks": 27
+      },
+      {
+        "check": "prediction_coverage",
+        "status": "REPORT",
+        "available": true,
+        "match_m": 1.0,
+        "horizons": {
+          "1s": {
+            "judged_ticks": 246,
+            "covered_share": 0.996,
+            "body_covered_share": 0.972,
+            "centre_error_median_m": 0.11,
+            "centre_error_max_m": 1.45,
+            "worst_miss_m": 0.01,
+            "area_over_actor_median": 44.24
+          },
+          "2s": {
+            "judged_ticks": 246,
+            "covered_share": 0.984,
+            "body_covered_share": 0.967,
+            "centre_error_median_m": 0.14,
+            "centre_error_max_m": 2.65,
+            "worst_miss_m": 0.32,
+            "area_over_actor_median": 118.75
+          }
+        }
+      },
+      {
+        "check": "behaviour",
+        "status": "REPORT",
+        "restricted_s": 4.05,
+        "restricted_by_actor_s": 3.7,
+        "restricted_other_s": 0.35,
+        "time_lost_s": 2.53,
+        "time_lost_other_s": 0.01,
+        "other_causes_s": {
+          "cap: predicted conflict on the path": 0.3,
+          "cap: yielding to a road user crossing the path": 0.05
+        },
+        "brake_ticks": 20,
+        "brake_ticks_actor_share": 0.45,
+        "post_clear_restricted_s": 0.35,
+        "post_clear_restricted_by_actor_s": 0.0,
+        "post_clear_restricted_other_s": 0.35,
+        "post_clear_time_lost_s": 0.01,
+        "post_clear_time_lost_other_s": 0.01,
+        "post_clear_other_causes_s": {
+          "cap: predicted conflict on the path": 0.3,
+          "cap: yielding to a road user crossing the path": 0.05
+        },
+        "walker_cleared_s": 24.3,
+        "resumed_s": 24.3,
+        "post_clear_near_stops": 0,
+        "post_clear_progress_mps": 2.78
+      },
+      {
+        "check": "exercised",
+        "status": "PASS",
+        "condition": "the walker enters the ego's band (0.5 m margin) within 30 m ahead",
+        "exercised": true,
+        "at_s": 22.75
+      },
+      {
+        "check": "calibration",
+        "status": "PASS",
+        "keep_right_used_m": 7.792,
+        "map_lane_centre_to_kerb_m": 7.885,
+        "source": "measured at a standstill (10 sweeps)",
+        "summary": null,
+        "calibrating_ticks": 0
+      },
+      {
+        "check": "goal",
+        "status": "PASS",
+        "end": "finished",
+        "goal_distance_m": 2.717
+      },
+      {
+        "check": "no_stop_for_roadside_car",
+        "status": "FAIL",
+        "stopping_ticks": 2,
+        "min_speed_mps": 2.6,
+        "window_s_m": [
+          90.0,
+          140.0
+        ],
+        "obstacle_s_m": 120.0
+      },
+      {
+        "check": "brake_taps",
+        "status": "REPORT",
+        "count": 3,
+        "standstills": 0,
+        "taps": [
+          {
+            "s_m": 111.4,
+            "time_s": 42.8,
+            "reason": "predicted conflict on the path",
+            "min_speed_mps": 2.93,
+            "seconds": 0.1
+          },
+          {
+            "s_m": 147.0,
+            "time_s": 55.3,
+            "reason": "",
+            "min_speed_mps": 2.94,
+            "seconds": 0.05
+          },
+          {
+            "s_m": 199.3,
+            "time_s": 73.3,
+            "reason": "predicted conflict on the path",
+            "min_speed_mps": 2.88,
+            "seconds": 0.15
+          }
+        ]
+      },
+      {
+        "check": "junction_crossing",
+        "status": "REPORT",
+        "crossing_ticks": 503,
+        "handed_back": 1,
+        "junctions": [
+          {
+            "entry_s_m": 156.2,
+            "exit_s_m": 199.0,
+            "junction_id": 468
+          }
+        ]
+      },
+      {
+        "check": "speed",
+        "status": "PASS",
+        "max_mps": 3.018
+      },
+      {
+        "check": "comfort",
+        "status": "REPORT",
+        "window_s": 0.5,
+        "max_accel_mps2": 5.87,
+        "max_decel_mps2": 5.72,
+        "p95_decel_mps2": 0.58,
+        "max_jerk_mps3": 13.81,
+        "firm_braking": [
+          {
+            "s_m": 49.1,
+            "peak_decel_mps2": 5.72,
+            "seconds": 0.4,
+            "hard": true,
+            "from_mps": 2.96
+          }
+        ],
+        "firm_braking_count": 1,
+        "hard_braking_count": 1
+      },
+      {
+        "check": "faults",
+        "status": "PASS",
+        "share": 0.0,
+        "reasons": {}
+      },
+      {
+        "check": "driver_step_time",
+        "status": "REPORT",
+        "p50_ms": 44.366,
+        "p95_ms": 71.237,
+        "p99_ms": 94.272,
+        "max_ms": 811.019,
+        "target_ms": 50.0,
+        "over_target_share": 0.321,
+        "ticks": 1708,
+        "stages_ms": {
+          "drive": {
+            "p50": 14.3,
+            "p95": 22.2,
+            "max": 43.9,
+            "ticks": 1708
+          },
+          "driver.ego": {
+            "p50": 0.2,
+            "p95": 0.6,
+            "max": 1.6,
+            "ticks": 1708
+          },
+          "driver.classify": {
+            "p50": 3.9,
+            "p95": 5.7,
+            "max": 9.8,
+            "ticks": 1708
+          },
+          "driver.grid": {
+            "p50": 2.5,
+            "p95": 4.0,
+            "max": 9.4,
+            "ticks": 1708
+          },
+          "light": {
+            "p50": 20.2,
+            "p95": 25.4,
+            "max": 800.8,
+            "ticks": 427
+          },
+          "detect": {
+            "p50": 6.3,
+            "p95": 9.1,
+            "max": 16.6,
+            "ticks": 1688
+          },
+          "track": {
+            "p50": 15.9,
+            "p95": 22.7,
+            "max": 50.5,
+            "ticks": 1688
+          },
+          "plan": {
+            "p50": 3.3,
+            "p95": 5.9,
+            "max": 96.7,
+            "ticks": 1688
+          },
+          "driver.corridor": {
+            "p50": 2.3,
+            "p95": 3.7,
+            "max": 6.2,
+            "ticks": 1669
+          },
+          "driver.junction": {
+            "p50": 0.2,
+            "p95": 2.1,
+            "max": 24.2,
+            "ticks": 1669
+          },
+          "driver.obstacles": {
+            "p50": 3.9,
+            "p95": 7.4,
+            "max": 17.9,
+            "ticks": 1669
+          },
+          "driver.plan": {
+            "p50": 0.3,
+            "p95": 0.7,
+            "max": 1.4,
+            "ticks": 1669
+          },
+          "driver.control": {
+            "p50": 0.4,
+            "p95": 0.9,
+            "max": 1.9,
+            "ticks": 1669
+          }
+        },
+        "semantic_mode": "off",
+        "actuation_governed_by": "the whole step: the semantic work runs inside it",
+        "control_path_ms": {
+          "p50": 38.7,
+          "p95": 56.5,
+          "max": 137.7,
+          "over_target_share": 0.105,
+          "stages": [
+            "drive",
+            "detect",
+            "track",
+            "plan",
+            "semantic_submit"
+          ]
+        },
+        "optional_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "stages": [
+            "paint",
+            "road_model"
+          ]
+        },
+        "uninstrumented_ms": {
+          "p50": 1.3,
+          "p95": 2.0,
+          "max": 3.8
+        },
+        "response_budget": {
+          "tick_s": 0.05,
+          "governing": "whole step",
+          "governing_p99_s": 0.094,
+          "control_path_p99_s": 0.075,
+          "brake_lag_s": 0.25,
+          "worst_s": 0.394,
+          "allowed_s": 0.5,
+          "within": true
+        }
+      },
+      {
+        "check": "real_time",
+        "status": "OVER_BUDGET",
+        "over_target_share": 0.321,
+        "max_share": 0.05,
+        "target_ms": 50.0,
+        "p95_ms": 71.237,
+        "p99_ms": 94.272
+      },
+      {
+        "check": "sensor_to_actuator",
+        "status": "REPORT",
+        "delivery_ms": {
+          "p50": 32.01,
+          "p95": 42.99,
+          "p99": 49.79,
+          "max": 77.67
+        },
+        "record_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.03
+        },
+        "step_ms": {
+          "p50": 44.37,
+          "p95": 71.24,
+          "p99": 94.27,
+          "max": 811.02
+        },
+        "apply_ms": {
+          "p50": 0.16,
+          "p95": 0.26,
+          "p99": 0.41,
+          "max": 0.7
+        },
+        "sensor_to_actuator_ms": {
+          "p50": 77.13,
+          "p95": 107.46,
+          "p99": 140.3,
+          "max": 841.64
+        },
+        "target_ms": 50.0,
+        "over_target_share": 0.989,
+        "ticks": 1708,
+        "note": "wall clock; synchronous CARLA applies the command at the next world tick regardless"
+      },
+      {
+        "check": "latency_budget",
+        "status": "REPORT",
+        "needed_s": 0.19,
+        "max_s": 0.892,
+        "response_s": {
+          "planner ramp (PlannerConfig.decel_mps2)": 0.0,
+          "predicted conflict (StackConfig.conflict_decel_mps2)": 0.0,
+          "following worst case (FollowingConfig.ego_brake_mps2)": 0.5,
+          "observability bound (PlannerConfig.sight_response_s)": 0.25
+        },
+        "covered": {
+          "planner ramp (PlannerConfig.decel_mps2)": false,
+          "predicted conflict (StackConfig.conflict_decel_mps2)": false,
+          "following worst case (FollowingConfig.ego_brake_mps2)": true,
+          "observability bound (PlannerConfig.sight_response_s)": true
+        },
+        "lag_at_cruise_m": 0.57,
+        "stop_gap_m": 2.5
+      },
+      {
+        "check": "sight_bound",
+        "status": "PASS",
+        "ticks": 1669,
+        "over_ticks": 0,
+        "over_brief_ticks": 3,
+        "over_while_slowing_ticks": 0,
+        "longest_over_s": 0.15,
+        "over_distance_m": 0.4,
+        "max_excess_mps": 0.42,
+        "min_bound_mps": 2.48,
+        "tolerance_mps": 0.3,
+        "response_ticks": 10,
+        "recover_s": 1.0
+      },
+      {
+        "check": "kerb_bias",
+        "status": "REPORT",
+        "lanes_between": [
+          "Driving",
+          "Shoulder",
+          "Shoulder"
+        ],
+        "detected_kerb_bias_m": -0.074,
+        "note": "bias > 0: the LiDAR kerb is found closer to the car than the map's."
+      }
+    ],
+    "drive_log_sha256_uncompressed": "694d167de14893921373f9c234ea5cd9d546573379cd91f9333e8f8753dd09b6",
+    "drive_log_ticks": 1708
+  },
+  "final-recovery-20261108/pedestrian": {
+    "status": "MEASURED_FAIL",
+    "runner_exit": 0,
+    "settings_restored": true,
+    "error": null,
+    "revision": "57c72a354a4cb966d86ac3b5cd31d0c41eb9c62c",
+    "case": "pedestrian",
+    "seed": 5308,
+    "map": "Town10HD_Opt",
+    "weather": "clear_noon",
+    "model_sha256": {},
+    "end": "finished",
+    "collisions": [],
+    "checks": [
+      {
+        "check": "startup",
+        "status": "PASS",
+        "seconds": 1.0,
+        "route_pose_error_m": 1.874
+      },
+      {
+        "check": "no_collision",
+        "status": "PASS",
+        "events": []
+      },
+      {
+        "check": "lane_keeping",
+        "status": "PASS",
+        "p95_m": 0.128,
+        "max_m": 0.131,
+        "ticks": 496
+      },
+      {
+        "check": "lane_footprint",
+        "status": "PASS",
+        "max_corner_offset_m": 1.283,
+        "half_lane_m": 1.75,
+        "ticks": 867
+      },
+      {
+        "check": "separation",
+        "status": "PASS",
+        "min_separation_m": 2.63,
+        "separation_ok": true,
+        "ticks": 867
+      },
+      {
+        "check": "actor_tracking",
+        "status": "REPORT",
+        "available": true,
+        "match_m": 1.0,
+        "in_view_ticks": 751,
+        "matched_ticks": 681,
+        "matched_share": 0.907,
+        "missed_ticks": 70,
+        "not_judged_ticks": 0,
+        "longest_missed_s": 2.0,
+        "fragmented_ticks": 10,
+        "fragmented_with_radar_only_ticks": 0,
+        "twins_kept_why": {},
+        "second_track_set_cap_ticks": 0,
+        "track_ids": [
+          69
+        ],
+        "id_switches": 0,
+        "lead_ticks": 79,
+        "lead_is_actor_ticks": 75,
+        "false_lead_ticks": 4,
+        "false_lead_s": 0.2,
+        "actor_in_lane_not_lead_ticks": 99
+      },
+      {
+        "check": "prediction_coverage",
+        "status": "REPORT",
+        "available": true,
+        "match_m": 1.0,
+        "horizons": {
+          "1s": {
+            "judged_ticks": 378,
+            "covered_share": 1.0,
+            "body_covered_share": 0.997,
+            "centre_error_median_m": 0.12,
+            "centre_error_max_m": 1.1,
+            "worst_miss_m": null,
+            "area_over_actor_median": 48.81
+          },
+          "2s": {
+            "judged_ticks": 378,
+            "covered_share": 1.0,
+            "body_covered_share": 1.0,
+            "centre_error_median_m": 0.14,
+            "centre_error_max_m": 1.64,
+            "worst_miss_m": null,
+            "area_over_actor_median": 131.28
+          }
+        }
+      },
+      {
+        "check": "behaviour",
+        "status": "REPORT",
+        "restricted_s": 9.7,
+        "restricted_by_actor_s": 6.6,
+        "restricted_other_s": 3.1,
+        "time_lost_s": 8.15,
+        "time_lost_other_s": 2.66,
+        "other_causes_s": {
+          "cap: predicted conflict on the path": 2.55,
+          "cap: provisional: a young vehicle off the road": 0.35,
+          "cap: yielding to a road user crossing the path": 0.2
+        },
+        "brake_ticks": 28,
+        "brake_ticks_actor_share": 0.357,
+        "post_clear_restricted_s": 0.0,
+        "post_clear_restricted_by_actor_s": 0.0,
+        "post_clear_restricted_other_s": 0.0,
+        "post_clear_time_lost_s": 0.0,
+        "post_clear_time_lost_other_s": 0.0,
+        "post_clear_other_causes_s": {},
+        "walker_cleared_s": 29.55,
+        "resumed_s": 29.95,
+        "post_clear_near_stops": 0,
+        "post_clear_progress_mps": 1.58
+      },
+      {
+        "check": "exercised",
+        "status": "PASS",
+        "condition": "the walker enters the ego's band (0.5 m margin) within 30 m ahead",
+        "exercised": true,
+        "at_s": 22.9
+      },
+      {
+        "check": "calibration",
+        "status": "PASS",
+        "keep_right_used_m": 4.134,
+        "map_lane_centre_to_kerb_m": 4.385,
+        "source": "measured at a standstill (10 sweeps)",
+        "summary": null,
+        "calibrating_ticks": 0
+      },
+      {
+        "check": "completion",
+        "status": "PASS",
+        "required": "yield while the walker is in the path, then resume and reach the goal",
+        "end": "finished",
+        "goal_distance_m": 2.812,
+        "entry_speed_mps": 0.0,
+        "yield_speed_mps": 0.0,
+        "yielded": true,
+        "walker_cleared": true,
+        "resumed": true
+      },
+      {
+        "check": "speed",
+        "status": "PASS",
+        "max_mps": 2.402
+      },
+      {
+        "check": "comfort",
+        "status": "REPORT",
+        "window_s": 0.5,
+        "max_accel_mps2": 4.8,
+        "max_decel_mps2": 4.05,
+        "p95_decel_mps2": 1.66,
+        "max_jerk_mps3": 14.99,
+        "firm_braking": [
+          {
+            "s_m": 1.9,
+            "peak_decel_mps2": 3.77,
+            "seconds": 0.45,
+            "hard": false,
+            "from_mps": 1.87
+          },
+          {
+            "s_m": 14.8,
+            "peak_decel_mps2": 4.05,
+            "seconds": 0.45,
+            "hard": false,
+            "from_mps": 2.04
+          },
+          {
+            "s_m": 31.7,
+            "peak_decel_mps2": 3.72,
+            "seconds": 0.25,
+            "hard": false,
+            "from_mps": 1.97
+          },
+          {
+            "s_m": 34.0,
+            "peak_decel_mps2": 3.77,
+            "seconds": 0.3,
+            "hard": false,
+            "from_mps": 1.78
+          },
+          {
+            "s_m": 34.7,
+            "peak_decel_mps2": 4.05,
+            "seconds": 0.1,
+            "hard": false,
+            "from_mps": 2.02
+          }
+        ],
+        "firm_braking_count": 5,
+        "hard_braking_count": 0
+      },
+      {
+        "check": "faults",
+        "status": "FAIL",
+        "share": 0.045,
+        "reasons": {
+          "LiDAR older than 0.15 s": 38
+        }
+      },
+      {
+        "check": "driver_step_time",
+        "status": "REPORT",
+        "p50_ms": 43.346,
+        "p95_ms": 53.242,
+        "p99_ms": 63.342,
+        "max_ms": 70.224,
+        "target_ms": 50.0,
+        "over_target_share": 0.113,
+        "ticks": 867,
+        "stages_ms": {
+          "drive": {
+            "p50": 11.3,
+            "p95": 15.0,
+            "max": 30.9,
+            "ticks": 867
+          },
+          "driver.ego": {
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.9,
+            "ticks": 867
+          },
+          "driver.classify": {
+            "p50": 2.1,
+            "p95": 4.6,
+            "max": 9.9,
+            "ticks": 867
+          },
+          "driver.grid": {
+            "p50": 2.4,
+            "p95": 3.7,
+            "max": 9.0,
+            "ticks": 867
+          },
+          "semantic_submit": {
+            "p50": 0.2,
+            "p95": 1.6,
+            "max": 4.4,
+            "ticks": 807
+          },
+          "detect": {
+            "p50": 7.0,
+            "p95": 8.8,
+            "max": 15.4,
+            "ticks": 807
+          },
+          "track": {
+            "p50": 18.4,
+            "p95": 23.0,
+            "max": 40.5,
+            "ticks": 807
+          },
+          "plan": {
+            "p50": 3.8,
+            "p95": 8.3,
+            "max": 19.8,
+            "ticks": 807
+          },
+          "driver.corridor": {
+            "p50": 1.9,
+            "p95": 2.9,
+            "max": 5.6,
+            "ticks": 828
+          },
+          "driver.junction": {
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 1.7,
+            "ticks": 790
+          },
+          "driver.obstacles": {
+            "p50": 3.3,
+            "p95": 4.7,
+            "max": 7.2,
+            "ticks": 790
+          },
+          "driver.plan": {
+            "p50": 0.3,
+            "p95": 1.2,
+            "max": 1.8,
+            "ticks": 790
+          },
+          "driver.control": {
+            "p50": 0.3,
+            "p95": 0.5,
+            "max": 1.1,
+            "ticks": 790
+          }
+        },
+        "semantic_mode": "thread",
+        "actuation_governed_by": "the whole step: the semantic work runs on its worker thread, outside it",
+        "control_path_ms": {
+          "p50": 41.5,
+          "p95": 50.8,
+          "max": 67.1,
+          "over_target_share": 0.062,
+          "stages": [
+            "drive",
+            "detect",
+            "track",
+            "plan",
+            "semantic_submit"
+          ]
+        },
+        "optional_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "stages": [
+            "paint",
+            "road_model"
+          ]
+        },
+        "uninstrumented_ms": {
+          "p50": 1.9,
+          "p95": 2.7,
+          "max": 7.4
+        },
+        "response_budget": {
+          "tick_s": 0.05,
+          "governing": "whole step",
+          "governing_p99_s": 0.063,
+          "control_path_p99_s": 0.061,
+          "brake_lag_s": 0.25,
+          "worst_s": 0.363,
+          "allowed_s": 0.5,
+          "within": true
+        }
+      },
+      {
+        "check": "real_time",
+        "status": "OVER_BUDGET",
+        "over_target_share": 0.113,
+        "max_share": 0.05,
+        "target_ms": 50.0,
+        "p95_ms": 53.242,
+        "p99_ms": 63.342
+      },
+      {
+        "check": "sensor_to_actuator",
+        "status": "REPORT",
+        "delivery_ms": {
+          "p50": 32.45,
+          "p95": 43.29,
+          "p99": 52.59,
+          "max": 66.75
+        },
+        "record_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.07
+        },
+        "step_ms": {
+          "p50": 43.35,
+          "p95": 53.24,
+          "p99": 63.34,
+          "max": 70.22
+        },
+        "apply_ms": {
+          "p50": 0.17,
+          "p95": 0.41,
+          "p99": 5.97,
+          "max": 7.2
+        },
+        "sensor_to_actuator_ms": {
+          "p50": 76.75,
+          "p95": 93.92,
+          "p99": 108.64,
+          "max": 122.12
+        },
+        "target_ms": 50.0,
+        "over_target_share": 0.938,
+        "ticks": 867,
+        "note": "wall clock; synchronous CARLA applies the command at the next world tick regardless"
+      },
+      {
+        "check": "latency_budget",
+        "status": "REPORT",
+        "needed_s": 0.159,
+        "max_s": 0.172,
+        "response_s": {
+          "planner ramp (PlannerConfig.decel_mps2)": 0.0,
+          "predicted conflict (StackConfig.conflict_decel_mps2)": 0.0,
+          "following worst case (FollowingConfig.ego_brake_mps2)": 0.5,
+          "observability bound (PlannerConfig.sight_response_s)": 0.25
+        },
+        "covered": {
+          "planner ramp (PlannerConfig.decel_mps2)": false,
+          "predicted conflict (StackConfig.conflict_decel_mps2)": false,
+          "following worst case (FollowingConfig.ego_brake_mps2)": true,
+          "observability bound (PlannerConfig.sight_response_s)": true
+        },
+        "lag_at_cruise_m": 0.32,
+        "stop_gap_m": 2.5
+      },
+      {
+        "check": "sight_bound",
+        "status": "PASS",
+        "ticks": 788,
+        "over_ticks": 0,
+        "over_brief_ticks": 0,
+        "over_while_slowing_ticks": 0,
+        "longest_over_s": 0.0,
+        "over_distance_m": 0.0,
+        "max_excess_mps": 0.0,
+        "min_bound_mps": 2.2,
+        "tolerance_mps": 0.3,
+        "response_ticks": 10,
+        "recover_s": 1.0
+      },
+      {
+        "check": "semantic_worker",
+        "status": "REPORT",
+        "submitted": 605,
+        "dropped": 0,
+        "segmented": 403,
+        "built": 202,
+        "taken": 202,
+        "stale_epoch": 0,
+        "stale_age": 0,
+        "stale_wall": 0,
+        "late_wall": 0,
+        "errors": 0,
+        "dropped_share": 0.0,
+        "error_share": 0.0,
+        "stale_share": 0.0,
+        "late_share": 0.0,
+        "takes": 202,
+        "sim_age_s": {
+          "p50": 0.05,
+          "p95": 0.05,
+          "max": 0.05
+        },
+        "wall_age_ms": {
+          "p50": 50.0,
+          "p95": 61.195,
+          "max": 80.8
+        },
+        "queue_wait_ms": {
+          "p50": 3.1,
+          "p95": 4.9,
+          "max": 6.3
+        },
+        "run_ms": {
+          "p50": 9.95,
+          "p95": 13.685,
+          "max": 25.0
+        },
+        "last_error": null
+      },
+      {
+        "check": "semantic_shadow",
+        "status": "REPORT",
+        "ticks": 197,
+        "with_evidence_ticks": 196,
+        "coverage_median": 0.725,
+        "coverage_p10": 0.346,
+        "road_share_median": 1.0,
+        "road_share_p10": 1.0,
+        "pavement_share_mean": 0.0,
+        "mostly_pavement_ticks": 0,
+        "right_edge_ticks": 0,
+        "note": "logged only: no rule reads the segmenter's output",
+        "by_section": {
+          "far": {
+            "ticks": 197,
+            "coverage_median": 0.181,
+            "edge_ticks": 0,
+            "missed_share": 1.0
+          },
+          "mid": {
+            "ticks": 197,
+            "coverage_median": 0.863,
+            "edge_ticks": 0,
+            "missed_share": 1.0
+          },
+          "near": {
+            "ticks": 197,
+            "coverage_median": 0.863,
+            "edge_ticks": 0,
+            "missed_share": 1.0
+          }
+        },
+        "by_mode": {
+          "driving": {
+            "ticks": 174,
+            "coverage_median": 0.728,
+            "edge_ticks": 0,
+            "missed_share": null
+          },
+          "stopping": {
+            "ticks": 23,
+            "coverage_median": 0.256,
+            "edge_ticks": 0,
+            "missed_share": null
+          }
+        }
+      },
+      {
+        "check": "kerb_bias",
+        "status": "REPORT",
+        "lanes_between": [
+          "Shoulder",
+          "Shoulder"
+        ],
+        "detected_kerb_bias_m": 0.167,
+        "note": "bias > 0: the LiDAR kerb is found closer to the car than the map's."
+      }
+    ],
+    "drive_log_sha256_uncompressed": "edd2eafd2a3733e9ed26395954a2443c3c8d2b80f8fd6c7c08424b8557fd9bc9",
+    "drive_log_ticks": 867,
+    "hold_trace": [
+      {
+        "time_s": 24.0,
+        "mode": "stopping",
+        "speed_mps": 0.0,
+        "hold_state": "blocked",
+        "reason": "obstacle",
+        "throttle": 0.0,
+        "brake": 0.5
+      },
+      {
+        "time_s": 25.0,
+        "mode": "stopping",
+        "speed_mps": 0.0,
+        "hold_state": "unknown",
+        "reason": "obstacle_hold",
+        "throttle": 0.0,
+        "brake": 0.5
+      },
+      {
+        "time_s": 25.5,
+        "mode": "fault",
+        "speed_mps": 0.0,
+        "hold_state": null,
+        "reason": "LiDAR older than 0.15 s",
+        "throttle": 0.0,
+        "brake": 0.6
+      },
+      {
+        "time_s": 27.0,
+        "mode": "stopping",
+        "speed_mps": 0.0,
+        "hold_state": "blocked",
+        "reason": "obstacle",
+        "throttle": 0.0,
+        "brake": 0.5
+      },
+      {
+        "time_s": 28.5,
+        "mode": "stopping",
+        "speed_mps": 0.0,
+        "hold_state": "clear",
+        "reason": "obstacle_hold",
+        "throttle": 0.0,
+        "brake": 0.5
+      },
+      {
+        "time_s": 29.55,
+        "mode": "stopping",
+        "speed_mps": 0.0,
+        "hold_state": "",
+        "reason": "",
+        "throttle": 0.0,
+        "brake": 0.5
+      },
+      {
+        "time_s": 29.95,
+        "mode": "driving",
+        "speed_mps": 0.545,
+        "hold_state": "",
+        "reason": "",
+        "throttle": 0.733,
+        "brake": 0.0
+      }
+    ]
+  },
+  "final-recovery-20261108/basic": {
+    "status": "MEASURED_PASS_OVER_BUDGET",
+    "runner_exit": 0,
+    "settings_restored": true,
+    "error": null,
+    "revision": "57c72a354a4cb966d86ac3b5cd31d0c41eb9c62c",
+    "case": "basic",
+    "seed": 5308,
+    "map": "Town10HD_Opt",
+    "weather": "clear_noon",
+    "model_sha256": {},
+    "end": "finished",
+    "collisions": [],
+    "checks": [
+      {
+        "check": "startup",
+        "status": "PASS",
+        "seconds": 1.0,
+        "route_pose_error_m": 1.875
+      },
+      {
+        "check": "no_collision",
+        "status": "PASS",
+        "events": []
+      },
+      {
+        "check": "red_light",
+        "status": "REPORT",
+        "note": "no red entry",
+        "classifier": false,
+        "mode": "unchanged",
+        "junctions": [
+          {
+            "junction_id": 468,
+            "entry_s_m": 156.2,
+            "stop_line_s_m": 156.2,
+            "carla_stop_waypoint_s_m": 149.38,
+            "state_at_entry": "Green",
+            "stopped_on_red": false,
+            "stood_s": 0.0,
+            "red_at_front_s_m": null,
+            "decided_red_at_front_s_m": null,
+            "stood_front_s_m": null,
+            "stood_short_of_line_m": null,
+            "past_line_on_red_m": null,
+            "moved_on_red": false,
+            "readings": {}
+          }
+        ],
+        "red_entries": 0,
+        "red_line": 0,
+        "exercised": false
+      },
+      {
+        "check": "junction_lane_keeping",
+        "status": "REPORT",
+        "p95_m": 0.409,
+        "max_m": 0.421,
+        "ticks": 561,
+        "note": "dead-reckoned through the box; the footprint gate binds"
+      },
+      {
+        "check": "lane_keeping",
+        "status": "PASS",
+        "p95_m": 0.074,
+        "max_m": 0.097,
+        "ticks": 1614
+      },
+      {
+        "check": "lane_footprint",
+        "status": "PASS",
+        "max_corner_offset_m": 1.741,
+        "half_lane_m": 1.75,
+        "ticks": 2399
+      },
+      {
+        "check": "calibration",
+        "status": "PASS",
+        "keep_right_used_m": 7.792,
+        "map_lane_centre_to_kerb_m": 7.885,
+        "source": "measured at a standstill (10 sweeps)",
+        "summary": null,
+        "calibrating_ticks": 0
+      },
+      {
+        "check": "goal",
+        "status": "PASS",
+        "end": "finished",
+        "goal_distance_m": 2.352
+      },
+      {
+        "check": "brake_taps",
+        "status": "REPORT",
+        "count": 0,
+        "standstills": 0,
+        "taps": []
+      },
+      {
+        "check": "junction_crossing",
+        "status": "REPORT",
+        "crossing_ticks": 766,
+        "handed_back": 1,
+        "junctions": [
+          {
+            "entry_s_m": 156.2,
+            "exit_s_m": 199.0,
+            "junction_id": 468
+          }
+        ]
+      },
+      {
+        "check": "speed",
+        "status": "PASS",
+        "max_mps": 2.342
+      },
+      {
+        "check": "comfort",
+        "status": "REPORT",
+        "window_s": 0.5,
+        "max_accel_mps2": 4.68,
+        "max_decel_mps2": 3.47,
+        "p95_decel_mps2": 0.09,
+        "max_jerk_mps3": 11.93,
+        "firm_braking": [
+          {
+            "s_m": 193.0,
+            "peak_decel_mps2": 3.47,
+            "seconds": 0.25,
+            "hard": false,
+            "from_mps": 1.94
+          }
+        ],
+        "firm_braking_count": 1,
+        "hard_braking_count": 0
+      },
+      {
+        "check": "faults",
+        "status": "PASS",
+        "share": 0.0,
+        "reasons": {}
+      },
+      {
+        "check": "driver_step_time",
+        "status": "REPORT",
+        "p50_ms": 37.63,
+        "p95_ms": 53.612,
+        "p99_ms": 60.67,
+        "max_ms": 126.377,
+        "target_ms": 50.0,
+        "over_target_share": 0.114,
+        "ticks": 2399,
+        "stages_ms": {
+          "drive": {
+            "p50": 13.2,
+            "p95": 18.4,
+            "max": 36.0,
+            "ticks": 2399
+          },
+          "driver.ego": {
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.7,
+            "ticks": 2399
+          },
+          "driver.classify": {
+            "p50": 4.0,
+            "p95": 4.8,
+            "max": 9.1,
+            "ticks": 2399
+          },
+          "driver.grid": {
+            "p50": 2.5,
+            "p95": 3.2,
+            "max": 8.9,
+            "ticks": 2399
+          },
+          "semantic_submit": {
+            "p50": 0.2,
+            "p95": 1.8,
+            "max": 3.6,
+            "ticks": 2379
+          },
+          "detect": {
+            "p50": 6.1,
+            "p95": 8.0,
+            "max": 14.3,
+            "ticks": 2379
+          },
+          "track": {
+            "p50": 14.6,
+            "p95": 21.6,
+            "max": 30.8,
+            "ticks": 2379
+          },
+          "plan": {
+            "p50": 2.9,
+            "p95": 5.3,
+            "max": 80.7,
+            "ticks": 2379
+          },
+          "driver.corridor": {
+            "p50": 1.9,
+            "p95": 2.5,
+            "max": 4.3,
+            "ticks": 2360
+          },
+          "driver.junction": {
+            "p50": 0.2,
+            "p95": 0.9,
+            "max": 18.4,
+            "ticks": 2360
+          },
+          "driver.obstacles": {
+            "p50": 3.8,
+            "p95": 6.7,
+            "max": 13.0,
+            "ticks": 2360
+          },
+          "driver.plan": {
+            "p50": 0.3,
+            "p95": 0.5,
+            "max": 1.0,
+            "ticks": 2360
+          },
+          "driver.control": {
+            "p50": 0.4,
+            "p95": 0.8,
+            "max": 1.7,
+            "ticks": 2360
+          }
+        },
+        "semantic_mode": "thread",
+        "actuation_governed_by": "the whole step: the semantic work runs on its worker thread, outside it",
+        "control_path_ms": {
+          "p50": 36.2,
+          "p95": 51.0,
+          "max": 123.4,
+          "over_target_share": 0.066,
+          "stages": [
+            "drive",
+            "detect",
+            "track",
+            "plan",
+            "semantic_submit"
+          ]
+        },
+        "optional_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "stages": [
+            "paint",
+            "road_model"
+          ]
+        },
+        "uninstrumented_ms": {
+          "p50": 1.3,
+          "p95": 2.7,
+          "max": 11.4
+        },
+        "response_budget": {
+          "tick_s": 0.05,
+          "governing": "whole step",
+          "governing_p99_s": 0.061,
+          "control_path_p99_s": 0.058,
+          "brake_lag_s": 0.25,
+          "worst_s": 0.361,
+          "allowed_s": 0.5,
+          "within": true
+        }
+      },
+      {
+        "check": "real_time",
+        "status": "OVER_BUDGET",
+        "over_target_share": 0.114,
+        "max_share": 0.05,
+        "target_ms": 50.0,
+        "p95_ms": 53.612,
+        "p99_ms": 60.67
+      },
+      {
+        "check": "sensor_to_actuator",
+        "status": "REPORT",
+        "delivery_ms": {
+          "p50": 32.1,
+          "p95": 37.34,
+          "p99": 41.29,
+          "max": 60.16
+        },
+        "record_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.04
+        },
+        "step_ms": {
+          "p50": 37.63,
+          "p95": 53.61,
+          "p99": 60.67,
+          "max": 126.38
+        },
+        "apply_ms": {
+          "p50": 0.17,
+          "p95": 0.3,
+          "p99": 4.55,
+          "max": 10.42
+        },
+        "sensor_to_actuator_ms": {
+          "p50": 71.42,
+          "p95": 87.72,
+          "p99": 95.13,
+          "max": 156.25
+        },
+        "target_ms": 50.0,
+        "over_target_share": 0.992,
+        "ticks": 2399,
+        "note": "wall clock; synchronous CARLA applies the command at the next world tick regardless"
+      },
+      {
+        "check": "latency_budget",
+        "status": "REPORT",
+        "needed_s": 0.145,
+        "max_s": 0.206,
+        "response_s": {
+          "planner ramp (PlannerConfig.decel_mps2)": 0.0,
+          "predicted conflict (StackConfig.conflict_decel_mps2)": 0.0,
+          "following worst case (FollowingConfig.ego_brake_mps2)": 0.5,
+          "observability bound (PlannerConfig.sight_response_s)": 0.25
+        },
+        "covered": {
+          "planner ramp (PlannerConfig.decel_mps2)": false,
+          "predicted conflict (StackConfig.conflict_decel_mps2)": false,
+          "following worst case (FollowingConfig.ego_brake_mps2)": true,
+          "observability bound (PlannerConfig.sight_response_s)": true
+        },
+        "lag_at_cruise_m": 0.29,
+        "stop_gap_m": 2.5
+      },
+      {
+        "check": "sight_bound",
+        "status": "PASS",
+        "ticks": 2360,
+        "over_ticks": 0,
+        "over_brief_ticks": 0,
+        "over_while_slowing_ticks": 0,
+        "longest_over_s": 0.0,
+        "over_distance_m": 0.0,
+        "max_excess_mps": 0.0,
+        "min_bound_mps": 2.08,
+        "tolerance_mps": 0.3,
+        "response_ticks": 10,
+        "recover_s": 1.0
+      },
+      {
+        "check": "semantic_worker",
+        "status": "REPORT",
+        "submitted": 1784,
+        "dropped": 0,
+        "segmented": 1189,
+        "built": 595,
+        "taken": 595,
+        "stale_epoch": 0,
+        "stale_age": 0,
+        "stale_wall": 0,
+        "late_wall": 0,
+        "errors": 0,
+        "dropped_share": 0.0,
+        "error_share": 0.0,
+        "stale_share": 0.0,
+        "late_share": 0.0,
+        "takes": 595,
+        "sim_age_s": {
+          "p50": 0.05,
+          "p95": 0.05,
+          "max": 0.05
+        },
+        "wall_age_ms": {
+          "p50": 49.7,
+          "p95": 58.0,
+          "max": 200.4
+        },
+        "queue_wait_ms": {
+          "p50": 2.0,
+          "p95": 3.4,
+          "max": 5.6
+        },
+        "run_ms": {
+          "p50": 9.6,
+          "p95": 11.8,
+          "max": 13.0
+        },
+        "last_error": null
+      },
+      {
+        "check": "semantic_shadow",
+        "status": "REPORT",
+        "ticks": 590,
+        "with_evidence_ticks": 589,
+        "coverage_median": 0.75,
+        "coverage_p10": 0.721,
+        "road_share_median": 1.0,
+        "road_share_p10": 1.0,
+        "pavement_share_mean": 0.0,
+        "mostly_pavement_ticks": 0,
+        "right_edge_ticks": 0,
+        "note": "logged only: no rule reads the segmenter's output",
+        "by_section": {
+          "far": {
+            "ticks": 590,
+            "coverage_median": 0.159,
+            "edge_ticks": 0,
+            "missed_share": 1.0
+          },
+          "mid": {
+            "ticks": 590,
+            "coverage_median": 0.894,
+            "edge_ticks": 0,
+            "missed_share": 1.0
+          },
+          "near": {
+            "ticks": 590,
+            "coverage_median": 0.925,
+            "edge_ticks": 0,
+            "missed_share": 1.0
+          }
+        },
+        "by_mode": {
+          "driving": {
+            "ticks": 590,
+            "coverage_median": 0.75,
+            "edge_ticks": 0,
+            "missed_share": null
+          }
+        }
+      },
+      {
+        "check": "kerb_bias",
+        "status": "REPORT",
+        "lanes_between": [
+          "Driving",
+          "Shoulder",
+          "Shoulder"
+        ],
+        "detected_kerb_bias_m": -0.078,
+        "note": "bias > 0: the LiDAR kerb is found closer to the car than the map's."
+      }
+    ],
+    "drive_log_sha256_uncompressed": "88680891cbbc8a7ce4deb3f7c83e97b386243d0303c298ae4640a0902f48793c",
+    "drive_log_ticks": 2399
+  },
+  "final-recovery-20261108/rain": {
+    "status": "MEASURED_FAIL",
+    "runner_exit": 0,
+    "settings_restored": true,
+    "error": null,
+    "revision": "57c72a354a4cb966d86ac3b5cd31d0c41eb9c62c",
+    "case": "rain",
+    "seed": 5308,
+    "map": "Town10HD_Opt",
+    "weather": "moderate_rain",
+    "model_sha256": {
+      "models/light_v1.pt": "faee3f39042030774ee776067cb90cdbac625c59036674a14b3397d178caffab"
+    },
+    "end": "finished",
+    "collisions": [],
+    "checks": [
+      {
+        "check": "startup",
+        "status": "PASS",
+        "seconds": 1.0,
+        "route_pose_error_m": 1.875
+      },
+      {
+        "check": "no_collision",
+        "status": "PASS",
+        "events": []
+      },
+      {
+        "check": "red_light",
+        "status": "FAIL",
+        "note": "1 junction(s) entered on red; the front past the stop line on red (or moved off on red) at 1",
+        "classifier": true,
+        "mode": "scripted",
+        "junctions": [
+          {
+            "junction_id": 468,
+            "entry_s_m": 156.2,
+            "stop_line_s_m": 156.2,
+            "carla_stop_waypoint_s_m": 149.38,
+            "state_at_entry": "Red",
+            "stopped_on_red": false,
+            "stood_s": 0.0,
+            "red_at_front_s_m": 121.43,
+            "decided_red_at_front_s_m": null,
+            "stood_front_s_m": null,
+            "stood_short_of_line_m": null,
+            "past_line_on_red_m": 0.11,
+            "moved_on_red": false,
+            "readings": {
+              "red->none": 52
+            }
+          }
+        ],
+        "red_entries": 1,
+        "red_line": 1,
+        "exercised": false
+      },
+      {
+        "check": "junction_lane_keeping",
+        "status": "REPORT",
+        "p95_m": 0.439,
+        "max_m": 0.452,
+        "ticks": 380,
+        "note": "dead-reckoned through the box; the footprint gate binds"
+      },
+      {
+        "check": "lane_keeping",
+        "status": "PASS",
+        "p95_m": 0.118,
+        "max_m": 0.138,
+        "ticks": 1158
+      },
+      {
+        "check": "lane_footprint",
+        "status": "PASS",
+        "max_corner_offset_m": 1.739,
+        "half_lane_m": 1.75,
+        "ticks": 1708
+      },
+      {
+        "check": "separation",
+        "status": "PASS",
+        "min_separation_m": 5.758,
+        "separation_ok": true,
+        "ticks": 1708
+      },
+      {
+        "check": "actor_tracking",
+        "status": "REPORT",
+        "available": true,
+        "match_m": 1.0,
+        "in_view_ticks": 225,
+        "matched_ticks": 225,
+        "matched_share": 1.0,
+        "missed_ticks": 0,
+        "not_judged_ticks": 0,
+        "longest_missed_s": 0.0,
+        "fragmented_ticks": 0,
+        "fragmented_with_radar_only_ticks": 0,
+        "twins_kept_why": {},
+        "second_track_set_cap_ticks": 0,
+        "track_ids": [
+          216
+        ],
+        "id_switches": 0,
+        "lead_ticks": 51,
+        "lead_is_actor_ticks": 51,
+        "false_lead_ticks": 0,
+        "false_lead_s": 0.0,
+        "actor_in_lane_not_lead_ticks": 27
+      },
+      {
+        "check": "prediction_coverage",
+        "status": "REPORT",
+        "available": true,
+        "match_m": 1.0,
+        "horizons": {
+          "1s": {
+            "judged_ticks": 246,
+            "covered_share": 0.996,
+            "body_covered_share": 0.972,
+            "centre_error_median_m": 0.11,
+            "centre_error_max_m": 1.45,
+            "worst_miss_m": 0.01,
+            "area_over_actor_median": 44.24
+          },
+          "2s": {
+            "judged_ticks": 246,
+            "covered_share": 0.984,
+            "body_covered_share": 0.967,
+            "centre_error_median_m": 0.14,
+            "centre_error_max_m": 2.65,
+            "worst_miss_m": 0.32,
+            "area_over_actor_median": 118.75
+          }
+        }
+      },
+      {
+        "check": "behaviour",
+        "status": "REPORT",
+        "restricted_s": 4.05,
+        "restricted_by_actor_s": 3.7,
+        "restricted_other_s": 0.35,
+        "time_lost_s": 2.53,
+        "time_lost_other_s": 0.01,
+        "other_causes_s": {
+          "cap: predicted conflict on the path": 0.3,
+          "cap: yielding to a road user crossing the path": 0.05
+        },
+        "brake_ticks": 20,
+        "brake_ticks_actor_share": 0.45,
+        "post_clear_restricted_s": 0.35,
+        "post_clear_restricted_by_actor_s": 0.0,
+        "post_clear_restricted_other_s": 0.35,
+        "post_clear_time_lost_s": 0.01,
+        "post_clear_time_lost_other_s": 0.01,
+        "post_clear_other_causes_s": {
+          "cap: predicted conflict on the path": 0.3,
+          "cap: yielding to a road user crossing the path": 0.05
+        },
+        "walker_cleared_s": 24.3,
+        "resumed_s": 24.3,
+        "post_clear_near_stops": 0,
+        "post_clear_progress_mps": 2.78
+      },
+      {
+        "check": "exercised",
+        "status": "PASS",
+        "condition": "the walker enters the ego's band (0.5 m margin) within 30 m ahead",
+        "exercised": true,
+        "at_s": 22.75
+      },
+      {
+        "check": "calibration",
+        "status": "PASS",
+        "keep_right_used_m": 7.792,
+        "map_lane_centre_to_kerb_m": 7.885,
+        "source": "measured at a standstill (10 sweeps)",
+        "summary": null,
+        "calibrating_ticks": 0
+      },
+      {
+        "check": "goal",
+        "status": "PASS",
+        "end": "finished",
+        "goal_distance_m": 2.717
+      },
+      {
+        "check": "no_stop_for_roadside_car",
+        "status": "FAIL",
+        "stopping_ticks": 2,
+        "min_speed_mps": 2.6,
+        "window_s_m": [
+          90.0,
+          140.0
+        ],
+        "obstacle_s_m": 120.0
+      },
+      {
+        "check": "brake_taps",
+        "status": "REPORT",
+        "count": 3,
+        "standstills": 0,
+        "taps": [
+          {
+            "s_m": 111.4,
+            "time_s": 42.8,
+            "reason": "predicted conflict on the path",
+            "min_speed_mps": 2.93,
+            "seconds": 0.1
+          },
+          {
+            "s_m": 147.0,
+            "time_s": 55.3,
+            "reason": "",
+            "min_speed_mps": 2.94,
+            "seconds": 0.05
+          },
+          {
+            "s_m": 199.3,
+            "time_s": 73.3,
+            "reason": "predicted conflict on the path",
+            "min_speed_mps": 2.88,
+            "seconds": 0.15
+          }
+        ]
+      },
+      {
+        "check": "junction_crossing",
+        "status": "REPORT",
+        "crossing_ticks": 503,
+        "handed_back": 1,
+        "junctions": [
+          {
+            "entry_s_m": 156.2,
+            "exit_s_m": 199.0,
+            "junction_id": 468
+          }
+        ]
+      },
+      {
+        "check": "speed",
+        "status": "PASS",
+        "max_mps": 3.018
+      },
+      {
+        "check": "comfort",
+        "status": "REPORT",
+        "window_s": 0.5,
+        "max_accel_mps2": 5.87,
+        "max_decel_mps2": 5.72,
+        "p95_decel_mps2": 0.58,
+        "max_jerk_mps3": 13.81,
+        "firm_braking": [
+          {
+            "s_m": 49.1,
+            "peak_decel_mps2": 5.72,
+            "seconds": 0.4,
+            "hard": true,
+            "from_mps": 2.96
+          }
+        ],
+        "firm_braking_count": 1,
+        "hard_braking_count": 1
+      },
+      {
+        "check": "faults",
+        "status": "PASS",
+        "share": 0.0,
+        "reasons": {}
+      },
+      {
+        "check": "driver_step_time",
+        "status": "REPORT",
+        "p50_ms": 43.34,
+        "p95_ms": 67.049,
+        "p99_ms": 78.252,
+        "max_ms": 376.984,
+        "target_ms": 50.0,
+        "over_target_share": 0.257,
+        "ticks": 1708,
+        "stages_ms": {
+          "drive": {
+            "p50": 13.5,
+            "p95": 19.6,
+            "max": 36.6,
+            "ticks": 1708
+          },
+          "driver.ego": {
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 1.4,
+            "ticks": 1708
+          },
+          "driver.classify": {
+            "p50": 4.0,
+            "p95": 4.8,
+            "max": 6.4,
+            "ticks": 1708
+          },
+          "driver.grid": {
+            "p50": 2.5,
+            "p95": 3.4,
+            "max": 8.7,
+            "ticks": 1708
+          },
+          "light": {
+            "p50": 16.1,
+            "p95": 18.5,
+            "max": 365.6,
+            "ticks": 427
+          },
+          "detect": {
+            "p50": 6.3,
+            "p95": 8.2,
+            "max": 12.7,
+            "ticks": 1688
+          },
+          "track": {
+            "p50": 15.6,
+            "p95": 21.7,
+            "max": 30.6,
+            "ticks": 1688
+          },
+          "plan": {
+            "p50": 3.2,
+            "p95": 5.7,
+            "max": 155.2,
+            "ticks": 1688
+          },
+          "driver.corridor": {
+            "p50": 2.0,
+            "p95": 2.6,
+            "max": 4.8,
+            "ticks": 1669
+          },
+          "driver.junction": {
+            "p50": 0.2,
+            "p95": 1.4,
+            "max": 17.6,
+            "ticks": 1669
+          },
+          "driver.obstacles": {
+            "p50": 3.8,
+            "p95": 7.0,
+            "max": 17.3,
+            "ticks": 1669
+          },
+          "driver.plan": {
+            "p50": 0.3,
+            "p95": 0.7,
+            "max": 1.4,
+            "ticks": 1669
+          },
+          "driver.control": {
+            "p50": 0.4,
+            "p95": 0.9,
+            "max": 1.4,
+            "ticks": 1669
+          }
+        },
+        "semantic_mode": "off",
+        "actuation_governed_by": "the whole step: the semantic work runs inside it",
+        "control_path_ms": {
+          "p50": 37.2,
+          "p95": 51.6,
+          "max": 200.7,
+          "over_target_share": 0.072,
+          "stages": [
+            "drive",
+            "detect",
+            "track",
+            "plan",
+            "semantic_submit"
+          ]
+        },
+        "optional_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "stages": [
+            "paint",
+            "road_model"
+          ]
+        },
+        "uninstrumented_ms": {
+          "p50": 1.2,
+          "p95": 2.0,
+          "max": 3.0
+        },
+        "response_budget": {
+          "tick_s": 0.05,
+          "governing": "whole step",
+          "governing_p99_s": 0.078,
+          "control_path_p99_s": 0.061,
+          "brake_lag_s": 0.25,
+          "worst_s": 0.378,
+          "allowed_s": 0.5,
+          "within": true
+        }
+      },
+      {
+        "check": "real_time",
+        "status": "OVER_BUDGET",
+        "over_target_share": 0.257,
+        "max_share": 0.05,
+        "target_ms": 50.0,
+        "p95_ms": 67.049,
+        "p99_ms": 78.252
+      },
+      {
+        "check": "sensor_to_actuator",
+        "status": "REPORT",
+        "delivery_ms": {
+          "p50": 32.09,
+          "p95": 35.25,
+          "p99": 38.92,
+          "max": 74.11
+        },
+        "record_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.01
+        },
+        "step_ms": {
+          "p50": 43.34,
+          "p95": 67.05,
+          "p99": 78.25,
+          "max": 376.98
+        },
+        "apply_ms": {
+          "p50": 0.17,
+          "p95": 0.26,
+          "p99": 0.4,
+          "max": 0.74
+        },
+        "sensor_to_actuator_ms": {
+          "p50": 75.7,
+          "p95": 99.88,
+          "p99": 112.23,
+          "max": 410.0
+        },
+        "target_ms": 50.0,
+        "over_target_share": 0.99,
+        "ticks": 1708,
+        "note": "wall clock; synchronous CARLA applies the command at the next world tick regardless"
+      },
+      {
+        "check": "latency_budget",
+        "status": "REPORT",
+        "needed_s": 0.162,
+        "max_s": 0.46,
+        "response_s": {
+          "planner ramp (PlannerConfig.decel_mps2)": 0.0,
+          "predicted conflict (StackConfig.conflict_decel_mps2)": 0.0,
+          "following worst case (FollowingConfig.ego_brake_mps2)": 0.5,
+          "observability bound (PlannerConfig.sight_response_s)": 0.25
+        },
+        "covered": {
+          "planner ramp (PlannerConfig.decel_mps2)": false,
+          "predicted conflict (StackConfig.conflict_decel_mps2)": false,
+          "following worst case (FollowingConfig.ego_brake_mps2)": true,
+          "observability bound (PlannerConfig.sight_response_s)": true
+        },
+        "lag_at_cruise_m": 0.49,
+        "stop_gap_m": 2.5
+      },
+      {
+        "check": "sight_bound",
+        "status": "PASS",
+        "ticks": 1669,
+        "over_ticks": 0,
+        "over_brief_ticks": 3,
+        "over_while_slowing_ticks": 0,
+        "longest_over_s": 0.15,
+        "over_distance_m": 0.4,
+        "max_excess_mps": 0.42,
+        "min_bound_mps": 2.48,
+        "tolerance_mps": 0.3,
+        "response_ticks": 10,
+        "recover_s": 1.0
+      },
+      {
+        "check": "kerb_bias",
+        "status": "REPORT",
+        "lanes_between": [
+          "Driving",
+          "Shoulder",
+          "Shoulder"
+        ],
+        "detected_kerb_bias_m": -0.074,
+        "note": "bias > 0: the LiDAR kerb is found closer to the car than the map's."
+      }
+    ],
+    "drive_log_sha256_uncompressed": "22f369725b8535924cbbe87f1393e83697805d6e41c74465b1c9bc3b131126a7",
+    "drive_log_ticks": 1708
+  },
+  "final-recovery-20261108/turn": {
+    "status": "BLOCKED_BY_CARLA_RENDERER",
+    "runner_exit": -15,
+    "settings_restored": null,
+    "error": "Confirmed LowLevelFatalError: Shader compilation failures are Fatal. Town03 map load interrupted.",
+    "qualification_evidence": false,
+    "revision": "57c72a354a4cb966d86ac3b5cd31d0c41eb9c62c",
+    "case": "turn",
+    "seed": 5308,
+    "map": "Town03",
+    "weather": "clear_noon",
+    "model_sha256": {}
   }
 }

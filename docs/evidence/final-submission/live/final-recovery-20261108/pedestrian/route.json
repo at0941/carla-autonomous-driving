@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "g1b",
+  "points": [
+    {
+      "latitude_deg": -0.0006094651029905331,
+      "longitude_deg": 0.0006145948826923151,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": -0.0006103309221640541,
+      "longitude_deg": 0.0003866858858887523,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": -0.000610239115725957,
+      "longitude_deg": 0.00016201718023257924,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": -0.0006102024342861554,
+      "longitude_deg": 7.214974767771705e-05,
+      "command": "LANEFOLLOW"
+    }
+  ],
+  "provenance": {
+    "source": "map lane centre",
+    "spacing_m": 25.0
+  }
+}

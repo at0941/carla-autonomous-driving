@@ -1,9 +1,13 @@
 # Assignment 2 final submission candidate
 
-**Live qualification blocked.** CARLA encountered a fatal shader
-compilation error on the stable-profile retry. This page identifies the
-integrated runtime and how to reproduce it. Live results belong in the
-[final evidence index](evidence/final-submission/README.md). The
+**Live qualification blocked.** The final clean CARLA recovery completed
+four scenarios and then crashed loading Town03 with a confirmed shader
+compilation fatal error. In the completed clear and rain showcase runs,
+the vehicle entered junction 468 on red. The pedestrian run observed
+hold and release across an injected outage, with a failed fault gate.
+The isolated normal-runtime timing run exceeded its existing budget.
+See the [final evidence index](evidence/final-submission/README.md) for
+the measured values and preserved failure records. The
 [historical G1 admission](gates/G1-admission.json) belongs to the frozen
 baseline checkout at `dbb892c`. The scripts in `scripts/presentation_demo/`
 are presentation helpers with older machine-specific inputs.
@@ -64,8 +68,9 @@ Parking uses the standalone drive harness. RL uses the committed
 The traffic-light and rain cases use the tracked `models/light_v1.pt`.
 Its raw SHA-256 and embedded training metadata are in the
 [admission record](evidence/final-submission/admission.json).
-CPU loading and inference passed offline. Live validation remains blocked
-by the CARLA renderer failure.
+CPU loading and inference passed offline. The completed clear and rain
+showcase runs both failed the red-light gate. Further live work stopped
+after the Town03 renderer failure.
 The optional learned road segmenter is outside this submission profile.
 The rain preset exercises camera conditions with unchanged grip.
 

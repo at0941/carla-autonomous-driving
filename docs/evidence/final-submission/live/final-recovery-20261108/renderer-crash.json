@@ -1,0 +1,8 @@
+{
+  "CrashDirectory": "UE4CC-Windows-9F1103394C788066752EFE9CC724CC92_0000",
+  "RecordedAt": "2026-11-08T12:52:46.7972769+11:00",
+  "ProcessId": "27804",
+  "CrashType": "Assert",
+  "ErrorMessage": "LowLevelFatalError [File:Unknown] [Line: 139] \nShader compilation failures are Fatal.\n\n\n",
+  "SecondsSinceStart": "627"
+}
