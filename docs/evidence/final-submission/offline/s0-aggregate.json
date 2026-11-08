@@ -1,0 +1,185 @@
+{
+  "compatible_config": true,
+  "runs": [
+    {
+      "checks": {
+        "collisions": true,
+        "cruise_rms_mps": true,
+        "false_stops": true,
+        "lane_invasions": true,
+        "latency_p95_ms": true,
+        "mean_cte_m": true,
+        "observation_valid": true,
+        "route_complete": true
+      },
+      "evidence_kind": "offline KinematicWorld/SkeletonStack with A1 follower",
+      "metrics": {
+        "collisions": 0,
+        "cruise_rms_mps": 0.0,
+        "cruise_samples": 229,
+        "cte_samples": 383,
+        "false_stops": 0,
+        "lane_invasions": 0,
+        "latency_max_ms": 35.68969600019045,
+        "latency_p50_ms": 3.327790999719582,
+        "latency_p95_ms": 14.385156999969686,
+        "latency_samples": 383,
+        "max_cte_m": 0.04169275491751339,
+        "mean_cte_m": 0.0024746236498895307,
+        "missed_deadlines": 0,
+        "real_time_factor": 14.99164141425265,
+        "route_complete": true,
+        "simulation_frame_age_max_s": 0.0
+      },
+      "schema_version": 2,
+      "scope": "S0 only; S1-S5 and dataset depth evaluation remain blocked",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "collisions": true,
+        "cruise_rms_mps": true,
+        "false_stops": true,
+        "lane_invasions": true,
+        "latency_p95_ms": true,
+        "mean_cte_m": true,
+        "observation_valid": true,
+        "route_complete": true
+      },
+      "evidence_kind": "offline KinematicWorld/SkeletonStack with A1 follower",
+      "metrics": {
+        "collisions": 0,
+        "cruise_rms_mps": 0.0,
+        "cruise_samples": 229,
+        "cte_samples": 383,
+        "false_stops": 0,
+        "lane_invasions": 0,
+        "latency_max_ms": 49.4254440000077,
+        "latency_p50_ms": 3.3780559997467208,
+        "latency_p95_ms": 14.970319500071115,
+        "latency_samples": 383,
+        "max_cte_m": 0.023569956901317524,
+        "mean_cte_m": 0.0013989457626956798,
+        "missed_deadlines": 0,
+        "real_time_factor": 14.531461206183579,
+        "route_complete": true,
+        "simulation_frame_age_max_s": 0.0
+      },
+      "schema_version": 2,
+      "scope": "S0 only; S1-S5 and dataset depth evaluation remain blocked",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "collisions": true,
+        "cruise_rms_mps": true,
+        "false_stops": true,
+        "lane_invasions": true,
+        "latency_p95_ms": true,
+        "mean_cte_m": true,
+        "observation_valid": true,
+        "route_complete": true
+      },
+      "evidence_kind": "offline KinematicWorld/SkeletonStack with A1 follower",
+      "metrics": {
+        "collisions": 0,
+        "cruise_rms_mps": 0.0,
+        "cruise_samples": 229,
+        "cte_samples": 383,
+        "false_stops": 0,
+        "lane_invasions": 0,
+        "latency_max_ms": 35.28600500021639,
+        "latency_p50_ms": 2.8114879996792297,
+        "latency_p95_ms": 12.980059100118524,
+        "latency_samples": 383,
+        "max_cte_m": 0.010575824967150718,
+        "mean_cte_m": 0.0006277025792360366,
+        "missed_deadlines": 0,
+        "real_time_factor": 17.430622499435376,
+        "route_complete": true,
+        "simulation_frame_age_max_s": 0.0
+      },
+      "schema_version": 2,
+      "scope": "S0 only; S1-S5 and dataset depth evaluation remain blocked",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "collisions": true,
+        "cruise_rms_mps": true,
+        "false_stops": true,
+        "lane_invasions": true,
+        "latency_p95_ms": true,
+        "mean_cte_m": true,
+        "observation_valid": true,
+        "route_complete": true
+      },
+      "evidence_kind": "offline KinematicWorld/SkeletonStack with A1 follower",
+      "metrics": {
+        "collisions": 0,
+        "cruise_rms_mps": 0.0,
+        "cruise_samples": 229,
+        "cte_samples": 383,
+        "false_stops": 0,
+        "lane_invasions": 0,
+        "latency_max_ms": 32.21141500034719,
+        "latency_p50_ms": 3.0097720000412664,
+        "latency_p95_ms": 13.050168099880464,
+        "latency_samples": 383,
+        "max_cte_m": 0.01499499588468238,
+        "mean_cte_m": 0.0008899930771612953,
+        "missed_deadlines": 0,
+        "real_time_factor": 15.978669282964777,
+        "route_complete": true,
+        "simulation_frame_age_max_s": 0.0
+      },
+      "schema_version": 2,
+      "scope": "S0 only; S1-S5 and dataset depth evaluation remain blocked",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "collisions": true,
+        "cruise_rms_mps": true,
+        "false_stops": true,
+        "lane_invasions": true,
+        "latency_p95_ms": true,
+        "mean_cte_m": true,
+        "observation_valid": true,
+        "route_complete": true
+      },
+      "evidence_kind": "offline KinematicWorld/SkeletonStack with A1 follower",
+      "metrics": {
+        "collisions": 0,
+        "cruise_rms_mps": 0.0,
+        "cruise_samples": 229,
+        "cte_samples": 383,
+        "false_stops": 0,
+        "lane_invasions": 0,
+        "latency_max_ms": 25.24613900004624,
+        "latency_p50_ms": 3.724671000327362,
+        "latency_p95_ms": 11.257603700005346,
+        "latency_samples": 383,
+        "max_cte_m": 0.03447191847837731,
+        "mean_cte_m": 0.0020460253410583907,
+        "missed_deadlines": 0,
+        "real_time_factor": 15.327077387952004,
+        "route_complete": true,
+        "simulation_frame_age_max_s": 0.0
+      },
+      "schema_version": 2,
+      "scope": "S0 only; S1-S5 and dataset depth evaluation remain blocked",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "unique_runs_and_seeds": true,
+  "worst_run_metrics": {
+    "collisions": 0,
+    "cruise_rms_mps": 0.0,
+    "false_stops": 0,
+    "lane_invasions": 0,
+    "latency_p95_ms": 14.970319500071115,
+    "mean_cte_m": 0.0024746236498895307
+  }
+}

@@ -6,13 +6,9 @@ import time
 from dataclasses import replace
 from pathlib import Path
 
-from navigation_control import Waypoint
-from navigation_control.types import ControlCommand
+import carla_adapter.s0_runner as s0_runner
 from autonomy.mission import (
     MissionEpisode as BaseMissionEpisode,
-)
-from planning.baseline_mission import (
-    load_frozen_mission,
 )
 from carla_adapter.s0_runner import (
     run_s0_episode,
@@ -20,8 +16,11 @@ from carla_adapter.s0_runner import (
 from carla_adapter.world import (
     SynchronousWorldSession,
 )
-import carla_adapter.s0_runner as s0_runner
-
+from navigation_control import Waypoint
+from navigation_control.types import ControlCommand
+from planning.baseline_mission import (
+    load_frozen_mission,
+)
 
 ROOT = Path(
     "/home/alan/release-candidate-20261031"

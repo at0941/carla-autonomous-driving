@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "g1c",
+  "points": [
+    {
+      "latitude_deg": -0.0008157247126643422,
+      "longitude_deg": 0.0013772850185760459,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": -0.0010852863435423525,
+      "longitude_deg": 0.0013819736611374747,
+      "command": "LEFT"
+    },
+    {
+      "latitude_deg": -0.001216869874335212,
+      "longitude_deg": 0.0012019181077449468,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": -0.0012207194374533564,
+      "longitude_deg": 0.001022224432127983,
+      "command": "LANEFOLLOW"
+    }
+  ],
+  "provenance": {
+    "source": "map lane centre",
+    "spacing_m": 25.0,
+    "junction": "entry at the lane's last waypoint, exit 5 m in"
+  }
+}

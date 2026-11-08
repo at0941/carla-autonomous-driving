@@ -1,0 +1,1 @@
+DX12 Epic, RPC 3000, no sound, windowed 640x360. Visual capture enabled for diagnosis.

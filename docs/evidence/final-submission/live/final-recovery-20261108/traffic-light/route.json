@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "name": "a1_test01",
+  "points": [
+    {
+      "latitude_deg": 0.0008247761156604926,
+      "longitude_deg": 0.0009188063520746639,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": 0.001039001357714301,
+      "longitude_deg": 0.0008604773060950267,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": 0.0011850521862450236,
+      "longitude_deg": 0.0006955497277443051,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": 0.0012055396285556626,
+      "longitude_deg": 0.00047349896285142303,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": 0.0012042829978106536,
+      "longitude_deg": 0.0002488338053181934,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": 0.0012017922250814194,
+      "longitude_deg": 2.418237975331271e-05,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": 0.001200051399263488,
+      "longitude_deg": -0.0002564791776698276,
+      "command": "STRAIGHT"
+    },
+    {
+      "latitude_deg": 0.0011763605357650953,
+      "longitude_deg": -0.0006835570903159951,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": 0.0010698244646906699,
+      "longitude_deg": -0.0008363334440104428,
+      "command": "LANEFOLLOW"
+    },
+    {
+      "latitude_deg": 0.0010426500298728386,
+      "longitude_deg": -0.0008571808443421095,
+      "command": "LANEFOLLOW"
+    }
+  ],
+  "provenance": {
+    "source": "baseline mission lane chain",
+    "spacing_m": 25.0,
+    "junctions": [
+      {
+        "entry_s_m": 156.2,
+        "exit_s_m": 199.0,
+        "junction_id": 468,
+        "command": "STRAIGHT"
+      }
+    ]
+  }
+}

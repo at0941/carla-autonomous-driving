@@ -1,0 +1,52 @@
+{
+  "case": "turn",
+  "attempt_started_utc": "2026-11-07T13:27:52.379301+00:00",
+  "revision": "ff9b8c11850efb6e6229fa05cf3a2b9a60de0f3c",
+  "identity": {
+    "status": "OFFLINE_IDENTITY_PASS",
+    "runtime_revision": "866e6dedd637641f9a6d28eef999eb89a89d7bdb",
+    "inventory_sha256": "37f171e4d0b39a6efb32c5f34cb1c53848767d9bb7ed9bbed5c310b40f09dbd8",
+    "files_verified": 273,
+    "live_carla": "NOT_RUN"
+  },
+  "python_version": "3.12.11",
+  "argv": [
+    "python",
+    "scripts/run_mapless_drive.py",
+    "--scenario",
+    "turn_left",
+    "--approach-m",
+    "30",
+    "--exit-m",
+    "20",
+    "--map",
+    "Town03",
+    "--weather",
+    "clear_noon",
+    "--seed",
+    "5308",
+    "--suite",
+    "configs/sensor_suites/mapless_v2.json",
+    "--host",
+    "172.28.176.1",
+    "--port",
+    "3000",
+    "--output",
+    "/home/alan/26-S2-Assignment2-Group7/runs/final-20261107/turn-attempt02/drive",
+    "--snapshot-every",
+    "0",
+    "--record-frames",
+    "none"
+  ],
+  "map": "Town03",
+  "weather": "clear_noon",
+  "seed": 5308,
+  "config_sha256_lf": {
+    "configs/sensor_suites/mapless_v2.json": "5cdf1e078c4ab18ac33bbc5a0ac5ff55ea6a2fc5d21915ad9ac4b75ecde30396"
+  },
+  "model_sha256": {},
+  "missing_models": [],
+  "carla_required": "0.9.16",
+  "carla_client": "0.9.16",
+  "carla_server": "0.9.16"
+}

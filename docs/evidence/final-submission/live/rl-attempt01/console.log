@@ -1,0 +1,87 @@
+map Carla/Maps/Town10HD_Opt  code a7d8445d0d8efe7944d7fa252e6af29f6a95a334 at /home/alan/26-S2-Assignment2-Group7
+t=   0.0s s=  -1.4m off=-0.00m v=0.00 startup   averaging GNSS and compass at standstill corridor=None obstacle=None
+t=   1.0s s=  -1.4m off=-0.00m v=0.00 driving                                            corridor=14.5 obstacle=None
+t=   2.0s s=  -0.1m off=-0.01m v=3.10 driving                                            corridor=14.5 obstacle=None
+t=   3.0s s=   3.5m off=-0.07m v=3.73 driving                                            corridor=22.5 obstacle=None
+t=   4.0s s=   7.2m off=-0.04m v=3.78 driving                                            corridor=29.0 obstacle=None
+t=   5.0s s=  11.0m off=+0.03m v=3.86 driving                                            corridor=27.0 obstacle=None
+t=   6.0s s=  14.9m off=+0.06m v=3.85 driving                                            corridor=28.0 obstacle=None
+t=   7.0s s=  18.8m off=+0.05m v=3.90 driving                                            corridor=29.0 obstacle=None
+t=   8.0s s=  22.7m off=+0.04m v=3.94 driving                                            corridor=29.0 obstacle=None
+t=   9.0s s=  26.6m off=+0.04m v=3.90 driving                                            corridor=28.0 obstacle=None
+t=  10.0s s=  30.5m off=+0.05m v=3.95 driving                                            corridor=28.0 obstacle=None
+t=  11.0s s=  34.5m off=+0.03m v=3.94 driving                                            corridor=28.0 obstacle=None
+t=  12.0s s=  38.4m off=+0.05m v=3.92 driving                                            corridor=28.0 obstacle=None
+t=  13.0s s=  42.3m off=+0.07m v=3.94 driving                                            corridor=28.5 obstacle=None
+t=  14.0s s=  46.2m off=+0.10m v=3.93 driving                                            corridor=29.0 obstacle=None
+t=  15.0s s=  50.2m off=+0.12m v=3.96 driving                                            corridor=39.5 obstacle=None
+t=  16.0s s=  54.1m off=+0.09m v=3.96 driving                                            corridor=31.0 obstacle=None
+t=  17.0s s=  58.1m off=+0.02m v=3.96 driving                                            corridor=31.5 obstacle=None
+t=  18.0s s=  62.0m off=-0.01m v=3.95 driving                                            corridor=31.5 obstacle=None
+t=  19.0s s=  66.0m off=+0.05m v=3.96 driving                                            corridor=31.5 obstacle=None
+t=  20.0s s=  70.0m off=+0.06m v=3.95 driving                                            corridor=31.5 obstacle=None
+t=  21.0s s=  73.7m off=+0.04m v=3.47 driving                                            corridor=31.5 obstacle=None
+t=  22.0s s=  77.3m off=+0.02m v=3.66 driving                                            corridor=31.5 obstacle=None
+t=  23.0s s=  81.0m off=+0.00m v=3.73 driving                                            corridor=31.0 obstacle=None
+t=  24.0s s=  84.7m off=+0.01m v=3.71 driving                                            corridor=31.0 obstacle=None
+t=  25.0s s=  88.5m off=+0.03m v=3.81 driving                                            corridor=31.5 obstacle=None
+t=  26.0s s=  92.3m off=+0.03m v=3.87 driving                                            corridor=31.0 obstacle=None
+t=  27.0s s=  96.2m off=+0.01m v=3.86 driving                                            corridor=31.5 obstacle=None
+t=  28.0s s= 100.1m off=+0.02m v=3.93 driving                                            corridor=31.5 obstacle=None
+t=  29.0s s= 104.0m off=+0.04m v=3.92 driving                                            corridor=30.0 obstacle=None
+t=  30.0s s= 107.9m off=+0.04m v=3.92 driving                                            corridor=24.0 obstacle=None
+t=  31.0s s= 111.8m off=+0.01m v=3.93 driving                                            corridor=29.0 obstacle=None
+t=  32.0s s= 115.8m off=-0.00m v=3.93 driving                                            corridor=22.0 obstacle=None
+t=  33.0s s= 119.7m off=+0.02m v=3.97 driving                                            corridor=23.0 obstacle=None
+t=  34.0s s= 123.5m off=+0.03m v=2.97 driving                                            corridor=19.0 obstacle=None
+t=  35.0s s= 127.0m off=+0.03m v=3.64 driving                                            corridor=17.0 obstacle=None
+t=  36.0s s= 130.3m off=+0.01m v=2.91 driving                                            corridor=12.0 obstacle=None
+t=  37.0s s= 133.3m off=+0.03m v=3.71 driving                                            corridor=30.0 obstacle=None
+t=  38.0s s= 137.1m off=+0.06m v=3.84 driving                                            corridor=24.5 obstacle=None
+t=  39.0s s= 141.0m off=+0.03m v=3.87 driving                                            corridor=24.0 obstacle=None
+t=  40.0s s= 144.9m off=+0.03m v=3.89 driving                                            corridor=44.0 obstacle=None
+t=  41.0s s= 148.8m off=+0.09m v=3.95 driving                                            corridor=45.0 obstacle=None
+t=  42.0s s= 152.7m off=+0.11m v=3.92 driving                                            corridor=44.0 obstacle=None
+t=  43.0s s= 156.7m off=+0.10m v=3.95 driving                                            corridor=44.5 obstacle=None
+t=  44.0s s= 160.6m off=+0.08m v=3.89 driving                                            corridor=44.5 obstacle=None
+t=  45.0s s= 164.5m off=+0.06m v=3.92 driving                                            corridor=44.5 obstacle=None
+t=  46.0s s= 168.4m off=+0.04m v=3.94 driving                                            corridor=41.5 obstacle=None
+t=  47.0s s= 172.4m off=+0.02m v=3.95 driving                                            corridor=43.5 obstacle=None
+t=  48.0s s= 176.4m off=+0.06m v=3.94 driving                                            corridor=42.0 obstacle=None
+t=  49.0s s= 180.3m off=+0.20m v=3.95 driving                                            corridor=24.0 obstacle=None
+t=  50.0s s= 184.2m off=+0.31m v=3.94 driving                                            corridor=27.0 obstacle=None
+t=  51.0s s= 188.2m off=+0.28m v=3.96 driving                                            corridor=28.0 obstacle=None
+t=  52.0s s= 192.1m off=+0.04m v=3.95 driving                                            corridor=29.0 obstacle=None
+t=  53.0s s= 196.1m off=-0.02m v=3.94 driving                                            corridor=27.0 obstacle=None
+t=  54.0s s= 200.0m off=+0.03m v=3.92 driving                                            corridor=29.0 obstacle=None
+t=  55.0s s= 203.9m off=+0.06m v=3.96 driving                                            corridor=29.0 obstacle=None
+t=  56.0s s= 207.9m off=+0.05m v=3.94 driving                                            corridor=28.5 obstacle=None
+t=  57.0s s= 211.8m off=+0.05m v=3.94 driving                                            corridor=29.0 obstacle=None
+t=  58.0s s= 215.8m off=+0.06m v=3.96 driving                                            corridor=29.5 obstacle=None
+t=  59.0s s= 219.7m off=+0.07m v=3.88 driving   goal                                     corridor=29.5 obstacle=None
+t=  60.0s s= 223.0m off=+0.05m v=2.73 driving   goal                                     corridor=30.0 obstacle=None
+t=  61.0s s= 225.2m off=+0.04m v=0.51 driving   goal                                     corridor=30.0 obstacle=None
+t=  62.0s s= 226.0m off=+0.03m v=0.84 driving   goal                                     corridor=30.5 obstacle=None
+t=  63.0s s= 226.1m off=+0.02m v=0.00 finished  goal reached                             corridor=None obstacle=None
+PASS        startup
+PASS        no_collision
+REPORT      red_light
+REPORT      junction_lane_keeping
+PASS        lane_keeping
+PASS        lane_footprint
+PASS        calibration
+PASS        goal
+REPORT      brake_taps
+REPORT      junction_crossing
+PASS        speed
+REPORT      comfort
+PASS        faults
+REPORT      driver_step_time
+OVER_BUDGET  real_time
+REPORT      sensor_to_actuator
+REPORT      latency_budget
+PASS        sight_bound
+REPORT      semantic_worker
+REPORT      semantic_shadow
+REPORT      kerb_bias
+status: MEASURED_PASS_OVER_BUDGET

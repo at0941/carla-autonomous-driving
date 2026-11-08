@@ -8,6 +8,18 @@ import numpy as np
 from geometry.camera import pixel_depth_to_ego, pixel_to_ground
 from obstacle_perception.boxes import canonical_box
 
+# Measured points lower than this above the ego ground plane are road surface,
+# kerb or lane paint, not obstacle surface. A box around a car seen at an angle
+# also contains the road beside it; counting those pixels dragged a kerb-side
+# parked SUV's footprint ~1 m into the lane on the first live S0 run. 0.4 m
+# leaves car bodies (sills ~0.3-0.4 m, mirrors ~1 m) and legs/torsos, and
+# absorbs braking pitch and gentle grade changes within the camera's range.
+GROUND_CLEARANCE_M = 0.4
+# Lateral footprint padding. Every supported pixel is projected at its own
+# measured depth, so the depth spread of an oblique surface is geometry, not
+# lateral error; padding by it moved roadside cars into the corridor.
+LATERAL_TOLERANCE_M = 0.2
+
 
 @dataclass(frozen=True)
 class DepthPolicy:
@@ -42,11 +54,12 @@ class DepthEstimate:
     usable_for_clearance: bool = False
 
 
-def estimate_box_depth(depth_m, box, calibration, policy=None):
+def estimate_box_depth(depth_m, box, calibration, policy=None, *, foreground=False):
     """Use a central ROI; invalid data returns unknown, never clear space.
 
     Input must already be convention-validated axial depth. A supported surface
-    point is not the obstacle centre or its complete extent.
+    point is not the obstacle centre or its complete extent. Batch 35 opts in
+    to ground filtering and foreground selection with foreground=True.
     """
     policy = policy or DepthPolicy()
     box = canonical_box(box)
@@ -59,30 +72,80 @@ def estimate_box_depth(depth_m, box, calibration, policy=None):
         return DepthEstimate(False, "empty_roi")
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     dx, dy = (x1 - x0) * policy.inner_fraction / 2, (y1 - y0) * policy.inner_fraction / 2
-    roi = depth_m[
-        math.ceil(cy - dy) : math.floor(cy + dy), math.ceil(cx - dx) : math.floor(cx + dx)
-    ]
-    values = roi[np.isfinite(roi) & (roi > 0) & (roi < policy.max_depth_m)]
+    if foreground:
+        r0, c0 = max(0, math.ceil(cy - dy - 0.5)), max(0, math.ceil(cx - dx - 0.5))
+        roi = depth_m[
+            r0 : min(h, math.floor(cy + dy - 0.5) + 1),
+            c0 : min(w, math.floor(cx + dx - 0.5) + 1),
+        ]
+    else:
+        roi = depth_m[
+            math.ceil(cy - dy) : math.floor(cy + dy),
+            math.ceil(cx - dx) : math.floor(cx + dx),
+        ]
+    usable = np.isfinite(roi) & (roi > 0) & (roi < policy.max_depth_m)
+    values = roi[usable]
     count, fraction = len(values), len(values) / roi.size if roi.size else 0
     if count < policy.min_pixels or fraction < policy.min_valid_fraction:
         return DepthEstimate(
             False, "insufficient_valid_depth", valid_pixels=count, valid_fraction=fraction
         )
+    if foreground:
+        # Road, kerb and paint inside the ROI are not obstacle surface.
+        vv, uu = np.nonzero(usable)
+        raised = values[_heights(uu + c0, vv + r0, values, calibration) >= GROUND_CLEARANCE_M]
+        if len(raised) >= policy.min_pixels:
+            values = raised
+    source = "aligned_depth"
     median = float(np.median(values))
     q10, q90 = np.quantile(values, [0.1, 0.9])
     spread = float(q90 - q10)
-    # Conservative: reject substantial multiple surfaces rather than selecting
-    # a background median and manufacturing clearance.
     if spread > max(policy.max_spread_m, policy.max_relative_spread * median):
-        return DepthEstimate(
-            False,
-            "mixed_or_spread_depth",
-            valid_pixels=count,
-            valid_fraction=fraction,
-            spread_m=spread,
-        )
+        # Never a background median (that would manufacture clearance). A thin
+        # pedestrian's box is mostly background; its NEAREST substantial surface
+        # is the object (or a nearer occluder): conservative either way.
+        cluster = _foreground_cluster(values, policy) if foreground else None
+        if cluster is None:
+            return DepthEstimate(
+                False,
+                "mixed_or_spread_depth",
+                valid_pixels=count,
+                valid_fraction=fraction,
+                spread_m=spread,
+            )
+        source = "foreground_cluster"
+        median = float(np.median(cluster))
+        q10, q90 = np.quantile(cluster, [0.1, 0.9])
+        spread = float(q90 - q10)
     point = tuple(float(x) for x in pixel_depth_to_ego(cx, cy, median, calibration))
-    return DepthEstimate(True, None, median, point, count, fraction, spread)
+    return DepthEstimate(True, None, median, point, count, fraction, spread, source)
+
+
+def _heights(us, vs, depths, calibration):
+    """Ego-frame z (height above the ego ground plane) of ROI pixels."""
+    optical = np.column_stack(
+        (
+            (us - calibration.cx_px) * depths / calibration.fx_px,
+            (vs - calibration.cy_px) * depths / calibration.fy_px,
+            depths,
+        )
+    )
+    matrix = np.asarray(calibration.camera_to_ego, dtype=float)
+    return optical @ matrix[2, :3] + matrix[2, 3]
+
+
+def _foreground_cluster(values, policy, minimum_share=0.3):
+    """Pixels within one spread tolerance behind the 10th-percentile surface.
+
+    Accepted only if they form a substantial share of the ROI; otherwise the box
+    stays unknown. A small near patch over a far background is not a surface.
+    """
+    near = float(np.quantile(values, 0.1))
+    width = max(policy.max_spread_m, policy.max_relative_spread * near)
+    cluster = values[(values >= near - 0.25 * width) & (values <= near + width)]
+    if len(cluster) < policy.min_pixels or len(cluster) < minimum_share * len(values):
+        return None
+    return cluster
 
 
 def ground_fallback(box, calibration):
@@ -107,7 +170,7 @@ def pinhole_fallback(box, real_width_m, calibration):
     )
 
 
-def estimate_batch_depth(frame, detections, policy=None):
+def estimate_batch_depth(frame, detections, policy=None, *, foreground=False):
     """Associate only detections from the same aligned source observation."""
     metadata = detections.metadata
     if (
@@ -121,6 +184,8 @@ def estimate_batch_depth(frame, detections, policy=None):
     if frame.rgb.shape[:2] != (detections.image_height, detections.image_width):
         raise ValueError("Detection/depth image dimensions mismatch")
     return tuple(
-        estimate_box_depth(frame.depth_m, detection.box, frame.calibration, policy)
+        estimate_box_depth(
+            frame.depth_m, detection.box, frame.calibration, policy, foreground=foreground
+        )
         for detection in detections.detections
     )

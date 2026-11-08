@@ -1,0 +1,7 @@
+{
+  "status": "INTERRUPTED_SIMULATOR_CRASH",
+  "runner_exit": -15,
+  "settings_restored": null,
+  "error": "Operator reported CARLA LowLevelFatalError during Town03 map load; client stopped before restart.",
+  "qualification_evidence": false
+}

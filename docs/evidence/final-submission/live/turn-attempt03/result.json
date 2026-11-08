@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED_BY_CARLA_SHADER_RENDERER_INSTABILITY",
+  "runner_exit": -15,
+  "settings_restored": null,
+  "error": "Operator reported LowLevelFatalError: Shader Compilation failures are Fatal. Client stopped during Town03 map load.",
+  "qualification_evidence": false
+}
