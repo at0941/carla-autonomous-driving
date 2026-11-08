@@ -103,6 +103,12 @@ original scope.
 
 ## Offline results
 
+- The [post-optimization offline recheck](offline/iteration-pytest.txt)
+  on `6bc8b469f88fa3a81a47f13b0240841bda2ea878` exited successfully with
+  **2349 passed, 1 skipped, 1 xfailed**, and 5 passing subtests. It used
+  `python scripts/run_submission_tests.py -q -n 10 --dist worksteal --tb=short`.
+  This recheck covers the retained FP32 runtime and both tracker optimizations.
+
 - The final [current-runtime recheck](offline/final-recovery-pytest.txt)
   reported **2349 passed, 1 skipped, 1 xfailed** with no failures. It used
   `python scripts/run_submission_tests.py -q -n 10 --dist worksteal --tb=short`
