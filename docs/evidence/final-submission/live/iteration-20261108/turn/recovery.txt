@@ -1,0 +1,2 @@
+DX11 Low, RPC 3000, no sound, windowed 640x360. Fresh world preflight passed.
+Windows CrashContext at 2026-11-08 13:11:05 AEDT: PID 8168, EXCEPTION_ACCESS_VIOLATION reading address 0xffffffffffffffff, 29 seconds after startup.

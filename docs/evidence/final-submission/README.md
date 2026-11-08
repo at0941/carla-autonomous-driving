@@ -1,14 +1,43 @@
 # Final submission evidence index
 
-**BLOCKED_BY_CARLA_RENDERER_FOR_FULL_LIVE_QUALIFICATION.** The final
-controlled recovery reached four completed scenarios before the Town03
-shader crash. The completed scenarios also exposed qualification failures. The integrated candidate's
-[admission record](admission.json) binds 274 files for offline identity.
-Its source-bearing revision is `85f83ad56d03ab1d3891cb1a851c213a04a8fcc1`.
-Subsequent documentation and evidence commits leave the bound inventory
-unchanged. Text hashes normalise CRLF to LF. The binary model hashes use raw bytes.
+**BLOCKED.** DX12 Epic recovered Town03 and the red-light behavior
+gates, and the geometric S0 and short-dropout pedestrian profiles met
+their timing gates. The threaded S0 and the clear/rain showcases still
+exceed the unchanged live deadline. The [admission record](admission.json)
+binds 274 files for offline identity to source revision
+`6f1a2fd8b6b269945f18df26e09eb9c0536d5b43`. Binary model hashes use raw bytes.
 
-## Final controlled recovery, 8 November 2026
+## Qualification iteration, 8 November 2026
+
+Each retry used a fresh simulator and output directory, with TCP/RPC and
+two matching empty asynchronous world checks before the scenario. The
+recovery notes, manifests, reports, and uncompressed telemetry hashes
+are indexed in [live-summary.json](live-summary.json). The successful
+renderer profile was CARLA 0.9.16 with `-dx12 -quality-level=Epic
+-carla-rpc-port=3000 -nosound -windowed -ResX=640 -ResY=360`.
+[DX11 Low](live/iteration-20261108/turn/recovery.txt) reached the empty
+world but crashed loading Town03 with a Windows access violation. The
+original DX12 Low shader failure remains below.
+
+| Check | Result |
+| --- | --- |
+| [Clear traffic light, FP32](live/iteration-20261108/light-optimized/drive_report.json) | Red-light gate **PASS**. Stopped **1.36 m** short of junction 468, stood **4.05 s** while red, and entered on green with zero collisions. Same checkpoint, front RGB crop, and scale **2.2** as the Low-profile failure. The existing none timer released the hold while the governing light was green. No positive green classification was verified. Overall **MEASURED_PASS_OVER_BUDGET**, **61.950 ms** p95 and **17.7%** over 50 ms. |
+| [Moderate rain, FP32](live/iteration-20261108/rain-optimized/drive_report.json) | Red-light gate **PASS**, stood **4.05 s** while red and entered on green after the none timer; reached the goal with zero collisions. Overall **MEASURED_PASS_OVER_BUDGET**, **57.961 ms** p95 and **15.7%** over 50 ms. |
+| [Pedestrian with a 0.5 s LiDAR dropout](live/iteration-20261108/ped-geometric/drive_report.json) | **MEASURED_PASS** with shadow diagnostics off. The car stopped with a blocked hold at **24.00 s**, maintained zero throttle through unknown and stale LiDAR, and the scorer recorded resume at **30.00 s** after the walker cleared. **8** stale fault ticks (**0.9%**, within the **2%** gate), **47.614 ms** p95, zero collisions. The earlier **2 s** outage remains a fault-gate failure. |
+| [Normal threaded S0](live/iteration-20261108/timing-optimized/drive_report.json) | **MEASURED_PASS_OVER_BUDGET**, **52.319 ms** p95 and **9.8%** over 50 ms against the **5%** gate. |
+| [Geometric S0](live/iteration-20261108/timing-geometric/drive_report.json) | **MEASURED_PASS** with `--semantic off`. **49.784 ms** p95, **4.7%** over 50 ms, lane-centre p95 **0.074 m**, zero collisions. The semantic worker produces shadow diagnostics; its removal from this profile does not waive the step deadline. |
+| [Town03 left turn](live/iteration-20261108/turn-epic/drive_report.json) | **MEASURED_PASS** under DX12 Epic. Correct exit, zero collisions, exit lane-centre p95 **0.049 m** and step p95 **21.697 ms**. This standalone drive does not use the optimized stack tracker. |
+
+The same checkpoint and runtime wiring recovered red classification under
+Epic in clear and rain. That comparison establishes profile dependence;
+it does not isolate a specific renderer material or visibility setting.
+The resized diagnostic video was unsuitable as a substitute for raw
+classifier input in a scale sweep, so the live crop and scale stayed fixed.
+[Timing diagnosis](offline/iteration-timing.md) records the tracker profiling
+and the FP16 experiment. Both experimental live runs remained over budget,
+so the option was removed from the final source.
+
+## Previous controlled recovery, 8 November 2026
 
 The one fresh DX12/Low/port-3000 launch passed
 [TCP/RPC and empty-world preflight](live/final-recovery-20261108/world-preflight.log).
@@ -57,7 +86,7 @@ revision and the inventory in effect for that attempt.
 | [Moderate rain showcase](live/rain-attempt01/result.json) | **BLOCKED_MISSING_MODEL**. The live rain run was not started. |
 | Town03 left turn | The [first attempt](live/turn-attempt01/console.log) timed out during map load after 300 s. The [second](live/turn-attempt02/result.json) was interrupted by an operator-reported fatal crash. After a full restart on the stable profile, the [world preflight](live/turn-attempt03/world-preflight.txt) passed. The [third attempt](live/turn-attempt03/result.json) then stopped during Town03 map load after an [operator-reported shader compilation fatal error](live/turn-attempt03/operator-error.txt). None produced a drive report. |
 
-Further live validation stopped after the shader crash. The unfinished
+That recovery stopped after the shader crash. The unfinished
 Town03 turn, baseline timing retry, and further pedestrian HOLD and
 timing qualification are **BLOCKED BY CARLA SHADER/RENDERER INSTABILITY**.
 These earlier attempts predate the final recovery above.

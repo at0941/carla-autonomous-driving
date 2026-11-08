@@ -1,13 +1,13 @@
 # Assignment 2 final submission candidate
 
-**Live qualification blocked.** The final clean CARLA recovery completed
-four scenarios and then crashed loading Town03 with a confirmed shader
-compilation fatal error. In the completed clear and rain showcase runs,
-the vehicle entered junction 468 on red. The pedestrian run observed
-hold and release across an injected outage, with a failed fault gate.
-The isolated normal-runtime timing run exceeded its existing budget.
-See the [final evidence index](evidence/final-submission/README.md) for
-the measured values and preserved failure records. The
+**Full live qualification blocked by timing.** A fresh CARLA 0.9.16
+DX12 Epic server recovered the Town03 turn and red-light behavior in
+clear and moderate rain. The clear and rain showcases still exceed the
+50 ms step deadline allowance, and the threaded S0 profile is over
+budget. The geometric S0 profile and the 0.5 s pedestrian dropout profile
+passed their measured gates. The earlier 2 s outage remains a fault-gate
+failure. See the [evidence index](evidence/final-submission/README.md) for
+the exact scope and recorded failures. The
 [historical G1 admission](gates/G1-admission.json) belongs to the frozen
 baseline checkout at `dbb892c`. The scripts in `scripts/presentation_demo/`
 are presentation helpers with older machine-specific inputs.
@@ -38,12 +38,18 @@ that use them. The geometric main run has no external checkpoint.
 Start a fresh CARLA 0.9.16 server for this run. Set the RPC host and port
 to match your installation. The commands below show a same-host default.
 In WSL, substitute the Windows host address and the configured RPC port.
-Use normal rendering for camera runs. Keep this server isolated because
+Use normal rendering with `-dx12 -quality-level=Epic -nosound`.
+The successful local profile used RPC port 3000. Low-quality launches
+failed to qualify the same light scenario and crashed during Town03 loading. Keep this server isolated because
 the harness changes weather and can freeze or script lights.
 
 ```bash
 python scripts/run_mapless_stack.py --host 127.0.0.1 --port 2000 --map Town10HD_Opt --scenario mission --acceptance S0 --admission B --max-s 180 --output runs/final-main
 ```
+
+The separately measured geometric timing profile adds `--semantic off`
+to that command. This disables shadow semantic diagnostics. The default
+threaded profile remains over budget.
 
 ## Validation and demos
 
@@ -69,8 +75,9 @@ The traffic-light and rain cases use the tracked `models/light_v1.pt`.
 Its raw SHA-256 and embedded training metadata are in the
 [admission record](evidence/final-submission/admission.json).
 CPU loading and inference passed offline. The completed clear and rain
-showcase runs both failed the red-light gate. Further live work stopped
-after the Town03 renderer failure.
+showcase runs passed the red-light gate on DX12 Epic and remained over
+budget. Release occurred via the existing none timer while the governing
+light was green.
 The optional learned road segmenter is outside this submission profile.
 The rain preset exercises camera conditions with unchanged grip.
 

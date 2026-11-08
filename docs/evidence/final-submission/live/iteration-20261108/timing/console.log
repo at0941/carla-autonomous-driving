@@ -1,0 +1,143 @@
+map Carla/Maps/Town10HD_Opt  code a08f6039b513f05b6e41f77a5d1d07743870180e at /home/alan/26-S2-Assignment2-Group7
+t=   0.0s s=  -1.4m off=-0.00m v=0.00 startup   averaging GNSS and compass at standstill corridor=None obstacle=None
+t=   1.0s s=  -1.4m off=-0.00m v=0.00 driving                                            corridor=14.5 obstacle=None
+t=   2.0s s=  -0.3m off=-0.01m v=2.14 driving                                            corridor=14.5 obstacle=None
+t=   3.0s s=   1.5m off=-0.05m v=1.79 driving                                            corridor=23.0 obstacle=None
+t=   4.0s s=   3.3m off=-0.06m v=1.83 driving                                            corridor=28.0 obstacle=None
+t=   5.0s s=   5.1m off=-0.06m v=1.91 driving                                            corridor=29.5 obstacle=None
+t=   6.0s s=   7.0m off=-0.04m v=1.90 driving                                            corridor=29.5 obstacle=None
+t=   7.0s s=   9.0m off=-0.02m v=1.95 driving                                            corridor=29.5 obstacle=None
+t=   8.0s s=  10.9m off=-0.01m v=1.98 driving                                            corridor=29.5 obstacle=None
+t=   9.0s s=  12.9m off=-0.01m v=1.94 driving                                            corridor=29.5 obstacle=None
+t=  10.0s s=  14.8m off=-0.01m v=1.99 driving                                            corridor=29.0 obstacle=None
+t=  11.0s s=  16.8m off=-0.01m v=1.98 driving                                            corridor=29.0 obstacle=None
+t=  12.0s s=  18.7m off=-0.02m v=1.96 driving                                            corridor=28.0 obstacle=None
+t=  13.0s s=  20.7m off=-0.02m v=1.98 driving                                            corridor=28.0 obstacle=None
+t=  14.0s s=  22.6m off=-0.01m v=1.97 driving                                            corridor=28.5 obstacle=None
+t=  15.0s s=  24.6m off=-0.00m v=2.00 driving                                            corridor=23.0 obstacle=None
+t=  16.0s s=  26.6m off=+0.01m v=2.00 driving                                            corridor=28.0 obstacle=None
+t=  17.0s s=  28.6m off=+0.02m v=1.99 driving                                            corridor=28.5 obstacle=None
+t=  18.0s s=  30.6m off=+0.03m v=1.99 driving                                            corridor=27.0 obstacle=None
+t=  19.0s s=  32.5m off=+0.04m v=1.99 driving                                            corridor=27.0 obstacle=None
+t=  20.0s s=  34.5m off=+0.04m v=1.99 driving                                            corridor=27.0 obstacle=None
+t=  21.0s s=  36.5m off=+0.05m v=2.00 driving                                            corridor=28.0 obstacle=None
+t=  22.0s s=  38.5m off=+0.05m v=1.99 driving                                            corridor=28.0 obstacle=None
+t=  23.0s s=  40.4m off=+0.06m v=1.98 driving                                            corridor=28.0 obstacle=None
+t=  24.0s s=  42.4m off=+0.06m v=2.00 driving                                            corridor=28.5 obstacle=None
+t=  25.0s s=  44.4m off=+0.07m v=1.98 driving                                            corridor=29.0 obstacle=None
+t=  26.0s s=  46.3m off=+0.09m v=2.00 driving                                            corridor=40.0 obstacle=None
+t=  27.0s s=  48.3m off=+0.10m v=1.97 driving                                            corridor=29.5 obstacle=None
+t=  28.0s s=  50.3m off=+0.09m v=2.02 driving                                            corridor=30.0 obstacle=None
+t=  29.0s s=  52.2m off=+0.07m v=2.00 driving                                            corridor=30.5 obstacle=None
+t=  30.0s s=  54.2m off=+0.04m v=1.99 driving                                            corridor=31.0 obstacle=None
+t=  31.0s s=  56.2m off=+0.02m v=1.99 driving                                            corridor=31.0 obstacle=None
+t=  32.0s s=  58.2m off=+0.00m v=1.98 driving                                            corridor=31.5 obstacle=None
+t=  33.0s s=  60.1m off=-0.00m v=2.02 driving                                            corridor=31.5 obstacle=None
+t=  34.0s s=  62.1m off=+0.01m v=1.99 driving                                            corridor=31.5 obstacle=None
+t=  35.0s s=  64.1m off=+0.05m v=1.96 driving                                            corridor=31.5 obstacle=None
+t=  36.0s s=  66.1m off=+0.06m v=1.98 driving                                            corridor=31.5 obstacle=None
+t=  37.0s s=  68.0m off=+0.05m v=1.99 driving                                            corridor=31.5 obstacle=None
+t=  38.0s s=  70.0m off=+0.04m v=1.98 driving                                            corridor=31.5 obstacle=None
+t=  39.0s s=  72.0m off=+0.02m v=1.98 driving                                            corridor=31.5 obstacle=None
+t=  40.0s s=  74.0m off=+0.02m v=1.98 driving                                            corridor=31.5 obstacle=None
+t=  41.0s s=  75.9m off=+0.01m v=2.02 driving                                            corridor=31.5 obstacle=None
+t=  42.0s s=  77.9m off=+0.01m v=1.99 driving                                            corridor=31.5 obstacle=None
+t=  43.0s s=  79.9m off=+0.02m v=2.01 driving                                            corridor=31.5 obstacle=None
+t=  44.0s s=  81.9m off=+0.02m v=1.95 driving                                            corridor=31.5 obstacle=None
+t=  45.0s s=  83.8m off=+0.02m v=1.97 driving                                            corridor=31.5 obstacle=None
+t=  46.0s s=  85.8m off=+0.01m v=1.99 driving                                            corridor=31.5 obstacle=None
+t=  47.0s s=  87.8m off=+0.01m v=1.99 driving                                            corridor=31.5 obstacle=None
+t=  48.0s s=  89.8m off=+0.01m v=1.98 driving                                            corridor=31.5 obstacle=None
+t=  49.0s s=  91.7m off=+0.01m v=1.99 driving                                            corridor=31.5 obstacle=None
+t=  50.0s s=  93.7m off=+0.01m v=1.99 driving                                            corridor=31.5 obstacle=None
+t=  51.0s s=  95.7m off=+0.01m v=2.00 driving                                            corridor=31.5 obstacle=None
+t=  52.0s s=  97.7m off=+0.01m v=1.98 driving                                            corridor=31.5 obstacle=None
+t=  53.0s s=  99.6m off=+0.02m v=1.98 driving                                            corridor=31.5 obstacle=None
+t=  54.0s s= 101.6m off=+0.03m v=1.96 driving                                            corridor=30.0 obstacle=None
+t=  55.0s s= 103.6m off=+0.03m v=2.00 driving                                            corridor=24.0 obstacle=None
+t=  56.0s s= 105.5m off=+0.03m v=1.98 driving                                            corridor=31.5 obstacle=None
+t=  57.0s s= 107.5m off=+0.04m v=1.98 driving                                            corridor=24.0 obstacle=None
+t=  58.0s s= 109.5m off=+0.04m v=2.00 driving                                            corridor=31.5 obstacle=None
+t=  59.0s s= 111.5m off=+0.03m v=1.96 driving                                            corridor=31.0 obstacle=None
+t=  60.0s s= 113.4m off=+0.02m v=2.00 driving                                            corridor=18.0 obstacle=None
+t=  61.0s s= 115.4m off=+0.02m v=2.01 driving                                            corridor=24.0 obstacle=None
+t=  62.0s s= 117.4m off=+0.01m v=1.98 driving                                            corridor=24.0 obstacle=None
+t=  63.0s s= 119.4m off=+0.02m v=1.98 driving                                            corridor=23.0 obstacle=None
+t=  64.0s s= 121.3m off=+0.02m v=2.00 driving                                            corridor=20.0 obstacle=None
+t=  65.0s s= 123.3m off=+0.00m v=2.01 driving                                            corridor=20.0 obstacle=None
+t=  66.0s s= 125.3m off=+0.00m v=2.01 driving                                            corridor=19.0 obstacle=None
+t=  67.0s s= 127.3m off=-0.01m v=2.00 driving                                            corridor=15.0 obstacle=None
+t=  68.0s s= 129.3m off=-0.02m v=1.99 driving                                            corridor=14.0 obstacle=None
+t=  69.0s s= 131.3m off=-0.02m v=1.99 driving                                            corridor=12.0 obstacle=None
+t=  70.0s s= 133.2m off=-0.01m v=1.99 driving                                            corridor=31.0 obstacle=None
+t=  71.0s s= 135.2m off=+0.02m v=2.01 driving                                            corridor=24.0 obstacle=None
+t=  72.0s s= 137.2m off=+0.04m v=1.98 driving                                            corridor=24.0 obstacle=None
+t=  73.0s s= 139.2m off=+0.04m v=2.02 driving                                            corridor=24.5 obstacle=None
+t=  74.0s s= 141.2m off=+0.03m v=1.99 driving                                            corridor=24.0 obstacle=None
+t=  75.0s s= 143.1m off=+0.03m v=2.00 driving                                            corridor=45.0 obstacle=None
+t=  76.0s s= 145.1m off=+0.02m v=1.98 driving                                            corridor=45.0 obstacle=None
+t=  77.0s s= 147.1m off=+0.01m v=1.97 driving                                            corridor=45.0 obstacle=None
+t=  78.0s s= 149.0m off=-0.00m v=1.98 driving                                            corridor=44.5 obstacle=None
+t=  79.0s s= 151.0m off=-0.02m v=1.97 driving                                            corridor=45.0 obstacle=None
+t=  80.0s s= 153.0m off=-0.03m v=1.98 driving                                            corridor=44.5 obstacle=None
+t=  81.0s s= 155.0m off=-0.03m v=1.97 driving                                            corridor=45.0 obstacle=None
+t=  82.0s s= 156.9m off=-0.04m v=1.98 driving                                            corridor=44.5 obstacle=None
+t=  83.0s s= 158.9m off=-0.04m v=2.00 driving                                            corridor=44.5 obstacle=None
+t=  84.0s s= 160.9m off=-0.05m v=1.98 driving                                            corridor=44.5 obstacle=None
+t=  85.0s s= 162.8m off=-0.06m v=1.98 driving                                            corridor=44.5 obstacle=None
+t=  86.0s s= 164.8m off=-0.07m v=2.03 driving                                            corridor=44.5 obstacle=None
+t=  87.0s s= 166.8m off=-0.08m v=1.95 driving                                            corridor=44.0 obstacle=None
+t=  88.0s s= 168.8m off=-0.10m v=1.98 driving                                            corridor=44.0 obstacle=None
+t=  89.0s s= 170.7m off=-0.11m v=2.00 driving                                            corridor=43.5 obstacle=None
+t=  90.0s s= 172.7m off=-0.12m v=2.01 driving                                            corridor=43.5 obstacle=None
+t=  91.0s s= 174.7m off=-0.10m v=1.98 driving                                            corridor=42.5 obstacle=None
+t=  92.0s s= 176.7m off=-0.03m v=1.98 driving                                            corridor=41.5 obstacle=None
+t=  93.0s s= 178.6m off=+0.05m v=1.98 driving                                            corridor=41.0 obstacle=None
+t=  94.0s s= 180.6m off=+0.14m v=2.01 driving                                            corridor=39.5 obstacle=None
+t=  95.0s s= 182.6m off=+0.23m v=1.97 driving                                            corridor=38.5 obstacle=None
+t=  96.0s s= 184.6m off=+0.30m v=1.98 driving                                            corridor=37.68289683748349 obstacle=None
+t=  97.0s s= 186.5m off=+0.33m v=1.98 driving                                            corridor=29.0 obstacle=None
+t=  98.0s s= 188.5m off=+0.34m v=1.99 driving                                            corridor=28.5 obstacle=None
+t=  99.0s s= 190.5m off=+0.35m v=1.94 driving                                            corridor=28.0 obstacle=None
+t= 100.0s s= 192.4m off=+0.38m v=1.99 driving                                            corridor=27.5 obstacle=None
+t= 101.0s s= 193.9m off=+0.41m v=0.44 driving                                            corridor=27.5 obstacle=None
+t= 102.0s s= 195.4m off=+0.42m v=2.09 driving                                            corridor=27.5 obstacle=None
+t= 103.0s s= 197.5m off=+0.38m v=2.06 driving                                            corridor=28.0 obstacle=None
+t= 104.0s s= 199.5m off=+0.28m v=2.03 driving                                            corridor=23.0 obstacle=None
+t= 105.0s s= 201.5m off=+0.17m v=2.04 driving                                            corridor=29.5 obstacle=None
+t= 106.0s s= 203.4m off=+0.08m v=1.99 driving                                            corridor=29.5 obstacle=None
+t= 107.0s s= 205.4m off=+0.03m v=2.01 driving                                            corridor=29.0 obstacle=None
+t= 108.0s s= 207.4m off=+0.01m v=2.00 driving                                            corridor=29.0 obstacle=None
+t= 109.0s s= 209.4m off=+0.01m v=2.02 driving                                            corridor=29.0 obstacle=None
+t= 110.0s s= 211.4m off=+0.02m v=1.99 driving                                            corridor=29.0 obstacle=None
+t= 111.0s s= 213.3m off=+0.03m v=2.01 driving                                            corridor=29.5 obstacle=None
+t= 112.0s s= 215.3m off=+0.04m v=1.98 driving                                            corridor=29.5 obstacle=None
+t= 113.0s s= 217.3m off=+0.05m v=2.02 driving                                            corridor=29.5 obstacle=None
+t= 114.0s s= 219.3m off=+0.05m v=2.00 driving                                            corridor=30.0 obstacle=None
+t= 115.0s s= 221.2m off=+0.04m v=1.98 driving   goal                                     corridor=30.0 obstacle=None
+t= 116.0s s= 223.2m off=+0.03m v=1.97 driving   goal                                     corridor=30.0 obstacle=None
+t= 117.0s s= 225.1m off=+0.02m v=1.88 driving   goal                                     corridor=30.5 obstacle=None
+t= 118.0s s= 226.3m off=+0.01m v=0.91 driving   goal                                     corridor=30.5 obstacle=None
+t= 119.0s s= 226.5m off=+0.01m v=0.00 finished  goal reached                             corridor=None obstacle=None
+PASS        startup
+PASS        no_collision
+REPORT      red_light
+REPORT      junction_lane_keeping
+PASS        lane_keeping
+PASS        lane_footprint
+PASS        calibration
+PASS        goal
+REPORT      brake_taps
+REPORT      junction_crossing
+PASS        speed
+REPORT      comfort
+PASS        faults
+REPORT      driver_step_time
+OVER_BUDGET  real_time
+REPORT      sensor_to_actuator
+REPORT      latency_budget
+PASS        sight_bound
+REPORT      semantic_worker
+REPORT      semantic_shadow
+REPORT      kerb_bias
+status: MEASURED_PASS_OVER_BUDGET
