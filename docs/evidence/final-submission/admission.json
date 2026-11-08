@@ -2,13 +2,13 @@
   "schema_version": 1,
   "profile": "final-submission",
   "qualification": "OFFLINE_IDENTITY_ONLY",
-  "runtime_revision": "85f83ad56d03ab1d3891cb1a851c213a04a8fcc1",
+  "runtime_revision": "8d7658ef8cff3fff5c9c4a7ac2433c0fce369ed1",
   "carla_version_required": "0.9.16",
   "live_carla": "NOT_RUN",
   "operating_scope": "Controlled CARLA validation only. Town10HD_Opt geometric mapless mission, with named synthetic/offline exercise cases and a Town03 left-turn trial.",
   "known_limitations": [
-    "The integrated runtime has no live qualification under this admission.",
-    "Traffic-light and rain live checks remain blocked by CARLA shader/renderer instability.",
+    "The integrated runtime has no full live qualification under this admission.",
+    "DX12 Epic passed the red-light behaviour gates in clear and moderate rain and loaded Town03. The previous Low-quality renderer profiles failed Town03 and missed red in Town10HD_Opt.",
     "This profile provides no public-road or general obstacle admission."
   ],
   "historical_only": {
@@ -29,7 +29,7 @@
     "models/cruise_rl_final45_5308.npz": "10b24391368b9076d2930eb26c39f7fe032ff82bcedd14119a9db952708bba7c",
     "models/light_v1.pt": "faee3f39042030774ee776067cb90cdbac625c59036674a14b3397d178caffab"
   },
-  "inventory_sha256": "42f9092040c93d18664b3465f4c03a2856fd4e4b51e5b9eecae72589fdb94923",
+  "inventory_sha256": "9b9b751190851813c86a7920cff386ab578d3c747f82caede373107cdc586c59",
   "file_sha256": {
     "configs/README.md": "efaefeb4f69401c52231dc78d04f4f4a33d4f37e80208f3122450b616e6b1c07",
     "configs/acceptance.json": "9f8ba3cf712dedd6d0483eb228a6df8155e9f2e65880bd6a560ec07495c6c7d8",
@@ -216,7 +216,7 @@
     "src/mapless/stack.py": "d3626b7b010946565c80ef7c2ac509809c90d35923766c474fdbb5652ce6d7ac",
     "src/mapless/stop_line.py": "3795ac54ee06d6019f1d58c8e598469e28bbd530ad437178965ba23a101cfe26",
     "src/mapless/terrain.py": "cb2a4e2f34cdaaa01f3ee50d9b4052cb366484d4071d50e1e6b1ec0685af849c",
-    "src/mapless/tracking.py": "a51718f3997a5cd431d5c3088bb9e49798b6c7a25a3acd655b7ade4464ae7b9c",
+    "src/mapless/tracking.py": "71d0ca81f4f17377062739a10d239fef460eb040d594b5d9b1b2358811763b4c",
     "src/mapless/traffic_light.py": "c1ed5531b86d80c6a15d2d2a3a40f795bd723f49fe1e28ad691910cbb229dda1",
     "src/mapless_training/__init__.py": "955033cddf366d0f5776710664e6d6568cd8947d012bdf99b0259b84d38112bb",
     "src/mapless_training/rl_cruise.py": "5f87158f9c98ec9a543149f73c0b26c102ee25010949705873dab1b35ed48552",
