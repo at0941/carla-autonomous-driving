@@ -2,7 +2,9 @@
 
 An autonomous driving stack for CARLA 0.9.16 that operates without a prior HD map. The vehicle receives a route for junction intent only. Everything else is estimated from onboard sensors: the drivable corridor, obstacles and traffic-light state. The stack uses an RGB camera, LiDAR and front radar for perception, and GNSS, IMU and wheel speed for local motion estimation.
 
-Built for ELEC5308 at the University of Sydney, 2026, by Group 7 (six members). It extends the group's Assignment 1 perception library, which is preserved at tag `a1-final`.
+Built for ELEC5308 at the University of Sydney, 2026, by Group 7 (six members). It extends the group's Assignment 1 perception library, which is preserved at commit `a1f3112`.
+
+![Front camera, chase camera, perception overlay and LiDAR view during a drive in Town10HD](docs/media/mapless-drive.gif)
 
 ## Capabilities
 
