@@ -82,7 +82,7 @@ jobs:
           if-no-files-found: warn
 
   historical:
-    name: historical evidence (at dbb892c)
+    name: historical evidence (at 4c11849)
     runs-on: ubuntu-latest
 
     steps:
@@ -104,7 +104,7 @@ jobs:
       - name: Run historical-only tests against the runtime they recorded
         run: |
           nodes=$(python -c "from scripts.run_submission_tests import HISTORICAL_ONLY; print(' '.join(HISTORICAL_ONLY))")
-          git checkout --quiet dbb892c
+          git checkout --quiet 4c11849
           python -m pytest $nodes
 
   docs:

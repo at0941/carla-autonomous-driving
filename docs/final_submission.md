@@ -9,7 +9,7 @@ passed their measured gates. The earlier 2 s outage remains a fault-gate
 failure. See the [evidence index](evidence/final-submission/README.md) for
 the exact scope and recorded failures. The
 [historical G1 admission](gates/G1-admission.json) belongs to the frozen
-baseline checkout at `dbb892c`. The scripts in `scripts/presentation_demo/`
+baseline checkout at `4c11849`. The scripts in `scripts/presentation_demo/`
 are presentation helpers with older machine-specific inputs.
 
 ## First run
